@@ -1,0 +1,565 @@
+% Helin Zhao. Self-contained source. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={A Sharp Success Exponent for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\evensidemargin}{0.075in}
+\setlength{\textheight}{8.83in}
+\setlength{\topmargin}{-0.38in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{16pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\emph{#1.}\enspace}
+  {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\setX}{\mathcal X}
+\newcommand{\Pna}{P_{\rm na}}
+\newcommand{\Pad}{P_{\rm ad}}
+\newcommand{\Qz}{Q_{\rm z}}
+\begin{document}
+\title{A Sharp Success Exponent for Adaptive\\ Quantitative Group Testing}
+\author{Helin Zhao}
+\date{}
+\maketitle
+\begin{abstract}
+A quantitative group test counts the marked items in a chosen subset. For a growing, known number of marks, we show that even adaptive tests require twice the counting bound to leading order for exact identification with nonvanishing success. Let $k\to\infty$, $n\ge2k$, and $H=\log_2\binom nk$. If every execution uses at most $q$ tests, $1\le L\le\binom nk$, $q\log_2 k/H\to c$, and $\log_2 L/H\to\lambda$, the optimal probability $P$ of exact recovery with a list of size $L$ satisfies $(\log_2 P)/H\to-\max\{1-c/2-\lambda,0\}$. The exponent holds for adaptive and fixed tests, for uniform inputs and for randomized worst-input recovery. The converse counts reachable transcripts by controlling squared prediction error on every path. For sparse supports, allowing each guess to miss a fraction $\delta$ of the marks adds $\delta$ to the list rate. For zero-error identification, one fixed batch and a single answer-dependent test attain the optimal leading cost. When $L\to\infty$, fixed tests alone suffice for zero-error lists at normalized cost $2(1-\lambda)+o(1)$. Lean 4 proofs cover the success exponent and both zero-error results.
+\end{abstract}
+
+\section{Introduction}
+Suppose that $k$ of $k^2$ items are marked and we can afford $\floor{3k/2}$ tests. Each test returns the number of marked items in a subset of our choice. There are about $k\log_2 k$ bits to learn. The answers have room for about $3k\log_2 k/2$ bits. How often can we find all the marks?
+
+The answer depends on how much of this apparent capacity can be used over a sequence of tests. A fixed test on a uniformly random support has a hypergeometric count, with standard deviation at most $\sqrt{k}/2$. Its entropy is at most $\tfrac12\log_2 k+O(1)$ bits by the integer entropy bound of Massey \cite{massey}. The same bound applies to the average information per test in any fixed design. After conditioning on previous answers, however, a count can use its entire alphabet.
+
+\paragraph{A history with a uniform next answer.}
+Zixuan He \cite[Sec.~3]{he} obtains two far-apart counts by conditioning on pair tests. We obtain $k+1$ equiprobable counts on a fixed layer. Let $k=2^m-1$ and $n\ge 2k$. Take $2k$ items in blocks of sizes $2,4,\ldots,2^m$. Test every adjacent pair within each block and suppose that every count is one. The marks must alternate in each block. These blocks contain exactly $k$ marks in total, so every remaining item is unmarked. Under a uniform prior the two phases in each block are independent fair choices. Testing all odd positions within the blocks now gives a sum of independent fair bits with weights $2^j$ for $0\le j<m$. The count is uniform on $\{0,\ldots,k\}$.
+
+Can a strategy sustain enough of this gain to change the leading constant? Aldridge, Johnson, and Scarlett \cite[Sec.~5.10.1, p.~149]{ajs} pose this question for growing sparse supports. We give a negative answer under a hard test budget. With one guess in the opening example, even the best adaptive strategy has success probability $\binom{k^2}{k}^{-1/4+o(1)}$. Allowing a polynomial number of guesses leaves this exponent unchanged. If a single guess may instead miss a fraction strictly greater than $1/4$ of the marks, fixed tests can succeed with probability tending to one.
+
+\subsection{Model and main results}
+Write $[n]=\{1,\ldots,n\}$. We identify a set with its binary indicator and use
+\[
+ \setX=\{x\subseteq[n]:|x|=k\},\quad N=\binom nk,\quad
+ H=\log N,\quad \ell=\log k,\quad g=\log\ell .
+\]
+Logarithms denoted by $\log$ are to base two, and $\ln$ denotes the natural logarithm. Throughout the fixed-weight results $k\to\infty$ and $n\ge2k$ unless we impose a further restriction. The elementary bounds
+\begin{equation}\label{sand}
+ k\log(n/k)\le H\le k\log(en/k)
+\end{equation}
+follow by bounding each factor $(n-i)/(k-i)$ below by $n/k$ and using $k!\ge(k/e)^k$ for the upper bound.
+
+A test of $S\subseteq[n]$ returns $|S\cap x|$ without noise. An adaptive strategy chooses each subset from the preceding counts and a private random seed independent of $x$. A nonadaptive strategy fixes the subsets before receiving any answers. Every execution uses at most $q$ tests. We may pad early termination with empty tests. The decoder returns at most $L$ distinct members of $\setX$, with $1\le L\le N$, and succeeds if its list contains $x$.
+
+Let $\Pad(q,L)$ and $\Pna(q,L)$ be the optimal success probabilities for uniform $x$ in the two classes. In each class a deterministic algorithm attains the optimum, since averaging over seeds cannot improve the best deterministic average. This value also equals the optimal randomized minimum success probability over $x$. Indeed, the minimum is bounded by the average. For the reverse direction apply a uniform random permutation to the items, run a deterministic average-optimal strategy and undo the permutation on the output. The resulting success probability is constant on $\setX$. This argument also applies to the permutation-invariant loss in Section~\ref{partial}.
+
+\begin{theorem}[Success exponent]\label{main}
+If $q\ell/H\to c\in[0,\infty)$ and $(\log L)/H\to\lambda\in[0,1]$, then for either $P=\Pad$ or $P=\Pna$,
+\begin{equation}\label{rate}
+ \lim\frac{\log P(q,L)}H=-\pos{1-c/2-\lambda},
+ \qquad [z]_+=\max\{z,0\}.
+\end{equation}
+If $c/2+\lambda>1$, both probabilities tend to one.
+\end{theorem}
+
+For one guess and any fixed $0<\epsilon<2$, a budget of $\floor{(2-\epsilon)H/\ell}$ gives optimal success $N^{-\epsilon/2+o(1)}$. When $k=o(n)$, \eqref{sand} gives $H\sim k\log(n/k)$. Thus every leading constant in $[1,2)$ in the normalization of \cite{ajs} forces exponential decay on the scale $H$. Keeping $H$ in \eqref{rate} also covers positive limiting densities.
+
+To ask for certainty on every input, let $\Qz(n,k)$ be the minimum worst-case number of tests for deterministic identification. Randomization with zero error cannot improve this cost. The sets of seeds giving a correct answer for each input have a common intersection of probability one because the input set is finite.
+
+\begin{theorem}[One final adaptive test]\label{zero}
+Uniformly for $n\ge2k$ and sufficiently large $k$,
+\begin{equation}\label{zb}
+ \frac{2H}{\ell+g+4}\le \Qz(n,k)\le
+ \ceil{\frac{2H}{\ell-g-12}}+1 .
+\end{equation}
+The upper bound uses a fixed first batch. Only the last test may depend on the answers. In particular $\Qz(n,k)=2H/\ell+O(Hg/\ell^2)$.
+\end{theorem}
+
+\paragraph{How the two results fit together.}
+For a deterministic tree let $m$ denote the number of reachable leaves. A list decoder can succeed on at most $Lm$ supports. The challenge for the converse is to bound $m$ even when most of the leaves have tiny probability under the uniform input law. Section~\ref{converse} predicts the next count using only earlier counts. The errors have bounded total squared magnitude on every path, and the first disagreement between paths separates their error vectors. This gives a bound on $m$ without any assumption on the distribution of answers at a particular node.
+
+For achievability the relevant quantity is the number of supports giving the same answers as the true input. Section~\ref{match} controls its mean. Section~\ref{batch} controls its maximum by showing that a large set of indistinguishable supports must contain many linearly independent differences even after deleting coordinates. The same argument yields a zero-error result for growing lists in Proposition~\ref{growing}. These constructions are existential. Finding the consistent supports can require exhaustive search.
+
+\subsection{Relation to earlier work}
+\paragraph{The factor of two.}
+Erd\H{o}s and R\'enyi \cite{er} studied the information in weighings. For an arbitrary binary input, the fixed designs of Lindstr\"om \cite{lin65} and Cantor and Mills \cite{cm} attain the leading cost $2n/\log n$. For $k=\Theta(n^\alpha)$, $0<\alpha<1$, the survey \cite[pp.~148--149]{ajs} traces the nonadaptive converse to D'yachkov \cite{dja} and Lindstr\"om \cite{lin75}. It credits the matching upper bound to an adaptation of El Alaoui et al.\ \cite{pooled}, as discussed by Feige and Lellouche \cite{fl}. In the pooled data problem with two classes of known sizes, the class histogram of a pool is equivalent to a count. El Alaoui et al.\ \cite{pooled} count competing assignments, and Scarlett and Cevher \cite{sc} give a nonadaptive strong converse for fixed class proportions. Theorem~\ref{main} determines the rate of decay of success and allows both vanishing densities and feedback.
+
+\paragraph{Adaptive algorithms.}
+Bshouty \cite[Sec.~3.2]{bsh} analyzes a polynomial-time adaptive algorithm with a leading constant of two under favorable rounding. His note after Theorem~4 and footnote~4 of \cite[p.~149]{ajs} concern extension to general sizes. The question in the main text of that page is a converse question about all adaptive algorithms. Theorem~\ref{main} answers it independently of the rounding issue. The additional restriction in Theorem~\ref{zero} concerns when the tests can depend on the data.
+
+Martinsson \cite{mart} gives order-optimal bounds for fixed-weight weighing. Soleymani and Javidi study the number of stages \cite{stage} and the performance of learned policies on finite instances \cite{learn}. For exactly two marks, Florin, Ho, and Jiang \cite{fhj} use the binary adder channel with feedback to determine the sharp asymptotic rate. Karpelevitch \cite{karp} determines finite maxima through ten tests for two marks. The assumption $k\to\infty$ matters here. Section~\ref{small} also gives a finite list problem in which feedback strictly helps.
+
+\paragraph{Prior work on the cube.}
+Martinsson and Su \cite[Sec.~1.3]{ms} asked about the adaptive leading constant for spring-scale weighing on the entire binary cube. Matpic \cite{matpic} stated the leading-order answer. Zixuan He \cite[Th.~1]{he} proved it via conditional variances and also treated signed queries and a uniform-input expected-cost lower bound. Section~\ref{classic} adapts that argument to lists by changing the input law. For weight $k$ the direct Euclidean variance estimate gives $nk$, which can be much larger than the $k^2\ln(n/k)/2$ needed here. We give both a pathwise and a posterior relative entropy proof of the latter bound.
+
+\paragraph{Lists.}
+Johnson \cite{johnson} develops finite-blocklength converses for group testing. Counting all binary answer strings is effective for noiseless yes-or-no tests. Counting all $(k+1)^q$ strings in the quantitative problem loses the factor of two. On the design side a fixed matrix maps a support to a sum of distinct indexed columns. Gu's $B_h[g]$ codes \cite[Def.~4.1]{gu} instead bound the number of multiset representations of each sum. Section~\ref{batch} studies a uniform bound on the number of distinct supports per answer, whereas Theorem~\ref{main} permits discarding candidates.
+
+
+
+\section{Counting the leaves of an adaptive tree}\label{converse}
+A tree may concentrate its success on inputs that are particularly easy to identify. We therefore bound the number of answer strings that occur at least once. Put
+\begin{equation}\label{B}
+ R^2=\frac{k^2}{2}\ln(n/k),\qquad
+ B(q)=\frac q2\log\!\left(2\pi e\left(\frac{R^2}{q}+\frac1{12}\right)\right)
+ \quad(q>0),\qquad B(0)=0 .
+\end{equation}
+
+\begin{lemma}[Transcript bound]\label{tree}
+A deterministic strategy on $\setX$ using at most $q$ tests has at most $2^{B(q)}$ reachable leaves. In particular,
+\begin{equation}\label{finite}
+ \Pad(q,L)\le \min\left\{1,\frac{L\,2^{B(q)}}{N},\frac{L(k+1)^q}{N}\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Predicting counts.}
+Fix any feasible path and an input $x$ following it. For the analysis put $u_i=\mathbf1_{\{i\in x\}}/k$. The predictor maintains a probability vector $p$ on $[n]$, initially uniform. It will always be positive on $x$. Given the next query $S$, let $b=p(S)$ and predict $kb$. The observed count $y$ gives the exact mass $a=y/k=u(S)$. For $0<b<1$ update by
+\[
+ p'_i=\begin{cases}
+   p_i a/b & i\in S,\\
+   p_i(1-a)/(1-b) & i\notin S .
+ \end{cases}
+\]
+Both masses are now correct. A side assigned zero mass contains no mark, so the positivity invariant persists. If $b$ equals zero or one the invariant forces $a=b$ and we keep $p$.
+
+Use relative entropy in nats, with zero summands omitted. As in potential arguments for online prediction \cite{kw}, we charge a prediction error to a decrease in divergence. Here the two rescaling factors give the exact decrease
+\begin{equation}\label{drop}
+ D(u\Vert p)-D(u\Vert p')
+ =a\ln\frac ab+(1-a)\ln\frac{1-a}{1-b}
+ \ge 2(a-b)^2
+\end{equation}
+for $0<b<1$. As a function of $a$ the middle expression has value and derivative zero at $b$ and second derivative $1/[a(1-a)]\ge4$ in the open interval. Continuity gives the endpoints. For an unchanged update the decrease and the error are both zero. Since the initial divergence is $\ln(n/k)$ and the final one is nonnegative, the errors $e_t=y_t-kp_{t-1}(S_t)$ satisfy
+\begin{equation}\label{energy}
+ \sum_{t=1}^q e_t^2\le R^2 .
+\end{equation}
+The predictor never uses $u$. This fact lets us compare different paths.
+
+\emph{Packing by first disagreement.}
+Pad shorter paths by empty tests. Two distinct leaves first differ at a test determined by their common past. Their predictions there agree. Their counts, and hence the two errors at that coordinate, differ by a nonzero integer. The translates of $[-1/2,1/2)^q$ centered at the error vectors are consequently disjoint. This separation works even though the vectors need not lie on a common lattice.
+
+Suppose $q>0$. Choose one of the $m$ reachable leaves uniformly and add an independent uniform point of the unit cube centered at zero to its error vector. The resulting vector $W$ has density $1/m$ on a set of volume $m$. Its differential entropy in bits is $\log m$, and $\E\|W\|_2^2\le R^2+q/12$ by \eqref{energy}. The last term is the contribution of the independent smoothing noise \cite{massey}. Comparing this density with the centered Gaussian of covariance $vI_q$, where $v=R^2/q+1/12$, gives
+\[
+ \log m\le\frac q2\log(2\pi v)+
+ \frac{\E\|W\|_2^2}{2v\ln 2}\le B(q)
+\]
+by nonnegativity of relative entropy. For $q=0$ there is just one leaf. Each leaf accounts for at most $L$ successes, and there are also at most $(k+1)^q$ answer strings. Divide by $N$ and average over seeds.
+\end{proof}
+
+\paragraph{Consequences for the two converses.}
+If $q\ell/H\to c>0$, then \eqref{sand} gives $R^2/q=O_c(k\ell)$, so
+\begin{equation}\label{asymB}
+ B(q)\le \frac q2\bigl(\ell+g+O_c(1)\bigr).
+\end{equation}
+It follows from \eqref{finite} that the upper limit of $(\log \Pad)/H$ is at most $\min\{0,\lambda+c/2-1\}$. When $c=0$ use $q\log(k+1)=o(H)$. This proves the converse in Theorem~\ref{main}.
+
+Zero error requires $N$ distinct transcripts. From $q\ge H/\log(k+1)$ and \eqref{sand} we get $R^2/q\le k\ln(k+1)/2\le k\ell/2$ for sufficiently large $k$. As $2\pi e(1/2+1/12)<16$, the bound $H\le B(q)$ implies $2H\le q(\ell+g+4)$. This is the lower bound in Theorem~\ref{zero}.
+
+
+
+\section{Recovery with fixed tests}\label{match}
+Let $A$ be a $q\times n$ matrix of independent fair bits. We call the collection of inputs with a given vector of counts a \emph{fiber}. For a fixed support $x$ let $M$ be the size of its fiber under $A$. If $x'$ is obtained by exchanging $j$ marked positions for $j$ unmarked ones, a row gives the same answer on both inputs with probability
+\begin{equation}\label{pj}
+ p_j=4^{-j}\sum_{i=0}^j\binom ji^2=4^{-j}\binom{2j}j .
+\end{equation}
+Indeed, the counts on the two exchanged sets must coincide. From $p_{j+1}/p_j=(2j+1)/(2j+2)$, induction gives $p_j\le\min\{1/2,1/\sqrt{j+1}\}$ for $j\ge1$. Counting competitors as in the pooled data problem \cite{pooled} gives
+\begin{equation}\label{mean}
+ \E M=\sum_{j=0}^k \binom kj\binom{n-k}j p_j^q .
+\end{equation}
+The $j=0$ term is one. Choose $\min(M,L)$ distinct candidates uniformly from the fiber. For every $x$, the success probability satisfies
+\begin{equation}\label{success}
+ \E\min\{1,L/M\}\ge \E\frac{L}{L+M-1}
+ \ge\frac{L}{L+\E M-1}.
+\end{equation}
+The first inequality uses $M,L\ge1$ and the second is Jensen's inequality. This step allows exponentially many competitors. Requiring the mean number of competitors to vanish would give only the reliable regime.
+
+\begin{lemma}[Short differences]\label{short}
+For each fixed $\eta>0$ and $q\ge\eta H/\ell$,
+\[
+ \sum_{j=1}^{\floor{k/\ell^2}}\binom nj^2p_j^q=o(1).
+\]
+If $q\ge H/\ell$ the same holds with upper limit $\floor{k/100}$.
+\end{lemma}
+\begin{proof}
+Set $a=k/\ell^2$. By monotonicity of $s\log(en/s)$ on $(0,n]$, the first sum has logarithm at most
+\[
+ \ell+2a\log(en/a)-q=-q+o(H/\ell).
+\]
+Indeed $\log(en/a)=\log(n/k)+2g+\log e$ and $\log(n/k)\ge1$. For $a<j\le k/100$, use $p_j\le\ell/\sqrt{k}$. This part has logarithm at most
+\[
+ \ell+\frac{k}{50}\log(100en/k)-q(\ell/2-g).
+\]
+The middle term is at most $0.19H$ by \eqref{sand}, since $(1+\log(100e))/50<0.19$. The displayed bound tends to minus infinity when $q\ge H/\ell$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+When $c>0$, Lemma~\ref{short} handles the nonzero exchanges up to $k/\ell^2$. For larger exchanges, bound $p_j$ by $\ell/\sqrt k$ and sum the multiplicities using Vandermonde's identity. Thus
+\begin{equation}\label{Mbound}
+ \E M-1\le o(1)+2^{H-q(\ell/2-g)} .
+\end{equation}
+The second term divided by $L$ has normalized logarithm $1-c/2-\lambda+o(1)$. Applying \eqref{success} proves the lower bound in \eqref{rate} and gives success tending to one under strict supercriticality. For $c=0$, a uniformly chosen list succeeds with probability $L/N$ without a test.
+\end{proof}
+
+\subsection{Critical and expected budgets}
+A zero exponent leaves the limiting probability undetermined. For instance take $L=1$, $\gamma=\sqrt{g/\ell}$ and $q_\pm=\floor{(2\pm\gamma)H/\ell}$. Both normalized budgets tend to two. At $q_-$, \eqref{asymB} gives $B(q_-)-H\le-(1/2+o(1))\gamma H$. At $q_+$ the exponent of the second term in \eqref{Mbound} is $-(1/2+o(1))\gamma H$. Thus even adaptive success at the smaller budget tends to zero, whereas fixed tests at the larger budget succeed with probability tending to one.
+
+A constraint on the mean number of tests changes the answer. Let $T$ be the stopping time of a randomized strategy. A stop and its output must be determined by the observed history and the seed. Success and the time tails are assumed measurable for each input. Finite expected cost permits us to discard a common null set of seeds on which some input never stops.
+
+\begin{corollary}[Expected cost]\label{expected}
+With one guess and fixed $0<\rho\le1$, the infimum of $\E T$ under uniform input and average success at least $\rho$ is $(2\rho+o(1))H/\ell$. The same holds for the infimum of $\max_x\E[T\mid x]$ subject to success at least $\rho$ on every input.
+\end{corollary}
+\begin{proof}
+Truncate at $q=\floor{(2-\epsilon)H/\ell}$ for fixed $0<\epsilon<2$. The probability of success by this time under uniform input is at most $\Pad(q,1)=o(1)$. Hence $\E T\ge q\Pr(T>q)\ge q(\rho-o(1))$. This lower bound also applies to the maximum expected cost. Let $\epsilon$ decrease to zero. For the upper bound run the zero-error procedure of Theorem~\ref{zero} with probability $\rho$ and otherwise terminate immediately.
+\end{proof}
+
+\subsection{Partial recovery on a sparse layer}\label{partial}
+Require each guess $z$ to have size $k$. It covers $x$ if $|x\setminus z|\le d$, or equivalently if the Hamming distance is at most $2d$. A list succeeds if any entry covers $x$. Write $P_d$ for optimal success under either test class and either criterion of Theorem~\ref{main}.
+
+\begin{corollary}[Partial recovery]\label{partialrate}
+Under the limits of Theorem~\ref{main}, suppose $k=o(n)$, $0\le d\le k$, and $d/k\to\delta$. Then
+\[
+ \lim\frac{\log P_d}{H}=-\pos{1-\delta-\lambda-c/2}.
+\]
+If $\delta+\lambda+c/2>1$, then $P_d\to1$.
+\end{corollary}
+
+A ball of admissible errors accounts for the gain in the converse. For achievability, we measure a block and try to recover only its marks. The first count reveals the local weight. The following comparison allows the same matrix distribution to serve every typical local weight.
+
+\begin{lemma}[Uniform block bound]\label{blockuniform}
+For $Q$ independent fair rows on $m$ items let
+\[
+ C_{m,Q}(s)=\sum_{j=1}^{m}\binom sj\binom{m-s}j p_j^Q
+\]
+with out-of-range binomial coefficients zero. For $0\le s\le u\le m/2$, $C_{m,Q}(s)\le C_{m,Q}(u)$. Given the local weight $s$, the decoder in \eqref{success} succeeds on each local support with probability at least $L/(L+C_{m,Q}(u))$.
+\end{lemma}
+\begin{proof}
+For $s<u$ and $1\le j\le s$, the ratio of the coefficient at $s+1$ to the one at $s$ is
+\[
+ \frac{(s+1)(m-s-j)}{(s+1-j)(m-s)}
+ =1+\frac{j(m-2s-1)}{(s+1-j)(m-s)}\ge1.
+\]
+For $j>s$ the old coefficient vanishes. Sum with the same nonnegative weights and iterate. By \eqref{mean}, $C_{m,Q}(s)$ is the mean number of other candidates. The bound \eqref{success} holds also for $L>\binom ms$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{partialrate}]
+Work with the uniform input law. Each guess covers exactly
+\[
+ V_d=\sum_{j=0}^d\binom kj\binom{n-k}j,\qquad
+ \log V_d=d\log(n/k)+O(k).
+\]
+For $d>0$ the last term is at least $((n-k)/k)^d$. For the upper bound use $\binom kj\le2^k$ and $j\log(en/j)\le j\log(n/k)+O(k)$ uniformly for $1\le j\le k$. Thus $\log V_d/H\to\delta$. Expanding the list to the union of its balls gives an exact list of size at most $\min(N,LV_d)$. Theorem~\ref{main} gives the converse.
+
+For $c=0$ draw $L$ independent uniform guesses and remove duplicates. Success is at least $1-\exp(-LV_d/N)$, which has the required lower exponent since $1-e^{-z}\ge(1-e^{-1})\min(1,z)$ for $z\ge0$. For $\delta=0$ exact recovery suffices.
+
+Now take $c,\delta>0$ and fix $1-\delta<\alpha<1$. Following the subpopulation idea used for binary group testing in \cite{tas}, choose a block of $m=\floor{\alpha n}$ items. Count its marks once. The other $q-1$ rows use independent fair bits inside this block and zeros outside. All rows are fixed before the first answer. The block count $S$ has mean within one of $\alpha k$ and variance at most $k$, so
+\[
+ \mathcal T=\{|S-\alpha k|\le2k^{2/3}\},\qquad
+ \Pr(\mathcal T)=1-O(k^{-1/3}).
+\]
+Put $u=\floor{\alpha k+2k^{2/3}}$. Eventually $k-d\le S\le u\le m/2$ on $\mathcal T$. Decode local $S$-sets and complete each to size $k$ outside the block, possible since $n-m\ge k$ eventually. A correct local entry misses at most $k-S$ marks.
+
+Conditioning on $S=s$ does not change the law of the matrix. By Lemma~\ref{blockuniform} the joint average over the input, matrix and decoder yields
+\[
+ P_d\ge\Pr(\mathcal T)\frac{L}{L+C_{m,q-1}(u)} .
+\]
+Only after averaging over $S$ do we fix a single realization for uniform-average success. Only the decoder uses the first count. Since $H_u=\log\binom mu=(\alpha+o(1))H$ and $(q-1)\log u/H_u\to c/\alpha$, \eqref{Mbound} at this one endpoint gives
+\[
+ C_{m,q-1}(u)\le o(1)+2^{(\alpha-c/2+o(1))H}.
+\]
+This proves a lower exponent of $-\pos{\alpha-c/2-\lambda}$. Let $\alpha$ decrease to $1-\delta$. For convergence to one choose a single $\alpha$ strictly between $1-\delta$ and $\min\{1,c/2+\lambda\}$.
+\end{proof}
+
+In the opening example $c=3/2$ and $\lambda=0$. The critical missed fraction is $1/4$. The exponent at equality is zero. The conclusion about reliable recovery needs a strict inequality. Scarlett and Cevher \cite[App.~D, Th.~3]{sc} give a Hamming-ball converse for fixed class proportions. Hahn-Klimroth, Kaaser, and Rau \cite{hkr,hkrpre} give guarantees for approximate recovery using doubly regular pooling and a specific decoder. Corollary~\ref{partialrate} optimizes success over all designs in the noiseless known-weight model.
+
+
+
+\section{Zero error and the largest fiber}\label{batch}
+A small mean number of competitors permits a few large fibers. For zero error every fiber must be manageable. Our first batch enforces two properties simultaneously. Distinct supports in a fiber are far apart, and the fiber contains too few independent differences to be large. Distance then ensures that one more subset can separate all members of a specified fiber.
+
+\subsection{Independent differences inside a fiber}
+We use the following form of the multidimensional Littlewood--Offord bound. Ferber, Jain, and Zhao \cite[Th.~1.10]{fjz} give a rank formulation for an even number of parts. Kwan and Sauermann \cite[Th.~3.3]{ks} state a disjoint-bases version. The short Fourier proof below records a constant sufficient for our integer matrices and all $b\ge1$.
+
+\begin{lemma}[Disjoint bases]\label{atom}
+Suppose an integer $r\times n$ matrix $C$ has $b\ge1$ pairwise disjoint sets of column indices, each indexing a basis of $\R^r$. If $U$ consists of independent fair bits, then for every $z\in\mathbb Z^r$,
+\[
+ \Pr(CU=z)\le b^{-r/2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $c_i$ for the columns. Fourier inversion on the unit torus and the triangle inequality give the upper bound
+\[
+ \int_{[0,1)^r}\prod_i|\cos(\pi c_i^\top t)|\,dt .
+\]
+Discard columns outside the bases. Apply H\"older with exponent $b$ to the $b$ products indexed by the bases. For an integer basis matrix $V$, the map $t\mapsto V^\top t\bmod 1$ preserves uniform measure. Indeed a nonconstant character of frequency $h$ pulls back to one of frequency $Vh\ne0$. This only requires nonsingularity over $\R$. Hence the product of the norms is $I_b^r$, where
+\[
+ I_b=\int_{-1/2}^{1/2}|\cos(\pi u)|^b\,du
+ \le\int_{\R}e^{-b\pi^2u^2/2}\,du=\sqrt{2/(\pi b)} .
+\]
+The inequality follows by integrating $\tan v\ge v$ for $0\le v<\pi/2$ and using symmetry.
+\end{proof}
+
+For an ordered tuple $(x_0,\ldots,x_r)$ let $C$ have rows $x_i-x_0$, $1\le i\le r$, over the integers. Call the tuple \emph{separated at radius $D$} if, for each $j<r$, the Hamming distance from $x_{j+1}$ to the affine span of $x_0,\ldots,x_j$ over $\F_2$ exceeds $D$. Extracting independent vectors from a large list is classical in linear list decoding \cite{ghk}. Here independence must survive deletion of $D$ coordinates, and the counts remain integer valued.
+
+\begin{lemma}[Selecting a tuple]\label{tuple}
+Let $1\le r\le D$. Every tuple separated at radius $D$ has at least $\floor{D/r}$ disjoint real column bases in its difference matrix. A family $\mathcal A\subseteq\bits^n$ with pairwise distances greater than $2D$ and $|\mathcal A|>2^{r-1}$ contains such a tuple.
+\end{lemma}
+\begin{proof}
+Consider a nonzero binary combination of difference rows and let $i$ be its largest participating index. The weight of the combination is the distance from $x_i$ to a point in the preceding affine span. Thus every such combination has weight greater than $D$. Deleting any $D$ or fewer columns preserves row rank $r$ over $\F_2$. An invertible binary minor has odd determinant when lifted to the integer matrix. Its columns form a real basis. Extract and delete bases successively. Before any of the first $\floor{D/r}$ extractions fewer than $D$ columns have been deleted.
+
+For existence choose $x_0$ arbitrarily. After $x_0,\ldots,x_j$ have been chosen, the affine span has at most $2^j$ points. Each radius-$D$ ball around one of them contains at most one member of $\mathcal A$. For $j<r$ the balls cannot cover the family, so the selection continues.
+\end{proof}
+
+The following count will be used twice. Draw $T$ independent fair rows. Let $Z$ count ordered tuples separated at radius $D$ whose members have identical answers to all $T$ tests. With $b=\floor{D/r}$,
+\begin{equation}\label{bad}
+ \E Z\le N^{r+1} b^{-rT/2}.
+\end{equation}
+Indeed a single row must lie in the kernel of the integer difference matrix. Apply Lemmas~\ref{atom} and~\ref{tuple}, multiply the bounds over rows, and sum over at most $N^{r+1}$ tuples.
+
+\subsection{One test after the fixed batch}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{zero}]
+For sufficiently large $k$ set
+\begin{equation}\label{params}
+ D=\floor{k/100},\qquad r=\floor{\ell/4}-4,\qquad
+ b=\floor{D/r},\qquad T=\ceil{\frac{2H}{\ell-g-12}} .
+\end{equation}
+Consider two bad events for the same random matrix.
+
+\emph{A short difference vanishes.}
+Two supports at distance $2j$ collide only if the matrix annihilates a signed difference with $j$ positive and $j$ negative entries. There are at most $\binom nj^2$ such differences. The common part of the two supports plays no role. For $1\le j\le D$ the union bound is $o(1)$ by Lemma~\ref{short}.
+
+\emph{A separated tuple collides.}
+Here $b\sim k/(25\ell)$, so $b\ge k/(64\ell)$ for all sufficiently large $k$. The logarithm of the right side of \eqref{bad}, divided by $H$, is at most
+\[
+ 1+r\left(1-\frac{\ell-g-6}{\ell-g-12}\right)
+ =1-\frac{6r}{\ell-g-12}\longrightarrow-\tfrac12 .
+\]
+Consequently $\Pr(Z>0)=o(1)$. Both probability estimates are unconditional. We may fix a matrix for which neither event occurs. Lemma~\ref{tuple} implies that every fiber has at most $2^{r-1}$ members.
+
+\emph{Separating the residual candidates.}
+Fix any nonsingleton fiber. Each pair in it differs by more than $D$ exchanges. A fresh fair row fails to separate some pair with probability at most
+\[
+ \binom{2^{r-1}}2\frac1{\sqrt{D+1}}
+ \le\frac{2^{2r-3}}{\sqrt{D+1}}\le\frac{10}{2^{11}}<1.
+\]
+Choose one separating row for this fiber. The first answers identify the fiber, so the last row may be chosen separately for every fiber. This is the only use of feedback.
+\end{proof}
+
+Once the consistent supports have been enumerated, the final row can be found by conditional expectations. For a pair let $z$ be the partial answer difference and $u,v$ the numbers of unassigned positive and negative entries of the difference. Complementing the negative bits shows that the conditional probability of a collision is
+\[
+ 2^{-(u+v)}\binom{u+v}{v-z}.
+\]
+Choose each bit to avoid increasing the sum of these probabilities over all pairs. The final sum is an integer strictly below one. This argument does not give an efficient method to find the first matrix or enumerate its fibers.
+
+\subsection{When fixed tests suffice for zero-error lists}\label{lists}
+For a fixed matrix the smallest zero-error list size is exactly its largest fiber. Let $Q_{\rm na}^{(L)}$ and $Q_{\rm ad}^{(L)}$ be the minimum hard budgets for deterministic zero-error list recovery in the two classes. The following consequence of \eqref{bad} controls this maximum without a final test. It does not establish a gap for bounded lists.
+
+\begin{proposition}[Growing zero-error lists]\label{growing}
+If $L\to\infty$ and $(\log L)/H\to\lambda\in[0,1]$, then
+\[
+ \lim\frac{\ell Q_{\rm na}^{(L)}}H
+ =\lim\frac{\ell Q_{\rm ad}^{(L)}}H=2(1-\lambda).
+\]
+In particular, even an arbitrarily slowly diverging list suffices to dispense with the last adaptive test at leading order when $\log L=o(H)$.
+\end{proposition}
+\begin{proof}
+If $\lambda<1$, Theorem~\ref{main} rules out every normalized budget strictly below $2(1-\lambda)$, by padding to such a fixed rate on any offending subsequence. For $\lambda=1$ the lower bound is zero.
+
+Fix $c>2(1-\lambda)$, take $T=\ceil{cH/\ell}$, and choose a positive integer $r$, independent of $n,k,L$, large enough that
+\begin{equation}\label{slack}
+ (r+1)(1-\lambda)-rc/2<0 .
+\end{equation}
+In both cases below $b=\floor{D/r}$ and $\log b=\ell-o(\ell)$. Thus the upper bound in \eqref{bad} is $2^{(r+1-rc/2+o(1))H}$.
+
+If $\lambda=0$, take $D=\floor{k/100}$. We have $c>2$. By Lemma~\ref{short} and \eqref{slack}, with probability tending to one there are neither short collisions nor colliding separated tuples. Every fiber then has size at most $2^{r-1}$. For each fixed $c$ this bound is constant, so eventually $L$ exceeds it.
+
+If $\lambda>0$, take $D=\floor{k/\ell^2}$. A Hamming ball of radius $D$ anywhere in the binary cube contains at most
+\[
+ V=\sum_{j=0}^{D}\binom nj,\qquad
+ \log V\le\log(D+1)+D\log(en/D)=o(H)
+\]
+points. Indeed $D\le k/\ell^2$ and $\log(en/D)=\log(n/k)+2g+O(1)$, so \eqref{sand} suffices even for $n=2k$. In particular $2^rV\le L$ eventually. Suppose some fiber has $M>L$ members. There are $M$ choices of $x_0$ in it. After choosing $x_0,\ldots,x_j$ with $j<r$, at most $2^jV$ members lie within distance $D$ of the preceding binary affine span, including all previously chosen members. Thus this fiber alone contributes at least
+\[
+ M\prod_{j=0}^{r-1}(M-2^jV)\ge M^{r+1}/2^r
+\]
+ordered tuples to $Z$. Markov's inequality gives
+\[
+ \Pr\{\text{some fiber has size greater than }L\}
+ \le\frac{2^r\E Z}{L^{r+1}}
+ \le 2^{((r+1)(1-\lambda)-rc/2+o(1))H}=o(1).
+\]
+This counts all offending fibers at once. In either case, a fixed design exists, and we may let $c$ decrease to $2(1-\lambda)$.
+\end{proof}
+
+At $\lambda=1$ the assertion is an $o(H/\ell)$ upper bound. It gives no equivalent for a smaller positive scale. For bounded $L$, including $L=1$, the proof cannot take $r$ arbitrarily large while keeping $2^{r-1}\le L$.
+
+
+
+\section{Posterior variance and the full binary cube}\label{classic}
+We now allow every $x\in\bits^n$ and do not reveal its weight. The measurements are still unsigned subset counts. For this problem Zixuan He \cite{he} establishes the zero-error leading constant, previously stated by Matpic \cite{matpic}. We explain how to obtain an exponent for list success and how the posterior argument changes on a sparse layer.
+
+\begin{corollary}[Full-cube success exponent]\label{cube}
+Suppose $n\to\infty$, $q\log n/n\to c\in[0,\infty)$, and $\log L/n\to\lambda\in[0,1]$. For a uniform input on $\bits^n$, the optimal list success probability with either adaptive or fixed tests satisfies
+\[
+ \lim\frac{\log P_{\rm cube}}n=-\pos{1-c/2-\lambda}.
+\]
+\end{corollary}
+\begin{proof}
+Fix a deterministic tree with $m$ reachable leaves. We change the input law for the converse. Choose one representative from each leaf and give the representatives equal probabilities. The answer string now has entropy exactly $\log m$, regardless of how unbalanced the original fibers were. Under the original uniform law at most $Lm$ of the $2^n$ inputs can be decoded correctly.
+
+Under the representative law let $\mathcal F_t$ be the history through test $t$ and $M_t=\E[X\mid\mathcal F_t]$. The next query vector $a_t$ is $\mathcal F_{t-1}$-measurable and $Y_t=a_t^\top X$ is revealed at time $t$. Therefore
+\[
+ Y_t-\E[Y_t\mid\mathcal F_{t-1}]=a_t^\top(M_t-M_{t-1}).
+\]
+Following the conditional variance argument of \cite[Secs.~2.1--2.2]{he}, use $\|a_t\|^2\le n$, orthogonality of martingale increments, and the bound $1/4$ on each binary variance to get
+\begin{align*}
+ \sum_{t=1}^q\E\operatorname{Var}(Y_t\mid\mathcal F_{t-1})
+ &\le n\sum_{t=1}^q\E\|M_t-M_{t-1}\|^2\\
+ &\le n\E\|X-M_0\|^2\le n^2/4 .
+\end{align*}
+For $q>0$, apply the chain rule for entropy and the integer entropy bound \cite{massey} conditionally at each history. Concavity of the logarithm, first over histories and then over tests, gives
+\[
+ \log m\le\frac q2\log\!\left(2\pi e\left(\frac{n^2}{4q}+\frac1{12}\right)\right).
+\]
+For $c>0$ the right side is at most $(c/2+o(1))n$. For $c=0$ use $m\le(n+1)^q$. Returning to the original input law and averaging over seeds gives the desired upper bound.
+
+For the reverse inequality use the fixed-test procedure for weight $k_*=\floor{n/2}$ and list size $\min\{L,\binom n{k_*}\}$. It may fail off that layer. The central layer has probability at least $1/(n+1)$, its log cardinality is $n-O(\log n)$, and $\log k_*=\log n+O(1)$. Theorem~\ref{main} therefore gives the required exponent.
+\end{proof}
+
+\paragraph{What the cube argument gives for a fixed weight.}
+On $\setX$, $\E\|X-M_0\|^2\le k$ gives a variance budget of $nk$. For $n=k^2$ and $q\asymp k$ this permits $\log k+O(1)$ bits per test. The radius in \eqref{B} gives $\tfrac12\log k+O(\log\log k)$.
+
+Under the representative law on $\setX$, $p_t=M_t/k$ is a martingale. Zero coordinates stay zero. For $h(p)=-\sum_i p_i\ln p_i$, expanding and conditioning on $\mathcal F_{t-1}$ yields
+\[
+ \sum_{t=1}^q\E D(p_t\Vert p_{t-1})
+ =h(p_0)-\E h(p_q)\le \ln(n/k).
+\]
+Indeed $h(p_0)\le\ln n$ and the final transcript identifies a representative whose $k$ marked coordinates have mass $1/k$. Group coordinates by membership in the queried set. The log-sum inequality and \eqref{drop} then imply
+\[
+ D(p_t\Vert p_{t-1})\ge
+ \frac{2}{k^2}\bigl(Y_t-\E[Y_t\mid\mathcal F_{t-1}]\bigr)^2.
+\]
+This gives $R^2$ in expectation and proves Lemma~\ref{tree} by conditional entropy. Section~\ref{converse} bounds the error on every feasible path.
+
+For zero error, \eqref{zb} on the central layer and Cantor--Mills \cite{cm} on the cube recover the unsigned estimate $2n/\log n+O(n\log\log n/(\log n)^2)$ of He \cite{he}.
+
+\clearpage
+\section{A finite advantage of feedback}\label{small}
+For $n=7$, $k=2$, $q=3$, $L=2$, the optimal uniform success probabilities are
+\[
+ \Pad(3,2)=1,\qquad \Pna(3,2)=20/21 .
+\]
+This example distinguishes equality of limiting exponents from equality of finite optima.
+
+\paragraph{An adaptive tree.}
+First test $\{1,2,3\}$. The following table specifies all remaining queries. A dash denotes an immediate stop.
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+First count & Second test & Third test by second count $b$\\
+\hline
+$0$ & $\{4\}$ & $\{5\}$ for either feasible $b$\\
+$1$ & $\{1,4,5\}$ & $0\mapsto\{2\},\quad 1\mapsto\{2,3,4\},\quad 2\mapsto$ ---\\
+$2$ & $\{1\}$ & ---\\
+\hline
+\end{tabular}
+\end{center}
+If the first two counts are one, the six possibilities are item $1$ with $6$ or $7$, or an item in $\{2,3\}$ with one in $\{4,5\}$. The third test splits these into three pairs. A first count of zero leaves two marks among four items, and testing two singletons leaves at most two possibilities. A first count of two leaves at most two possibilities after the second test. When the first count is one and $b=0$, testing $\{2\}$ separates the choice of $2$ or $3$ and leaves the choice of $6$ or $7$. For $b=2$ only $\{1,4\}$ and $\{1,5\}$ remain. Output the full surviving list.
+
+\paragraph{Three fixed tests.}
+The seven columns are vertices of the binary three-cube. The answers for a marked pair are its column sum. We show that some sum has at least three representations by pairs of indices.
+
+With seven distinct vertices there are three complementary pairs. A vertex repeated at least three times can be paired with another index in at least three ways, and two distinct repeated vertices give at least four pairs with the same sum. It remains to consider one doubled vertex $v$ and two absent vertices. If the complement of $v$ is present, there are at least two complementary pairs of vertices, and the one through $v$ occurs twice. Otherwise the absent complement lies on none of the three square faces through $v$. The other absent vertex cannot lie on all three. One face is therefore full, and its two diagonals have the same sum with the diagonal through $v$ occurring twice.
+
+At least one input must be missed. Seven distinct columns attain the bound. Apart from the complementary pairs, a sum of two distinct vertices has at most two unordered representations, since the vertices differ on at most two coordinates.
+
+\section{Discussion}
+Feedback can make a single test unusually informative. The pathwise error budget limits how often this can happen. Giving equal mass to reachable leaves yields the same exponent from a posterior calculation.
+
+Can fixed tests attain the single-guess zero-error constant throughout $k\to\infty$, $k=o(n)$? Proposition~\ref{growing} allows any diverging list but leaves bounded lists open in our analysis. Two other questions concern the second-order effect of feedback in \eqref{zb} and efficient construction and decoding for the two-batch guarantee.
+
+\clearpage
+\appendix
+\section{Formal results and proof correspondence}\label{lean}
+The accompanying Lean 4 files give independent routes to several of the bounds. Table~\ref{scope} identifies the results by source file. The companion note gives the discrete proof, the parameter choices and the correspondence between the formal models. The files are checked separately and share definitions. This does not constitute a single formal equivalence theorem between all representations.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.32\linewidth}p{.63\linewidth}@{}}
+\hline
+Source & Main checked statements\\
+\hline
+\emph{Feedback}, \emph{WorstRate}, \emph{Symmetry} &
+Uniform and randomized worst-input exponents, including fixed tests, finite lotteries and the upper bound for measurable random seeds.\\[3pt]
+\emph{GaussianTree} & Pathwise error, Gaussian packing and list count. Posterior variance and conditional entropy on the cube and fixed layers.\\[3pt]
+\emph{SharpLower}, \emph{SharpUpper} & Both explicit bounds in \eqref{zb}, including the single last test.\\[3pt]
+\emph{StoppingAlgorithm} & Equivalence of actual and truncated stopping models, the tail integral and Corollary~\ref{expected}.\\[3pt]
+\emph{PartialRecovery} & Corollary~\ref{partialrate}, including a common block design and the zero-rate endpoint.\\[3pt]
+\emph{FullCube} & Corollary~\ref{cube} by embedding and restriction.\\[3pt]
+\emph{GrowingLists} & Proposition~\ref{growing} and a moment bound for all fiber sizes.\\[3pt]
+\emph{SevenQueries} & The finite optima in Section~\ref{small} with actual subset counts and list decoders.\\
+\hline
+\end{tabular}
+\caption{Scope of the standalone Lean developments. File extensions are omitted.}\label{scope}
+\end{table}
+
+\paragraph{What is checked directly.}
+The Gaussian proof evaluates the product density one coordinate at a time. For precision $\beta>0$, the integral of the logarithm of the density $\sqrt{\beta/\pi}\exp(-\beta x^2)$ on a unit interval centered at $z$ equals
+\[
+ -\tfrac12\ln(\pi/\beta)-\beta(z^2+1/12).
+\]
+The error boxes are disjoint. Their Gaussian masses sum to at most one by induction on the tree. The formalized relative entropy comparison optimizes over $\beta$ and gives \eqref{B} in nats after multiplication by $\ln 2$. Conditional expectations in Section~\ref{classic} are finite averages over representatives sharing a history.
+
+\paragraph{Alternative arguments and limits.}
+The formal zero-error converse uses a weighted tree count. For Lemma~\ref{atom} the code uses a real group algebra in place of the Fourier integral. The formal version of Lemma~\ref{tuple} proves the existence of the required tuple and disjoint real bases under the stated distance and cardinality hypotheses. The formal exponent for the cube uses $x\mapsto(x,1-x)$ and queries the first half of a vector of weight $n$ on $2n$ coordinates. For Proposition~\ref{growing} the formal proof uses a moment bound at positive list rate (companion, Section~A.10). The critical-window illustration and Fourier derivation remain paper arguments.
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex (GPT-6) generated and revised the English manuscript, companion note, bibliography, Lean sources, numerical checks and documentation from supplied mathematical notes and instructions. It assisted in the literature search, development and review of the proofs, including the growing-list argument, and the comparison of the formal and written results. The formalization of Lemma~\ref{tuple} incorporates intermediate Lean proofs produced through DeepSeek Harness. Codex completed the real-minor argument used here. The recorded checks used Lean 4.36.0 under WebAssembly with warnings treated as errors and Mathlib 4.36.0 where needed.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{massey} J. L. Massey, ``On the entropy of integer-valued random variables,'' in \emph{Proc. Beijing Int. Workshop on Information Theory}, Beijing, 1988, pp.~C1.1--C1.4. \href{https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI527.pdf}{Workshop paper}.
+\bibitem{he} Z. He, ``The sharp leading constant for adaptive binary coin weighing,'' Zenodo, preprint, ver.~1.0, Dec.~9, 2026. \href{https://doi.org/10.5281/zenodo.25025837}{doi:10.5281/zenodo.25025837}.
+\bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
+\bibitem{er} P. Erd\H{o}s and A. R\'enyi, ``On two problems of information theory,'' \emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.}, vol.~8, pp.~229--243, 1963. \href{https://www.renyi.hu/~p_erdos/1963-12.pdf}{Full text}.
+\bibitem{lin65} B. Lindstr\"om, ``On a combinatorial problem in number theory,'' \emph{Canad. Math. Bull.}, vol.~8, no.~4, pp.~477--490, 1965. \href{https://doi.org/10.4153/CMB-1965-034-2}{doi:10.4153/CMB-1965-034-2}.
+\bibitem{cm} D. G. Cantor and W. H. Mills, ``Determination of a subset from certain combinatorial properties,'' \emph{Canad. J. Math.}, vol.~18, pp.~42--48, 1966. \href{https://doi.org/10.4153/CJM-1966-007-2}{doi:10.4153/CJM-1966-007-2}.
+\bibitem{dja} A. G. D'yachkov, ``On a search model of false coins,'' in \emph{Topics in Information Theory} (Keszthely, 1975), I. Csisz\'ar and P. Elias, Eds., Colloq. Math. Soc. J\'anos Bolyai, vol.~16. North-Holland, 1977, pp.~163--170.
+\bibitem{lin75} B. Lindstr\"om, ``Determining subsets by unramified experiments,'' in \emph{A Survey of Statistical Designs and Linear Models}, J. N. Srivastava, Ed. North-Holland, 1975, pp.~407--418.
+\bibitem{pooled} A. El Alaoui, A. Ramdas, F. Krzakala, L. Zdeborov\'a, and M. I. Jordan, ``Decoding from pooled data: Sharp information-theoretic bounds,'' \emph{SIAM J. Math. Data Sci.}, vol.~1, no.~1, pp.~161--188, 2019. \href{https://doi.org/10.1137/18M1183339}{doi:10.1137/18M1183339}.
+\bibitem{fl} U. Feige and A. Lellouche, ``Quantitative group testing and the rank of random matrices,'' 2020. \href{https://arxiv.org/abs/2006.09074}{arXiv:2006.09074}.
+\bibitem{sc} J. Scarlett and V. Cevher, ``Phase transitions in the pooled data problem,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol.~30, 2017. \href{https://proceedings.neurips.cc/paper_files/paper/2017/hash/1700002963a49da13542e0726b7bb758-Abstract.html}{Conference paper}. \href{https://arxiv.org/pdf/1710.06766\#page=15}{Appendix D}.
+\bibitem{bsh} N. H. Bshouty, ``Optimal algorithms for the coin weighing problem with a spring scale,'' in \emph{Proc. 22nd Annu. Conf. Learning Theory}, 2009. \href{https://www.learningtheory.org/colt2009/papers/004.pdf}{Conference paper}.
+\bibitem{mart} A. Martinsson, ``Optimal schemes for combinatorial query problems with integer feedback,'' \emph{Combin. Theory}, vol.~3, no.~2, Art.~18, 2023. \href{https://doi.org/10.5070/C63261997}{doi:10.5070/C63261997}.
+\bibitem{stage} M. Soleymani and T. Javidi, ``Quantitative group testing with tunable adaptation,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2024, pp.~3017--3022. \href{https://doi.org/10.1109/ISIT57864.2024.10619221}{doi:10.1109/ISIT57864.2024.10619221}.
+\bibitem{learn} M. Soleymani and T. Javidi, ``Learning to ask: Decision transformers for adaptive quantitative group testing,'' 2025. \href{https://arxiv.org/abs/2509.01723}{arXiv:2509.01723}.
+\bibitem{fhj} S. H. Florin, M. H. Ho, and Z. Jiang, ``On the binary adder channel with complete feedback, with an application to quantitative group testing,'' \emph{IEEE Trans. Inf. Theory}, vol.~68, no.~5, pp.~2839--2856, May 2022. \href{https://doi.org/10.1109/TIT.2021.3137965}{doi:10.1109/TIT.2021.3137965}.
+\bibitem{karp} F. Karpelevitch, ``Certified exact bounds for adaptive quantitative group testing with two defectives,'' 2026. \href{https://arxiv.org/abs/2609.38489}{arXiv:2609.38489}.
+\bibitem{ms} A. Martinsson and P. Su, ``Mastermind with a linear number of queries,'' \emph{Combin. Probab. Comput.}, vol.~33, pp.~143--156, 2024. \href{https://doi.org/10.1017/S0963548323000366}{doi:10.1017/S0963548323000366}.
+\bibitem{matpic} Matpic, ``How few distances fix a word,'' Nov.~2, 2026. \href{https://www.matpic.com/essays/how-few-distances-fix-a-word/\#why-half-a-logarithm}{Why half a logarithm?}
+\bibitem{johnson} O. Johnson, ``Strong converses for group testing in the finite blocklength regime,'' \emph{IEEE Trans. Inf. Theory}, vol.~63, no.~9, pp.~5923--5933, 2017. \href{https://doi.org/10.1109/TIT.2017.2697358}{doi:10.1109/TIT.2017.2697358}.
+\bibitem{gu} Y. Gu, ``Zero-error communication over adder MAC,'' 2018. \href{https://arxiv.org/abs/1809.07364}{arXiv:1809.07364}.
+\bibitem{kw} J. Kivinen and M. K. Warmuth, ``Exponentiated gradient versus gradient descent for linear predictors,'' \emph{Inform. Comput.}, vol.~132, pp.~1--63, 1997. \href{https://doi.org/10.1006/inco.1996.2612}{doi:10.1006/inco.1996.2612}.
+\bibitem{tas} L. V. Truong, M. Aldridge, and J. Scarlett, ``On the all-or-nothing behavior of Bernoulli group testing,'' \emph{IEEE J. Sel. Areas Inf. Theory}, vol.~1, no.~3, pp.~669--680, 2020. \href{https://doi.org/10.1109/JSAIT.2020.3039790}{doi:10.1109/JSAIT.2020.3039790}.
+\bibitem{hkr} M. Hahn-Klimroth, D. Kaaser, and M. Rau, ``Doubly regular pooling schemes for approximate recovery in quantitative group testing,'' \emph{IEEE Trans. Inf. Theory}, vol.~72, no.~12, pp.~8969--8981, 2026. \href{https://doi.org/10.1109/TIT.2026.3734855}{doi:10.1109/TIT.2026.3734855}.
+\bibitem{hkrpre} M. Hahn-Klimroth, D. Kaaser, and M. Rau, ``Efficient approximate recovery from pooled data using doubly regular pooling schemes,'' 2023. \href{https://arxiv.org/abs/2303.00043}{arXiv:2303.00043}.
+\bibitem{fjz} A. Ferber, V. Jain, and Y. Zhao, ``On the number of Hadamard matrices via anti-concentration,'' \emph{Combin. Probab. Comput.}, vol.~31, pp.~455--477, 2022. \href{https://doi.org/10.1017/S0963548321000377}{doi:10.1017/S0963548321000377}.
+\bibitem{ks} M. Kwan and L. Sauermann, ``Resolution of the quadratic Littlewood--Offord problem,'' \emph{Compos. Math.}, vol.~161, no.~12, pp.~3089--3139, 2025. \href{https://doi.org/10.1112/S0010437X25102789}{doi:10.1112/S0010437X25102789}.
+\bibitem{ghk} V. Guruswami, J. H{\aa}stad, and S. Kopparty, ``On the list-decodability of random linear codes,'' \emph{IEEE Trans. Inf. Theory}, vol.~57, no.~2, pp.~718--725, 2011. \href{https://doi.org/10.1109/TIT.2010.2095170}{doi:10.1109/TIT.2010.2095170}.
+\end{thebibliography}
+\end{document}

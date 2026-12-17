@@ -1,0 +1,283 @@
+% Helin Zhao. Self-contained source. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Proof Companion for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\evensidemargin}{0.075in}
+\setlength{\textheight}{8.83in}
+\setlength{\topmargin}{-0.38in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{16pt}
+\setlength{\footskip}{30pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\emph{#1.}\enspace}
+  {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\setX}{\mathcal X}
+\newcommand{\Pna}{P_{\rm na}}
+\newcommand{\Pad}{P_{\rm ad}}
+\newcommand{\Qz}{Q_{\rm z}}
+\begin{document}
+\title{Proof Companion for Adaptive\\ Quantitative Group Testing}
+\author{Helin Zhao}
+\date{}
+\maketitle
+\noindent This note accompanies \emph{A Sharp Success Exponent for Adaptive Quantitative Group Testing}. It gives the integer proof behind the success exponent and describes the formal statements in the eleven standalone source files. It uses the paper's notation. In particular $N=\binom nk$, $H=\log_2 N$, $\ell=\log_2 k$, $g=\log_2\ell$, and $q,L$ are the hard test budget and list bound. Section and lemma references to the paper are marked explicitly. Section~A.10 gives the proof of Proposition~1 used in Lean.
+\appendix
+\section{Formal results and alternative proofs in Lean 4}\label{lean}
+
+Here we give a discrete proof of the converse exponent. It controls the sum of absolute errors at a chosen scale. All inequalities in the finite argument can be expressed over the natural numbers. The discrete calculation uses only elementary integer operations. Section~\ref{leanLimit} connects it to a Mathlib proof of the matching limit. The constants in the discrete calculation are less sharp than those in Lemma~1 of the paper.
+
+\begin{theorem}[Discrete converse]\label{disc}
+Let \(n,k,t,s\) be positive integers and \(h,q\) be nonnegative integers such that
+\begin{equation}\label{paramsInt}
+ n\le k2^h,\qquad 2k\le ts,\qquad t^2h\le q.
+\end{equation}
+On any family of distinct weight-\(k\) inputs, a deterministic adaptive strategy using \(q\) tests and lists of size at most \(L\) succeeds on at most \(L(64s)^q\) inputs.
+\end{theorem}
+
+\subsection{A bound on cumulative absolute error}
+Put \(A=4kt\) and \(M_0=q(2k+1+s)+Ah\). Start every item at score \(f_i=0\). For integers in \([0,M_0]\) put
+\[
+ w(u)=(A+1)^u A^{M_0-u},\qquad W=\sum_{i=1}^n w(f_i).
+\]
+The recurrence \(A(w(u+1)-w(u))=w(u)\) implies monotonicity. Summing first differences between \(u\) and \(v\) on either side of \(v\) gives
+\begin{equation}\label{support}
+ A w(v)+u w(v)\le A w(u)+v w(v).
+\end{equation}
+In particular \(w(u+A)\ge2w(u)\) whenever the arguments fit.
+
+For \(0\le d\le2k\), we have \(2d\le A\) and \(2d^2\le As\) by \eqref{paramsInt}. Taking \(v=u+d\) in \eqref{support} gives
+\(A(w(u+d)-w(u))\le d w(u+d)\), hence \(w(u+d)\le2w(u)\).
+It follows that \(d(w(u+d)-w(u))\le (2d^2/A)w(u)\le s w(u)\). Consequently
+\begin{equation}\label{grow}
+ A w(u+d)\le(A+d+s)w(u).
+\end{equation}
+
+For a query with bits \(r_i\) and answer \(y\), predict \(p\) before seeing \(y\) and then increase score \(f_i\) by \(d_i\), where
+\[
+ p=\floor{\frac{k\sum_i r_i w(f_i)}{W}},\qquad
+ d_i=\begin{cases}
+ k-p+kr_i,&y\ge p,\\
+ p+k(1-r_i),&y<p .
+ \end{cases}
+\]
+All increments lie between zero and \(2k\). The sum over the marked items is \(k(k+|y-p|)\). The weighted sum over all items is at most \((k+1)W\), since the weighted mean of \(kr_i\) is in \([p,p+1)\). By \eqref{grow}, after one step \(A W_{\rm new}\le(A+k+1+s)W\). On the other hand, \eqref{support} gives \(A w(v+k+1+s)\ge(A+k+1+s)w(v)\). Induction over the \(q\) steps therefore bounds the final mass by
+\[
+ W\le n w(q(k+1+s))\le k w(v_*),\qquad v_*=q(k+1+s)+Ah .
+\]
+The last inequality uses \(h\) doublings. Our choice of \(M_0\) covers both the scores and the comparison arguments.
+
+Now sum \eqref{support} with \(u=f_i,\ v=v_*\) over the marked items. Since their total weight is at most \(k w(v_*)\), their total score is at most \(k v_*\). Subtract the baseline \(qk^2\) and divide by \(k\) to obtain
+\begin{equation}\label{abs}
+ \sum_{j=1}^q |y_j-p_j|\le q(1+s)+Ah\le4sq .
+\end{equation}
+Indeed \(Ah=4kth\le2st^2h\le2sq\).
+
+\subsection{Encoding the answers}
+\begin{proof}[Completion of Theorem~\ref{disc}]
+Write each absolute error as \(us+r\) with \(0\le r<s\). Store \(2r+\mathbf{1}_{\{y\ge p\}}\) as a digit of radix \(2s\), followed by \(u\) ones and a zero in binary. For precision, if \(z\) is the code for the remaining answers, the new code is
+\[
+ 2r+\mathbf{1}_{\{y\ge p\}}+2s\,U(u,z),\qquad
+ U(0,z)=2z,\quad U(u+1,z)=2U(u,z)+1 .
+\]
+Use zero for the empty tail. Division with remainder recovers the digit, and parity recovers \(u\) and \(z\). The history determines the prediction, so induction recovers the full transcript.
+
+If the sum of the quotients is at most \(B\), the code is less than \((4s)^q 2^B\). Indeed the tail is less than \((4s)^{q-1}2^{B-u}\), unary coding multiplies this strict upper bound by \(2^{u+1}\), and adjoining the digit multiplies it by \(2s\). By \eqref{abs} take \(B=4q\). Each code allows at most \(L\) correct inputs.
+\end{proof}
+
+\subsection{What the formal statements imply}
+With \(t=2^a\), \(s=2^{b+1}\), the bound is \(2^{(b+7)q}L\) provided \(k\le 2^{a+b}\) and \(2^{2a}h\le q\). The finite theorem \emph{QGT.factorTwo} includes the following parameter choice. Let \(E,G,J,m,l,D\) be nonnegative integers with
+\begin{align*}
+ 2^{E-1}\le k\le2^E,\quad E\le 2^G,\quad G+J+2\le E,\quad n\le k2^h,\\
+ kh\le2m,\quad m\le2^J E q,\quad L\le2^l .
+\end{align*}
+For a population of at least \(2^m\) distinct weight-\(k\) inputs and any finite list of seeds, if
+\begin{equation}\label{deficit}
+ (E+G+J+17)q+2(D+l)\le2m,
+\end{equation}
+then \(2^D\) times the number of successful seed--input pairs is at most the number of all such pairs. Indeed, choose \(a=\floor{(E-G-J-2)/2}\) and \(b=E-a\). Then \(2^{2a+1+J}E\le k\), so \(2^{2a}h\le q\), and \(2(b+7)\le E+G+J+17\). Apply the preceding count for each seed and sum.
+
+\subsection{From counts to the asymptotic strong converse}\label{rateLean}
+The Lean proof uses the dyadic estimate preceding \eqref{deficit} with a different choice of scale. This avoids a lower bound on \(q\), including when \(c=0\). Let \(U\) be the maximum number of correctly decoded inputs on the full layer, so that \(P=U/N\) for optimal uniform-average recovery. The formalization enumerates length-\(n\) binary words of weight \(k\) without repetition and proves the Pascal recurrence for their number.
+
+\paragraph{A uniform power bound.}
+For each integer \(T\ge1\), the bound
+\begin{equation}\label{natRate}
+ U^{2T}\le k^{(T+1)q}NL^{2T}
+\end{equation}
+holds for \(k\ge 2^{2T(8T(T+1)+18)}\), \(n\ge2k\), and all \(q\). To see how the extra factor \(N\) arises, put
+\[
+ h=1+\floor{\log(n/k)},\quad e=\floor{\log k},\quad
+ g_0=\floor{e/(2T)},\quad a=\floor{(e-g_0)/2},\quad b=e+1-a.
+\]
+Then \(n\le k2^h\) and \(N\ge2^{k(h-1)}\) by choosing one item from each of \(k\) disjoint blocks of size \(2^{h-1}\). The formal proof obtains this inequality from Pascal's recurrence. Append \(2^{2a}h\) tests and discard their answers in decoding. The dyadic estimate bounds \(U\) by \(2^{(b+7)(q+2^{2a}h)}L\). Our cutoff ensures
+\[
+ 2T(b+7)\le (T+1)e,\qquad
+ 2(T+1)e\le g_0^2\le 2^{g_0}.
+\]
+Indeed \(2(b+7)\le e+g_0+17\), \(2Tg_0\le e<2T(g_0+1)\) and \(g_0\ge8T(T+1)+18\). Thus \(2T(b+7)2^{2a}h\le kh/2\le k(h-1)\), giving \eqref{natRate}.
+
+\paragraph{Rational tests for the limit.}
+Take integers \(t>0\) and \(A,B,R\ge0\). For all \(k\) above the cutoff with \(T=3t\),
+\begin{equation}\label{cutRate}
+ k^{qt}\le N^A,\quad L^t\le N^B,\quad A+2B+2R<2t
+ \quad\Longrightarrow\quad U^t N^R\le N^t .
+\end{equation}
+Indeed \(k^q\le N^2\) and \eqref{natRate} gives \(U^{6t}N^{6R}\le N^{3A+3+6B+6R}\le N^{6t}\). This absorbs all rounding costs in the strict integer gap.
+
+The theorem \emph{QGT.Rate.adaptiveLimsup} tests the upper limit against rationals. Represent \(c,\lambda\) by the predicates \(A/m>c\), \(B/m>\lambda\), for positive integers \(m\). The hypotheses require the corresponding bounds \(k^{qm}\le N^A\) and \(L^m\le N^B\) eventually for each such test. For a rational \(r/t>0\), the condition
+\[
+ r/t < 1-c/2-\lambda
+\]
+is equivalent by rational density to the existence of such \(A,B,m\) with \(At+2Bt+2rm<2mt\). Applying \eqref{cutRate} at the common denominator \(mt\) and cancelling the \(m\)-th power gives \(U^t N^r\le N^t\) eventually. This is precisely \(H^{-1}\log P\le-r/t\). The test \(r=0\) always holds. Together these tests express
+\[
+ \limsup H^{-1}\log P\le -\pos{1-c/2-\lambda}.
+\]
+For one guess, \emph{belowTwo} also directly proves \(2^D U\le N\) eventually for every natural \(D\) whenever \(q\log k/H\) is eventually bounded above by a rational strictly below two.
+
+\subsection{A matching limit in Lean}\label{leanLimit}
+For optimal deterministic uniform-average success, the formalization also derives the real-valued limit directly. Taking logarithms in \eqref{natRate} gives, for each fixed positive integer \(T\) and all sufficiently large \(k\),
+\[
+ \frac{\log P}{H}
+ \le \frac{q\ell}{2H}+\frac{\log L}{H}-1+
+ \frac{1+q\ell/H}{2T}.
+\]
+The upper limit is at most \(c/2+\lambda-1+(1+c)/(2T)\). Now let \(T\) tend to infinity and use \(P\le1\). This order of limits permits the cutoff on \(k\) to depend on \(T\).
+
+For the reverse bound, take all binary matrices with equal weights. Two finite bijections count competing supports and rows on which a pair agrees. For the second, flip the bits on the \(j\) positions marked only in the competing support. The transformed row must select exactly \(j\) of the \(2j\) differing positions. Counting matrices row by row gives (10) of the paper. In each nonempty fiber of size \(M\), retaining any \(\min(M,L)\) inputs succeeds on a fraction \(\min(1,L/M)\). Summing these fractions over inputs and averaging over matrices gives a fixed matrix and a deterministic decoder meeting (11) of the paper under the uniform law.
+
+For clarity, the formal proof uses a slightly smaller cutoff than Section~3 of the paper. Write \(t=\ln k\), \(h=\ln N\) and \(C=3(2/\ln 2+1)\). For \(t\ge1\) it proves
+\[
+ \E M-1\le
+ \exp(Ch/t^2-q\ln 2)+N\exp\bigl(-q(t-3\ln t)/2\bigr).
+\]
+Indeed \(k\ln n\le (2/\ln 2+1)th\) by (1) of the paper. For \(1\le j\le k/t^3\), the factor \(k\) for the number of terms and the two binomial coefficients together are at most \(n^{3j}\). For larger \(j\), use \(p_j^2\le1/(j+1)\) and sum the multiplicities. After division by \(L\), the second term has normalized natural logarithm tending to \(1-c/2-\lambda\). The first has upper exponent at most zero. Under strict supercriticality both ratios vanish, since \(h/t\to\infty\) and \(c\ln 2+\lambda>0\). The decoder reads the fixed rows in order, so its test at each step depends only on the length of the history. This embeds the construction in the strategy class used for the upper bound.
+
+\subsection{Scope of the formal results}
+In \emph{Feedback.lean}, \emph{sharpExponent} and \emph{reliable} check the uniform-average exponent and strict supercritical convergence for optimal adaptive recovery and a sequence of fixed designs. The sources are standalone Lean files. Each is checked separately, so shared declarations can occur in more than one file. The accompanying verification guide identifies the terminal statements and the common definitions. Here we explain how choices of representation affect the claims.
+
+\paragraph{Randomness and fixed tests.}
+In \emph{WorstRate.lean}, the predicate \emph{Best} pairs a worst-input guarantee achieved by a finite lottery with an upper bound on every deterministic uniform average. Its definition allows arbitrary real weights. The policy sees the reverse history of counts. Requiring the next row to depend only on the length of that history gives the fixed-test class. A permutation acts on the queried sets and is undone on the output list. The formal argument proves invariance of the full transcript and of the number of missed marks. Averaging over permutations on the items thus produces the same success probability on every input. The theorem \emph{worstExponent} treats either class, including convergence to one under strict supercriticality.
+
+The separate theorem \emph{arbitraryUpper} in \emph{Symmetry.lean} allows a common probability space of seeds with measurable success events. A seed determines the subset of the weight layer on which the decoder succeeds. Partitioning the seed space by this finite-valued map reduces the uniform average to a convex combination of deterministic averages. This argument applies also to partial recovery.
+
+\paragraph{Sparse partial recovery.}
+For sparse supports we assume $n/k\to\infty$. The proof of \emph{partialExponent} in \emph{PartialRecovery.lean} uses the following coarse covering estimate. A guess covers at most $2^k\binom nd$ supports. Indeed one may retain $k-d$ of its elements and add $d$ other elements. The logarithmic loss relative to the exact volume is negligible on the scale of the theorem.
+
+For the lower bound let $B$ be a block of size $m$ and $S=|X\cap B|$. Averaging over the weight layer, the formal proof establishes
+\[
+ (n-1)\,\mathbb E (nS-km)^2=k(n-k)m(n-m)
+\]
+by exchanging one coordinate of $B$ with one outside it. To see the identity, put $U=nS-km$. Summing the change under all such transpositions gives $\mathbb E U=0$ and $\mathbb E U^2=n\mathbb E[(m-S)(k-S)]$. Expansion gives the display.
+
+The formal decoder embeds the local support into $[n]$ by setting the other bits to zero. It queries a common matrix restricted to the block, with a common random permutation of coordinates. The decoder may use the measured local weight. The proof averages over the matrix and permutation before selecting a single design. Using $n$ in place of the block size in the competitor count changes the local entropy by $O(k)$ for a fixed positive block fraction. For zero limiting test rate a separate argument uses no measurements. Each input contains a subset of the selected size $u\ge k-d$, and a randomized blind list can cover that subset without knowing its identity.
+
+\subsection{Alternative proofs of the zero-error bounds}
+\paragraph{The lower bound.}
+The file \emph{SharpLower.lean} gives a direct count for trees with distinct terminal transcripts. In this paragraph all logarithms are natural. Write $h=\ln N$, $l=\ln k$, and let $p$ be a strictly positive probability vector on the items. For a support $x$ define
+\[
+ F(p,x)=\sum_{i\in x}\ln(kp_i)\le0 .
+\]
+Start with uniform $p$, so $F(p,x)=-k\ln(n/k)\ge-h$. For a query $S$ with count $j$, put $b=p(S)$ and choose $u=t$ for $j\ge kb$ and $u=-t$ otherwise. Multiply the weights in $S$ by $1+u$ and the other weights by $1-u$, then normalize. For $0<t\le1/10$ the inequalities
+$\ln(1\pm t)\ge\pm t-51t^2/50$ and $\ln(1+w)\le w$ give
+\[
+ F(p',x)-F(p,x)\ge 2t|j-kb|-\tfrac{51}{50}kt^2.
+\]
+For any $s>0$ the sum of $\exp(-|j-kb|/s)$ over the possible counts is at most $2(s+1)$ by two geometric sums. Induct on the remaining depth, weighting each support by $\exp(F(p,x)/(2ts))$. At depth zero at most one support remains. At each earlier node the preceding two inequalities bound the sum of the children's contributions, giving
+\[
+ h-\frac{h}{2ts}\le q\left(\ln(2(s+1))+\frac{51kt^2}{100ts}\right).
+\]
+Take $t=\sqrt{l/(2k)}$ and $s=kt$. Then $2ts=l$. For large $l$, the right side is at most $q((l+\ln l+0.7)/2+0.52)$. Rearranging and converting back to bits gives the lower inequality in (3) of the paper. This proof avoids the Gaussian volume estimate of Section~2 of the paper.
+
+\paragraph{The upper bound.}
+The file \emph{SharpUpper.lean} uses $D=\lfloor k/64\rfloor$ and $r=\lfloor(\ln k)/3\rfloor$. Its theorem \emph{explicitUpper} has exactly the first-batch size in (3) of the paper. The statement asserts injectivity of the transcript after one further row depending only on the first answers.
+
+For Lemma~4 of the paper the formal proof uses finitely supported elements of a real group algebra. For a block of columns $B$ write $V_B=\prod_{j\in B}(X^{v_j}+X^{-v_j})$, where $X^uX^v=X^{u+v}$. Replacing bits by signs changes only the target and scale. For symmetric polynomials put $E(P)=[X^0]P^2$. Squaring coefficient differences gives
+\[
+ 2[X^z]PQ\le E(P)+E(Q),\qquad
+ 2E(ABW)\le E(A^2W)+E(B^2W).
+\]
+The second inequality uses the first at zero with $P=A^2W$ and $Q=B^2W$. Maximize $E$ over products of $s=\lfloor b/2\rfloor$ block polynomials with replacement. If $s>0$, fix a factor occurring in a maximizer and maximize its multiplicity among maximizers. If another factor occurs, both replacements in the second inequality preserve maximality, contradicting this choice. For a pure power $E(V_B^s)=\binom{2s}{s}^r$ by linear independence of the columns. Applying the first inequality to two groups of $s$ blocks, conditioning on all remaining bits and dividing by $2^{2sr}$ gives $p_s^r\le b^{-r/2}$. Indeed $p_s^2\le 1/(2s+1)$ by induction from $p_0=1$, since $(2s+1)(2s+3)<(2s+2)^2$ and $p_{s+1}/p_s=(2s+1)/(2s+2)$. This covers odd $b$ and $b=1$.
+
+\subsection{Gaussian smoothing and posterior variance}\label{gaussianLean}
+The file \emph{GaussianTree.lean} also checks the analytic route to Lemma~1 of the paper and the finite posterior bound in Section~5 of the paper. It uses natural logarithms, so the bound on the number of leaves takes the form $\exp((\ln 2)B(q))$. The theorem \emph{representatives} chooses one input for every distinct answer string. Only reachability matters in this count.
+
+\paragraph{The Gaussian comparison.}
+Theorems \emph{drop} and \emph{path} implement the two-sided rescaling in Section~2 of the paper. The potential is $k^2D(u\Vert p)/2$, including when some unmarked coordinates have zero mass. The theorem \emph{separate} proves that a point in two translated cubes forces equality of the full answer strings. Here the intervals are open on the left, which changes no integral.
+
+For clarity, the formalization evaluates the Gaussian comparison one coordinate at a time. For $\beta>0$ write $g_\beta(x)=\sqrt{\beta/\pi}\exp(-\beta x^2)$ and $I_z=(z-1/2,z+1/2]$. The one-dimensional calculation is
+\[
+ \int_{I_z}\ln g_\beta(x)\,dx
+ =-\tfrac12\ln(\pi/\beta)-\beta(z^2+1/12).
+\]
+For a box, add the log integrals and multiply the masses. Denote these quantities by $J_i$ and $G_i$ for representative $i$. At a node the intervals indexed by $0,\ldots,n$ are consecutive unit intervals. Unreachable children contribute zero. Summing over the children and then inducting on depth gives $\sum_i G_i\le1$. The exponential tangent inequality gives $\exp J_i\le G_i$. For $m>0$ representatives this yields
+\[
+ \frac1m\sum_i(-\ln m-J_i)\ge\sum_i(1/m-G_i)\ge0 .
+\]
+This is the smoothed relative entropy comparison in \emph{smoothedKL}. The formal proof works directly with these iterated integrals. Taking $\beta=1/(2v)$ gives the leaf bound in \emph{viaKL} and the list count in \emph{gaussianList}. The zero-query case is handled separately.
+
+\paragraph{Posterior means.}
+A history corresponds to a finite set $T$ of representatives. Let $M_T$ be its coordinatewise mean and partition $T$ into nonempty children $T_j$ by the next count. For any vector $p$, expansion gives
+\[
+ \sum_{x\in T_j}\|x-p\|^2
+ =\sum_{x\in T_j}\|x-M_{T_j}\|^2+|T_j|\|M_{T_j}-p\|^2.
+\]
+Taking $p=M_T$ and projecting the last difference onto the query proves the variance budget by telescoping. In \emph{totalVariance}, the sum over all representatives is at most $|T_{\rm root}|n^2/4$. The proof of \emph{posteriorList} combines this calculation with the conditional integer entropy bound using one common Gaussian parameter at all nodes. Optimizing it at the root gives the same bound as Jensen's inequality in Section~5 of the paper.
+
+On the weight layer, put $p_T=M_T/k$. Theorems \emph{entropyDebt} and \emph{towerDebt} express the potential as $|T|k^2(h(p_T)-\ln k)/2$ and its decrease as the sum of the child divergences weighted by $|T_j|k^2/2$. The child posterior minimizes the aggregate divergence over predictors. Comparing with the two-sided rescaling gives \emph{sparseVariance} and \emph{posteriorLayer}.
+
+\subsection{Stopping rules and the seven-item example}
+In \emph{StoppingAlgorithm.lean}, an algorithm uses a query tree, a finite integer stopping time constant on each stopped history, and a decoder returning at most one support from that history. The success event is membership in its actual output. The auxiliary description used for truncation specifies a success flag and a valid decoder at each cutoff $m$. The latter must recover every flagged input stopped by $m$. To pass from an algorithm to a certificate, keep exactly those successful inputs stopped by $m$ that agree with the observed prefix. Causality and the single-guess restriction give at most one such input. Conversely, at a stopped history use the corresponding cutoff decoder and discard unflagged outputs. This realizes the specified success event exactly.
+
+For a common random seed the measurable events are success and the integer time tails for each input. The theorem \emph{tailIntegral} integrates $\sum_{j\ge0}\mathbf1_{\{T>j\}}$ and \emph{costIff} identifies a nonnegative upper bound on the integral with the same bound on all finite tail sums. Theorem \emph{algorithmIff} proves equivalence of the feasible budgets, and \emph{actualExpectedCost} gives Corollary~1 of the paper for the algorithm description.
+
+In \emph{SevenQueries.lean}, \emph{allPairs} identifies the population with all $1\le i<j\le7$. The theorem \emph{queryCount} checks subset counts. Encoding a triple of answers by $a+3b+9c$ preserves equality by \emph{noCarry}. For fixed tests this code is the sum of the two column codes. Theorem \emph{actualOptima} bounds the number of successes for all fixed triples and legal decoders, exhibits a decoder with 20 successes and verifies the adaptive tree with 21 successes.
+
+The developments check specific mathematical statements. The files use separate representations of the same testing model. The checks do not cover every line of the article, the Fourier derivation in Section~4 of the paper, the critical-window illustration, efficiency or claims about prior literature.
+
+\raggedright\paragraph{Reproduction and disclosure.}
+See \emph{verification/formal-audit.md} for the WebAssembly checks. OpenAI Codex (GPT-6) generated this note and the Lean developments with intermediate proofs for Lemma~5 from DeepSeek Harness. The paper gives the full disclosure.
+\clearpage
+\subsection{Growing zero-error lists}\label{moreLists}
+In \emph{GrowingLists.lean}, \emph{decoderIff} identifies zero-error list recovery with a bound of $L$ on every transcript fiber of the weight layer. A valid decoder must contain the entire fiber, and outputting that fiber suffices. The predicate \emph{possible} uses a function from histories to subsets. With the fixed flag enabled, histories of the same length must induce the same query. The theorem \emph{convertFixed} converts a binary matrix to such a policy and relates equality of transcripts to equality of integer row counts. The theorem \emph{attained} proves eventual attainment of the least feasible budget.
+
+\paragraph{A finite moment estimate.}
+Let $A$ be any family of $N_A$ binary inputs, and let $M_y$ denote the size of the fiber $F_y$ for a matrix of $q$ independent fair rows. For integers $b\ge1$ and $r\ge0$ with $br\le D$, put $V=\sum_{i=0}^D\binom ni$ and $K=2^rV$. The theorem \emph{exactMoment} gives
+\[
+ \mathbb E\sum_y M_y^{r+1}
+ \le N_A\big(K+N_A b^{-q/2}\big)^r .
+\]
+The sum ranges over attained answers. To see the recursion, let $G_j(F)$ count the ordered $(j+1)$-tuples in $F$ whose nonzero binary combinations of difference rows all have weight greater than $D$. In particular $G_0(F)=|F|$. Each prefix admits all continuations except possibly those within distance $D$ of its binary affine span. Consequently, for $j<r$,
+\[
+ |F|G_j(F)\le K G_j(F)+G_{j+1}(F).
+\]
+For $Z_{j,d}=\mathbb E\sum_y G_j(F_y) M_y^d$, the disjoint-bases argument gives $Z_{j,0}\le N_A(N_A b^{-q/2})^j$. Indeed $bj\le D$ and each tuple collides with probability at most $b^{-jq/2}$. Applying the recursion gives
+\[
+ Z_{j,d+1}\le K Z_{j,d}+ Z_{j+1,d},
+ \qquad
+ Z_{j,d}\le N_A(N_A b^{-q/2})^j(K+N_A b^{-q/2})^d
+\]
+by induction for $j+d\le r$. Set $j=0$ and $d=r$.
+
+\paragraph{Limits.}
+Write $t=\ln k$ and $h=\ln N$. For $c>2(1-\lambda)$ use $q=\lceil ch/t\rceil$, $b=\lceil k/t^4\rceil$ and $D=br$. For fixed $r$ we have $\ln K=o(h)$. If $\lambda>0$, choose $\max(0,1-c/2)<u<\lambda$ and then $r$ with $1+ru<(r+1)\lambda$. Both terms in the parentheses of the moment bound are eventually at most $\exp(uh)$. Thus the expected sum is less than $L^{r+1}$, so some matrix has all fibers of size at most $L$. For $\lambda=0$ choose $1-c/2<u<0$ and $1+ru<0$. Excluding short collisions and separated tuples gives the fixed bound $2^{r-1}$, eventually below $L$.
+
+The weighted tree count in Section~A.7 acquires a factor $L$ at the leaves. This gives the converse in both classes. The theorem \emph{growingLists} combines the bounds by testing the limit against every strictly smaller and strictly larger real number.
+\end{document}

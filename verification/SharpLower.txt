@@ -1,0 +1,3 @@
+'QGT.LB.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.LB.finiteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.LB.explicitLower' depends on axioms: [propext, Classical.choice, Quot.sound]

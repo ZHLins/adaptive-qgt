@@ -1,0 +1,2 @@
+'QGT.Sym.worstExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.cubeExponent' depends on axioms: [propext, Classical.choice, Quot.sound]

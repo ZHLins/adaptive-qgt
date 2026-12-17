@@ -1,0 +1,5 @@
+r=3, D=6: 65536 subfamilies, ordered base tuples 40320
+clustered family: 32 words, 34 items, ordered tuples 645120 column profiles 8 max atom 346499/33554432
+full layer: n=17 k=8 D=3, M 24310 V 834 ordered triples 14237562339000 quadruples at least 298618632498186000
+4096 two-row designs: mean fourth power sum 126335/32
+Odd-block coefficient checks passed for s=0,...,500.

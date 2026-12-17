@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.lean -text
+*.pdf binary
+
+verification/*.txt -text
+checks/*.txt -text
+checks/*.py -text
+lean/*.py -text
+CITATION.cff -text
+.gitignore -text

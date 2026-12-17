@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research preprint."
+type: software
+version: "1.0.0"
+title: "Verification materials for A Sharp Success Exponent for Adaptive Quantitative Group Testing"
+authors:
+  - family-names: Zhao
+    given-names: Helin
+    affiliation: "Beijing Starixs Technology Co., Ltd."
+preferred-citation:
+  type: unpublished
+  title: "A Sharp Success Exponent for Adaptive Quantitative Group Testing"
+  authors:
+    - family-names: Zhao
+      given-names: Helin
+      affiliation: "Beijing Starixs Technology Co., Ltd."
+  year: 2026
+  notes: "Research preprint"

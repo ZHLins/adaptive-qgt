@@ -1,0 +1,7 @@
+'QGT.Batch.exactMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.LB.lowerExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Lists.decoderIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Lists.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Lists.convertFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Lists.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Lists.growingLists' depends on axioms: [propext, Classical.choice, Quot.sound]

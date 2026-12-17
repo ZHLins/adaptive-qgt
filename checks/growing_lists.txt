@@ -1,0 +1,9 @@
+n=10 k=5 r=2 D=2 b=1 row_types=11 rows=1024 nonempty_fibers=4884
+tuples=11491200 types=47 sum_Z=1507161600 fibers_above_4V=2
+n=10 k=5 r=2 D=4 b=2 row_types=11 rows=1024 nonempty_fibers=4884
+tuples=1587600 types=5 sum_Z=172368000 fibers_above_4V=0
+n=12 k=6 r=2 D=2 b=1 row_types=13 rows=4096 nonempty_fibers=23128
+tuples=697481400 types=104 sum_Z=325311571200 fibers_above_4V=6144
+n=12 k=6 r=2 D=4 b=2 row_types=13 rows=4096 nonempty_fibers=23128
+tuples=278770800 types=35 sum_Z=113774152800 fibers_above_4V=0
+All finite checks passed.

@@ -1,0 +1,16 @@
+'QGT.Sym.worstExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.expandSuccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.rateTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.makeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'QGT.Sym.restrictLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Sym.partialExponent' depends on axioms: [propext, Classical.choice, Quot.sound]

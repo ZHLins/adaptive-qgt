@@ -1,0 +1,8 @@
+'Seven.obstruction' depends on axioms: [propext, Quot.sound]
+'Seven.fixedOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.adaptiveOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.noCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.actualOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.queryCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.adaptiveEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
