@@ -1,6 +1,6 @@
 # A Sharp Success Exponent for Adaptive Quantitative Group Testing
 
-**Helin Zhao** · Beijing Starixs Technology Co., Ltd. · Research preprint · First edition
+**Helin Zhao** · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722) · Beijing Starixs Technology Co., Ltd. · Research preprint · First edition
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Proof companion](paper/companion.pdf) · [Lean proof index](verification/formal-audit.md) · [Reproduction notes](verification/README.md)
 
