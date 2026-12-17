@@ -1,23 +1,17 @@
 % Helin Zhao. Self-contained source. Compile twice with pdfLaTeX.
-\documentclass[11pt,letterpaper]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={Proof Companion for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
-\setlength{\textwidth}{6.35in}
-\setlength{\oddsidemargin}{0.075in}
-\setlength{\evensidemargin}{0.075in}
-\setlength{\textheight}{8.83in}
-\setlength{\topmargin}{-0.38in}
-\setlength{\headheight}{12pt}
-\setlength{\headsep}{16pt}
-\setlength{\footskip}{30pt}
-\setlength{\parindent}{1.1em}
-\setlength{\emergencystretch}{1.6em}
-\clubpenalty=10000
-\widowpenalty=10000
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\newcommand{\authorORCID}{0009-0009-9979-1722}
+\hypersetup{pdftitle={Proof Companion for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/\authorORCID}}}
+\setlength{\emergencystretch}{1.7em}
 \raggedbottom
-\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\emph{#1.}\enspace}
-  {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
@@ -33,12 +27,14 @@
 \newcommand{\Pna}{P_{\rm na}}
 \newcommand{\Pad}{P_{\rm ad}}
 \newcommand{\Qz}{Q_{\rm z}}
-\begin{document}
-\title{\vspace*{-12pt}Proof Companion for Adaptive\\ Quantitative Group Testing}
-\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.\quad ORCID iD \href{https://orcid.org/0009-0009-9979-1722}{0009-0009-9979-1722}.}}
+\title{Proof Companion for Adaptive\\ Quantitative Group Testing}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+  \href{https://orcid.org/\authorORCID}{ORCID iD \authorORCID}.}}
 \date{}
+
+\begin{document}
+\pdfbookmark[0]{Proof Companion for Adaptive Quantitative Group Testing}{paperstart}
 \maketitle
-\vspace{-12pt}
 \noindent This note accompanies \emph{A Sharp Success Exponent for Adaptive Quantitative Group Testing}. It gives the integer proof behind the success exponent and describes the formal statements in the eleven standalone source files. It uses the paper's notation. In particular $N=\binom nk$, $H=\log_2 N$, $\ell=\log_2 k$, $g=\log_2\ell$, and $q,L$ are the hard test budget and list bound. Section and lemma references to the paper are marked explicitly. Section~A.10 gives the proof of Proposition~1 used in Lean.
 \appendix
 \section{Formal results and alternative proofs in Lean 4}\label{lean}

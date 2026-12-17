@@ -1,23 +1,17 @@
 % Helin Zhao. Self-contained source. Compile twice with pdfLaTeX.
-\documentclass[11pt,letterpaper]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={A Sharp Success Exponent for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
-\setlength{\textwidth}{6.35in}
-\setlength{\oddsidemargin}{0.075in}
-\setlength{\evensidemargin}{0.075in}
-\setlength{\textheight}{8.83in}
-\setlength{\topmargin}{-0.38in}
-\setlength{\headheight}{12pt}
-\setlength{\headsep}{16pt}
-\setlength{\footskip}{30pt}
-\setlength{\parindent}{1.1em}
-\setlength{\emergencystretch}{1.6em}
-\clubpenalty=10000
-\widowpenalty=10000
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\newcommand{\authorORCID}{0009-0009-9979-1722}
+\hypersetup{pdftitle={A Sharp Success Exponent for Adaptive Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/\authorORCID}}}
+\setlength{\emergencystretch}{1.7em}
 \raggedbottom
-\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\emph{#1.}\enspace}
-  {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
@@ -33,12 +27,14 @@
 \newcommand{\Pna}{P_{\rm na}}
 \newcommand{\Pad}{P_{\rm ad}}
 \newcommand{\Qz}{Q_{\rm z}}
-\begin{document}
-\title{\vspace*{-12pt}A Sharp Success Exponent for Adaptive\\ Quantitative Group Testing}
-\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.\quad ORCID iD \href{https://orcid.org/0009-0009-9979-1722}{0009-0009-9979-1722}.}}
+\title{A Sharp Success Exponent for Adaptive\\ Quantitative Group Testing}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+  \href{https://orcid.org/\authorORCID}{ORCID iD \authorORCID}.}}
 \date{}
+
+\begin{document}
+\pdfbookmark[0]{A Sharp Success Exponent for Adaptive Quantitative Group Testing}{paperstart}
 \maketitle
-\vspace{-12pt}
 \begin{abstract}
 A quantitative group test counts the marked items in a chosen subset. For a growing, known number of marks, we show that even adaptive tests require twice the counting bound to leading order for exact identification with nonvanishing success. Let $k\to\infty$, $n\ge2k$, and $H=\log_2\binom nk$. If every execution uses at most $q$ tests, $1\le L\le\binom nk$, $q\log_2 k/H\to c$, and $\log_2 L/H\to\lambda$, the optimal probability $P$ of exact recovery with a list of size $L$ satisfies $(\log_2 P)/H\to-\max\{1-c/2-\lambda,0\}$. The exponent holds for adaptive and fixed tests, for uniform inputs and for randomized worst-input recovery. The converse counts reachable transcripts by controlling squared prediction error on every path. For sparse supports, allowing each guess to miss a fraction $\delta$ of the marks adds $\delta$ to the list rate. For zero-error identification, one fixed batch and a single answer-dependent test attain the optimal leading cost. When $L\to\infty$, fixed tests alone suffice for zero-error lists at normalized cost $2(1-\lambda)+o(1)$. Lean 4 proofs cover the success exponent and both zero-error results.
 \end{abstract}
@@ -458,7 +454,6 @@ This gives $R^2$ in expectation and proves Lemma~\ref{tree} by conditional entro
 
 For zero error, \eqref{zb} on the central layer and Cantor--Mills \cite{cm} on the cube recover the unsigned estimate $2n/\log n+O(n\log\log n/(\log n)^2)$ of He \cite{he}.
 
-\clearpage
 \section{A finite advantage of feedback}\label{small}
 For $n=7$, $k=2$, $q=3$, $L=2$, the optimal uniform success probabilities are
 \[
@@ -493,7 +488,6 @@ Feedback can make a single test unusually informative. The pathwise error budget
 
 Can fixed tests attain the single-guess zero-error constant throughout $k\to\infty$, $k=o(n)$? Proposition~\ref{growing} allows any diverging list but leaves bounded lists open in our analysis. Two other questions concern the second-order effect of feedback in \eqref{zb} and efficient construction and decoding for the two-batch guarantee.
 
-\clearpage
 \appendix
 \section{Formal results and proof correspondence}\label{lean}
 The accompanying Lean 4 files give independent routes to several of the bounds. Table~\ref{scope} identifies the results by source file. The companion note gives the discrete proof, the parameter choices and the correspondence between the formal models. The files are checked separately and share definitions. This does not constitute a single formal equivalence theorem between all representations.
