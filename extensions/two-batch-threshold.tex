@@ -105,6 +105,23 @@ maximum entropy and subadditivity gives
 Consequently at \eqref{budget} every fixed design has
 \(P=O(g^{11}/\ell^c)=o(1)\). The bound extends to mixtures by averaging.
 
+\paragraph{Why one direction matters.}
+Each bucket containing one mark supplies a binary address.
+Imagine learning all the relative parities of one bit across
+a group of such buckets. Two complementary bit patterns remain.
+A pool matching the first pattern then counts either all these
+marks or none of them. The same effect occurs on a subset of
+buckets whenever the two possible patterns differ there.
+
+With only two batches, the first tests must be fixed before we
+know which buckets contain one mark. We therefore choose a parity
+matrix in advance. Once we restrict its columns to the buckets
+with exactly one mark, we want two possible patterns, far apart.
+Section~2 shows how to preserve this ambiguity despite observing
+integer counts. Section~3 recovers the local counts at low cost.
+Section~4 uses the ambiguity to separate competing supports.
+Section~5 gives a different construction near half density.
+
 \section{Keeping an unknown direction}
 
 We begin with a binary matrix acting on independent fair bits.
@@ -140,6 +157,18 @@ the estimate. Further independent summands contract total variation.
 \end{proof}
 
 \subsection{A sparse parity system}
+
+The parameter \(w\) measures how many marked buckets we hope to
+link. It controls two competing effects. Here is a guide to the
+powers of \(\ell\), ignoring factors polynomial in \(g\). We can
+afford about \(k/w\) groups. Targeting just one occupancy keeps
+about a \(1/\sqrt w\) fraction, so about \(k/w^{3/2}\) groups
+can contribute. Each can give a squared count difference of
+order \(w^2\). This suggests a total of order \(k\sqrt w\).
+We also need enough groups to distinguish supports that agree on
+many address bits. Taking \(w\) near \(\ell^{2/3}\) leaves roughly
+\(k/\ell\) groups and gives the factor \(\ell^{1/3}\) behind the
+coefficient \(1/3\). Equation~\eqref{mass} gives the precise scales.
 
 In the general construction set
 \begin{equation}\label{scales}
@@ -480,6 +509,13 @@ complement rule and equality of the bucket weights.
 
 \subsection{Collisions and total cost}\label{sec:collisions}
 
+We need a bound on the probability of a tie. For nearby inputs
+there are few rivals, and the fair site choices alone suffice.
+For distant inputs the ordinary bound suffices only for the rare
+rivals that agree on many signs. For the remaining rivals we
+exploit \eqref{energy} near frequency zero and use the fair choices
+to control the rest of the Fourier integral.
+
 Write \(j=|X\setminus X'|\) for the exchange distance. A differing
 part uses fair sites with probability at least \(1/2\), giving atom
 at most \(3/4\) for any \(j\ge1\). For \(j>k/\ell^2\) the row atom
@@ -727,16 +763,9 @@ and attained values by at most \(O(\nu)\) on average over matrices.
 Some deterministic matrix attains at least that average.
 \end{proof}
 
-\paragraph{A finite comparison.}
-For \(P=2\nu\), integer \(\nu\) and \(\alpha=1/2\), the last estimate
-guarantees a fraction of the upper bound in \eqref{revelation} of at least
-\[
- 1-\frac{\sum_{s=0}^{2\nu}\binom{2\nu}s s|s-\nu|2^{-|s-\nu|}}
-         {\sum_{s=0}^{2\nu}\binom{2\nu}s s\pos{s-\nu}} .
-\]
-For \(\nu=64,256,1024\) this gives at least \(90.50\%,97.17\%,99.24\%\),
-respectively, by rational arithmetic. These are existence guarantees
-for the covariance objective. They do not estimate recovery probabilities.
+Appendix~\ref{finiteapp} evaluates the last estimate at several
+finite sizes. The asymptotic constant follows from the preceding
+argument alone.
 
 \paragraph{Integer observations and sharpness of the probability scale.}
 For independent fair bits, an integer observation \(Y=DX+Z\), with
@@ -762,7 +791,6 @@ in \cite{short} raises the coefficient to \(2/3\). For very long
 addresses \cite{long} attains one. Whether two batches attain
 one throughout \(2k\le n\) remains open.
 
-\clearpage
 \section{List success in the second-order window}\label{sec:list}
 
 Allow at most \(L_n\ge1\) guesses and count success when the list
@@ -844,7 +872,6 @@ bounds at \(a\pm1/j\) on successively longer tails gives sequences
 with the same limiting parameters and with success tending to zero
 or to one.
 
-\clearpage
 \section{Application to binary coin weighing}
 
 For an arbitrary unknown binary word of length \(n\) we can remove the
@@ -917,7 +944,24 @@ high probability, including for one guess. Finally fix a seed for
 uniform-average recovery.
 \end{proof}
 
-\clearpage
+\appendix
+\section{A finite covariance comparison and verification scope}\label{finiteapp}
+
+In the proof of Theorem~\ref{limit}, the random binary syndrome
+approximates a sharp transition at the mean number of retained
+coordinates. We can compare its guaranteed covariance objective
+with the finite upper bound before taking a limit.
+
+For \(P=2\nu\), integer \(\nu\) and \(\alpha=1/2\), the bound on the approximation error in Section~6
+guarantees a fraction of the upper bound in \eqref{revelation} of at least
+\[
+ 1-\frac{\sum_{s=0}^{2\nu}\binom{2\nu}s s|s-\nu|2^{-|s-\nu|}}
+         {\sum_{s=0}^{2\nu}\binom{2\nu}s s\pos{s-\nu}} .
+\]
+For \(\nu=64,256,1024\) this gives at least \(90.50\%,97.17\%,99.24\%\),
+respectively, by rational arithmetic. These are existence guarantees
+for the covariance objective. They do not estimate recovery probabilities.
+
 \paragraph{Verification.}
 The file \emph{RestrictedColumns.lean} checks the vanishing criterion
 for binary coordinate functionals, the centered complement identity
@@ -940,6 +984,7 @@ OpenAI Codex developed the construction and mathematical arguments,
 prepared the manuscript, assisted with literature checks, and wrote
 the Lean source and exact enumeration program.
 
+\clearpage
 \begin{thebibliography}{10}
 \bibitem{he} Z. He, ``The sharp leading constant for adaptive binary coin weighing,'' Zenodo, preprint, ver.~1.0, Dec.~9, 2026. \href{https://doi.org/10.5281/zenodo.25025837}{doi:10.5281/zenodo.25025837}.
 

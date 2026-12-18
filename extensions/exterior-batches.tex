@@ -109,6 +109,23 @@ information useful in an integer experiment.
 
 \section{A shared bit for every subset}
 
+\paragraph{Start with pairs.}
+For \(w=2\), assume the active columns are independent and
+extend them to a basis. Think of a square binary matrix whose
+active rows are the address words in that basis.
+The differences between two possible solutions will be symmetric
+matrices with zero diagonal. Each unordered pair of active indices
+then carries one free bit. Either endpoint can read that bit from
+its row. An inactive row vanishes, so symmetry forces the
+corresponding column to vanish as well.
+
+For larger \(w\), replace the column index by a set of \(w-1\)
+indices. The symmetry we need says that all \(w\) ways of singling
+out one member of the same \(w\)-set yield the same bit.
+The tests must be chosen before we know the active indices.
+Exterior powers let us impose the constraint in one fixed basis
+and read it in another.
+
 Exterior powers also occur in exact-repair codes for distributed
 storage \cite{det,exterior}. We use a binary tensor constraint and
 give the restriction argument explicitly. Let \(V=\mathbb F_2^r\),
@@ -164,6 +181,16 @@ Pool all sites on which it equals one. The integer count also carries
 information beyond the parity. We next control that information.
 
 \section{Masking the integer counts}\label{sec:noise}
+
+The preceding argument describes the information in a parity.
+An actual count distinguishes, for example, zero from two.
+We must hide most of that extra information while retaining the
+parity. Our device adds several auxiliary counts. Subtracting
+answers recovers the parity, while changing a primary count by
+two can be absorbed by small shifts of the auxiliary sums.
+Lemma~\ref{mask} constructs a distribution that tolerates these
+shifts using few auxiliary bits per row. Lemma~\ref{leak} converts
+this property into a bound on the information revealed.
 
 Set \(j=2^u\), \(h=16u\), \(d=j^h\) and \(r=\ceil{\ell^3}\).
 In particular \(\ell^{16}\le d\le\ell^{18}\) eventually.
@@ -698,7 +725,9 @@ The construction allows exhaustive decoding and vanishing error.
 Neither an efficient decoder nor a zero-error bound at this order
 follows from the argument.
 
-\paragraph{Checks.}
+\clearpage
+\appendix
+\section{Verification in incidence coordinates}
 The file \emph{ExteriorIncidence.lean} checks the local read rule
 and both inverse identities in incidence coordinates after the basis
 change, as well as three integer identities for the square completion,

@@ -107,6 +107,21 @@ This keeps the total number of undecided bits at the same scale
 while spreading them over more groups. One test can then use many
 more groups in parallel.
 
+\paragraph{Why the coefficient is two thirds.}
+Two counts matter. The number of group and coordinate pairs
+controls how many rivals can agree with the true support on most
+of the hidden bits. The number of distinct groups controls how
+many independent contributions a single test can combine.
+At \(n=k^2\) there are enough coordinates to cover about
+\(\sqrt w\) target occupancies. Compared with a single target,
+the first count stays of the same order while the second grows
+by a factor of order \(\sqrt w\). Since \(w\) is \(\ell^{2/3}\)
+up to powers of \(g\), this adds another \(g/3\) to the denominator
+at the scale of interest. Equations~\eqref{mass} and
+\eqref{variance} make the distinction precise.
+Appendix~\ref{comparison} illustrates the allocation in a
+simplified parity model.
+
 \section{A group with a prescribed number of active buckets}
 
 We give the local argument from \cite{two} with uniform parameter
@@ -399,6 +414,13 @@ nonexceptional rivals the primary contributions \(T_i\) satisfy
 \end{equation}
 
 \paragraph{Collision bounds.}
+Equation~\eqref{energy} controls the spread of the difference
+between two answers. We still have to control the probability
+that the difference is exactly zero. Fair site choices take care
+of nearby rivals and prevent a lattice of large steps from
+creating extra peaks away from zero. The variance gain is needed
+only for the numerous distant rivals that disagree on many signs.
+
 Write \(j\) for the exchange distance. At any positive distance,
 one differing part uses fair masks with probability at least \(1/2\),
 giving atom at most \(3/4\). For \(j>k/\ell^2\) the row atom is
@@ -696,10 +718,11 @@ second pools, with a different restriction on the block sizes and
 the entropy of the first records. Neither converse covers every
 two-batch strategy.
 
-\clearpage
-\section{A finite comparison and verification scope}
+\appendix
+\section{A finite comparison and verification scope}\label{comparison}
 
-To isolate the allocation effect, take a toy active count
+Here we count qualifying groups and usable coordinates.
+The model omits the recovery step. Take an active count
 \(S\sim{\rm Bin}(2w,1/2)\), \(t=w\) and fair independent entries
 in each \((h-1)\times h\) restricted parity matrix. Count a group
 if its occupancy is targeted, the rank is \(h-1\) and the nonzero
@@ -726,9 +749,13 @@ The last column is the ratio of expected usable coordinates,
 \hline
 \end{tabular}
 \end{center}
-This comparison concerns only parity equations. It omits masking,
-count compression and final decoding. The asymptotic construction
-uses sparse matrices and a different activation law.
+For instance, at \(w=256\) a group is about twelve times as
+likely to qualify with sixteen targets as with one. Each target
+receives only a sixteenth of the coordinates, so the expected
+number of usable coordinates per group falls. The benefit is
+that many more groups can enter the same test. This calculation
+omits masking, count compression and final decoding. The asymptotic
+construction uses sparse matrices and a different activation law.
 
 \paragraph{Verification.}
 The file \emph{AddressAllocation.lean} checks the Hamming triangle

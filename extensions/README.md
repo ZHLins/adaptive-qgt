@@ -8,6 +8,14 @@ A quantitative test returns the number of marks in a chosen subset. Tests in a b
 
 The six research preprints below concern finer terms in the test budget. Unless otherwise specified, the input is a uniform set of $k$ marks, $k\to\infty$, $n\ge 2k$, with exact recovery, one guess and vanishing error. Permutation symmetry gives the corresponding randomized worst-input guarantee. The constructions allow exhaustive search.
 
+## Where to start
+
+For a concrete picture of feedback, start with the [even cycle](cycle-feedback.pdf). Its two alternating patterns give a single hidden bit that changes many counts together. The [three-batch proof](three-batch-threshold.pdf) explains how to align such changes across groups. With only two batches, one must prepare the first pools before learning which groups will be useful.
+
+For $n=k^2$, read the [short-address construction](short-addresses.pdf) alongside [Section 5 of the two-sample converse](two-samples.pdf). One paper shows why distributing address coordinates across several possible occupancies helps. The other explains when changing just the second pools cannot improve the construction.
+
+Each paper collects its verification notes in Appendix A. The covariance percentages, allocation table and sample coefficient comparisons are there for readers who want to check particular values. The proofs in the main text do not rely on those computations.
+
 ## Reading the bounds
 
 Write $H=\log_2\binom nk$, $\ell=\log_2 k$, $g=\log_2\ell$ and $B=\log_2(n/k)$. A gain of $a g$ in the denominator $2H/q$ saves $(2a+o(1))Hg/\ell^2$ tests relative to $2H/\ell$. The symbol $a$ here measures a correction within the critical window. The first-order rate $c$ of the main paper equals 2 throughout that window.

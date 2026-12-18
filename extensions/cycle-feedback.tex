@@ -135,6 +135,15 @@ of the original entropy.
 
 \subsection{Blocks and parameters}
 
+There is a tradeoff in the cycle length. A longer cycle multiplies
+the variance by a larger factor, but the required pattern of vertex
+totals becomes rarer. We give a block many independent labelings
+so that the first batch can find several favorable ones. We also
+supply cycles for a range of possible block weights, since the
+weights are unknown when the first pools are fixed. The choices
+below keep the labels short enough that learning the margins
+does not consume the saving.
+
 For sufficiently large \(s\), take
 \[
  D=\lfloor (\ln s)/2\rfloor,\quad \lambda=9D/10,\quad
@@ -433,6 +442,14 @@ give a vanishing union bound for exceptional signs, since
 \(L-q_{\rm last}\ell/2=O(q_{\rm last}\log_2(2+\lambda))\).
 
 \subsection{A one-dimensional collision estimate}
+
+The cycle query can make a count jump by \(w\), but it can also
+force the answer onto a coarse lattice. Variance alone would miss
+this obstruction. We use the cycle variance near frequency zero
+and the occasional independent site queries to suppress every
+other peak. It is enough to do this for the difference of two
+counts, a single integer variable.
+
 For the remaining rivals let \(T=Y-Y'=\sum_i T_i\) be the integer
 row difference. Block contributions are independent and centered, with
 \(|T_i|\le W_i\). By (7) and the covariance estimate,
@@ -509,7 +526,9 @@ For \(n=k^2\), distributing address coordinates across occupancies
 raises this coefficient to \(2/3\) \cite{short}. The best coefficient
 for two unrestricted batches in that example remains open.
 
-\paragraph{Verification.}
+\clearpage
+\appendix
+\section{Finite cycle checks and formal scope}
 The accompanying Lean~4 file \emph{CycleFeedback.lean} proves the
 alternation of unit-margin cycles, feasibility of both patterns, the
 two parity counts and the squared contrast. These statements hold for

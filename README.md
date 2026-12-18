@@ -10,6 +10,10 @@ A quantitative test returns the exact number of marked items in a chosen subset.
 
 [中文导读](docs/guide-zh.md) · [数学与文献复核](docs/review-zh.md) · [Citation](CITATION.cff)
 
+## Reading the paper
+
+Start with the example in Section 1. A carefully chosen history can make the next count uniform over every value from zero to $k$. Can a strategy repeat this often enough to save tests? Sections 2 and 3 answer by counting how many different answer sequences are possible and how many inputs can give the same sequence. Section 4 asks how to keep even the largest such set small enough to finish with one last test. The main proofs can be read independently of both appendices.
+
 ## Results
 
 Write $H=\log_2\binom{n}{k}$, assume $k\to\infty$ and $n\ge 2k$, and allow a list of at most $L$ supports. If $q\log_2 k/H\to c$ and $(\log_2 L)/H\to\lambda$, the optimal success probability satisfies
@@ -27,8 +31,9 @@ The exponent holds with arbitrary feedback and with fixed tests. The criteria ar
 | Section 4 | A zero-error existence proof with a fixed first batch and at most one further test. Efficient first-batch construction and decoding remain open. |
 | Section 4.3 | For zero-error lists with L tending to infinity the normalized cost is 2(1−λ) + o(1), even for fixed tests. [GrowingLists.lean](lean/GrowingLists.lean) proves the limit and a finite moment inequality. |
 | Section 5 | Uniform-average list success on the full binary cube and a comparison with the posterior variance proof of He |
-| Section 6 | A finite example where feedback improves optimal list success from 20/21 to 1 |
-| Appendix A | Formal scope and correspondence. The [proof companion](paper/companion.pdf) develops the discrete argument and alternative proofs. |
+| Section 6 and Appendix A | How the number of inputs sharing each answer sequence determines the decoding loss. The appendix proves the seven-item optima of 20/21 and 1. |
+| Section 7 | What changes when feedback is delayed until an entire batch is complete |
+| Appendix B | Formal scope and correspondence. The [proof companion](paper/companion.pdf) develops the discrete argument and alternative proofs. |
 
 ## What can feedback save beyond the leading term?
 

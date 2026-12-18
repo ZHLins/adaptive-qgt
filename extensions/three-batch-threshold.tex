@@ -121,8 +121,23 @@ from this benchmark. At \(n=2k\) the saving from \(2H/\ell\) is
 \((4+o(1))k\log\log k/(\log k)^2\). Both examples allow vanishing
 error. In particular the searches used below may be exponential.
 Theorem~\ref{exponent} resolves a window in which the leading exponent
-normalized by \(H\) is zero. The converse and the recovery construction
-are proved first, followed by the reduction to lists.
+normalized by \(H\) is zero. The proof first treats one guess. Section~5 uses this result
+on part of the population and reserves the rest for the list.
+
+\paragraph{Where the saving comes from.}
+Suppose one mark lies in each of several buckets. Write its
+position in binary. At one address coordinate, learning which
+bits agree with a reference bit lets a single pool include either
+every mark in the group or none of them. If both possibilities
+remain plausible, doubling the group size quadruples the variance
+of its contribution. This is the gain we seek.
+
+The first batch finds buckets with exactly one mark. The second
+learns these agreements. The difficulty is that an integer count
+can reveal the reference bit as well. Section~2 uses auxiliary
+buckets to keep that bit uncertain. The last batch exploits the
+agreements, mixing these pools with ordinary random pools so that
+even inputs that agree on the reference bits can be distinguished.
 
 
 \subsection{Converse and fixed-test comparison}
@@ -179,7 +194,12 @@ Suppose that a group of buckets has one mark in each bucket. A uniform
 address bit in each bucket gives independent fair bits. We want to
 learn the relative parities of many of them while hiding the absolute
 value of the first bit. Revealing ordinary pair sums would usually
-identify this bit. We introduce three sets of auxiliary buckets.
+identify this bit. For instance, the two pairs \(00\) and \(11\) have the same
+parity, but their counts tell them apart. We will add counts from
+three sets of auxiliary buckets. The additions cancel modulo two,
+while their fluctuations make the extra information in the integer
+counts small. The translation estimate below measures how well the
+fluctuations hide a change of the reference bit.
 
 \subsection{A translation estimate}
 
@@ -486,6 +506,13 @@ coordinates. It holds for every nonexceptional candidate.
 
 \subsection{Collision bounds}
 
+Large variance alone does not bound a collision probability.
+For instance, a count difference can have a large variance and
+still be zero half the time. The independent site choices have two
+jobs. They distinguish nearby inputs even when their orientations
+agree, and they suppress the extra peaks in the Fourier integral
+that could arise if every difference were a multiple of \(d\).
+
 Write \(j\) for the exchange distance between the two supports.
 There are \(j_i\) exchanges within primary group \(i\) and \(j_0\)
 outside, since each primary bucket has weight one in both supports.
@@ -652,7 +679,9 @@ Whether arbitrary feedback can attain \(\ell+g-O(1)\) remains
 open in this analysis. With two batches at \(n=k^2\), the construction
 of \cite{short} gives coefficient \(2/3\), leaving a gap to one.
 
-\paragraph{Verification.}
+\clearpage
+\appendix
+\section{Finite checks and formal scope}
 The companion file \emph{Orientation.lean} checks the parity and
 translation identities, the alignment rule and full primary count,
 the disagreement arithmetic and the range of dummy completions.

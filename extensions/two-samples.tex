@@ -137,8 +137,24 @@ is uniform over seeds.
 
 \section{Two estimates of the same answers}
 
-We first isolate the part of a count that can be estimated from a
-sample. Let \(T\) be the information available before a batch,
+Suppose two observers see the earlier answers and the proposed
+pools. Each gets a different sample of the input. If both can
+predict many new bits of the next answers with little uncertainty,
+their samples must share information given the earlier answers.
+This observation is useful precisely because it applies to the
+whole vector of pools. Adding separate entropy bounds for the
+rows could charge the same shared information many times.
+
+A sample will generally miss the exact count. If the root mean
+square error is at most a constant times \(\sqrt{kD}\), group the
+counts into intervals of width \(\ceil{\sqrt{kD}}\). An observer can describe the error in
+the interval index with only a bounded number of bits on average.
+The position within the interval costs about
+\((\ell+\log D)/2\) bits. We charge the interval indices jointly
+and the positions separately.
+
+\paragraph{The sampling assumptions.}
+Let \(T\) be the information available before a batch,
 \(L=L(T)\) its bounded length and \(W\) its vector of answers.
 Let \(M\) be auxiliary information independent of \(W\) given \(T\).
 Suppose two observations \(A,B\) each give a prediction of \(W_i\)
@@ -181,6 +197,13 @@ giving \eqref{full}.
 \end{proof}
 
 \section{Sampling sites under the success law}
+
+We first sample positions, whether marked or unmarked. The samples
+are disjoint, but conditioning on the earlier answers can make
+their contents dependent. For example, learning the total in two
+disjoint sets makes the count in either one informative about the
+other. The next lemma bounds this dependence in terms of the
+entropy already spent. It requires no structure in the earlier pools.
 
 Fix a seed and condition throughout this section on recovery being
 correct, an event of probability \(\rho\ge p_0\). The input remains
@@ -280,6 +303,14 @@ Induction from \(g-A_1=g\) proves \eqref{iter} for every fixed \(b\).
 
 \section{Sampling marks and the entropy of a thinned sum}
 
+To exploit the structure of the first tests we change what we
+sample. Each mark contributes one column of the first matrix.
+If we know the locations of some marks, we can subtract their
+columns and ask how much uncertainty remains in the sum. Two
+disjoint samples of marks will turn that question into a second
+difference of entropies. This is the reason for introducing
+sampling with replacement.
+
 We now take \(n=k^2\). Let \(U,W\) denote the first and second
 answers, with fixed lengths \(q_1,q_2\) after padding. Replace the
 uniform set temporarily by \(k\) independent uniform draws from
@@ -368,6 +399,15 @@ copies define
  f_j(0)=0,\qquad
  G_j(t)=\E f_j\big(\Bin(k,\nu_jt/k)\big),\quad 0\le t\le1 .
 \]
+Think of \(G_j(t)\) as the entropy of the sum in block \(j\),
+averaged over the number of surviving marks when each draw is
+retained with probability \(t\). In particular, the number of
+survivors is given to the observer in this average. If deleting
+the first sample reduces this uncertainty by as much as deleting
+the second sample afterwards, the two samples will share no
+information conditional on the record. Only a change in the
+marginal entropy loss can produce a gain.
+
 The increment \(d_j(s)=f_j(s+1)-f_j(s)\) is the mutual information
 of one summand with the sum of \(s+1\) independent copies. Adding
 another independent summand can only decrease this information.
@@ -487,19 +527,16 @@ in Lemma~\ref{transfer} proves the additional claims.
 
 \subsection{What a change of second pools can achieve}
 
-The bounds for \(\eta=o(kg)\) give the following ceilings when
-\(\nu\le\ell^{a+o(1)}\). The second row requires only small
-discrepancy. The third row also assumes \(U\) is determined by \(F\).
-\begin{center}
-\begin{tabular}{lccccc}
-\hline
-Exponent \(a\) & \(1/2\) & \(2/3\) & \(1\) & \(4/3\) & \(2\)\\
-\hline
-Small discrepancy & \(5/8\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
-Deterministic function & \(1/2\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
-\hline
-\end{tabular}
-\end{center}
+Under the small discrepancy hypothesis, suppose the largest
+expected block occupancy is at most \(\ell^{a+o(1)}\). When the
+first answers are determined by the local records, two bounds
+compete. Conditional independence of the blocks given the local
+records gives a coefficient at most \(a\). The entropy difference
+gives at most \(1/2+a/4\).
+They meet at \(a=2/3\). Below this point the variance estimate is
+stronger. Above it the two-sample argument improves the bound
+until the universal ceiling of one takes over. Appendix~\ref{examples}
+lists a few substitutions into the formulas.
 
 For the short-address construction of \cite{short} at \(n=k^2\),
 use its groups as blocks. With its notation \(w=\floor{\ell^{2/3}/g^6}\),
@@ -591,6 +628,13 @@ subset admits a completion with \(2H/q\ge\ell+cg\) is at most
 \end{theorem}
 
 \begin{proof}
+We need only show that the first answers retain almost all their
+entropy after removing both samples of marks. By \eqref{curv}
+and monotonicity, the second difference is at most
+\(G(1)-G(1-2p)\). To bound the retained entropy from below,
+we bound the chance that two independent sums of fewer columns
+coincide.
+
 We may take \(q\le2k\), as larger budgets already satisfy the
 bound. Let the subset have \(m=q_1\) rows and set
 \(\tau=1-m/(2k)\). If \(\tau<\ell^{-1/2}\), then \(1-x\le\tau\)
@@ -661,7 +705,29 @@ A positive coefficient requires a collision probability larger
 than \(2^{-m\ell/2}\) by a factor \(2^{\Omega(kg)}\).
 Specially structured matrices may satisfy this requirement.
 
-\section{Verification and scope}
+\clearpage
+\appendix
+\section{Examples and verification scope}\label{examples}
+
+\paragraph{Reading the coefficient bound.}
+The bounds in Theorem~\ref{local} for \(\eta=o(kg)\) give the following ceilings when
+\(\nu\le\ell^{a+o(1)}\). The second row requires only small
+discrepancy. The third row also assumes \(U\) is determined by \(F\).
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+Exponent \(a\) & \(1/2\) & \(2/3\) & \(1\) & \(4/3\) & \(2\)\\
+\hline
+Small discrepancy & \(5/8\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
+Deterministic function & \(1/2\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
+\hline
+\end{tabular}
+\end{center}
+
+These are evaluations of upper bounds. The entries do not
+assert that the corresponding coefficients can be attained.
+
+\paragraph{Finite checks.}
 
 For all 256 binary \(2\times4\) matrices, the Python script checks
 8,960 conditional information identities and concavity using exact

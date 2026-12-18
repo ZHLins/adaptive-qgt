@@ -36,7 +36,22 @@
 \pdfbookmark[0]{A Sharp Success Exponent for Adaptive Quantitative Group Testing}{paperstart}
 \maketitle
 \begin{abstract}
-A quantitative group test counts the marked items in a chosen subset. For a growing, known number of marks, we show that even adaptive tests require twice the counting bound to leading order for exact identification with nonvanishing success. Let $k\to\infty$, $n\ge2k$, and $H=\log_2\binom nk$. If every execution uses at most $q$ tests, $1\le L\le\binom nk$, $q\log_2 k/H\to c$, and $\log_2 L/H\to\lambda$, the optimal probability $P$ of exact recovery with a list of size $L$ satisfies $(\log_2 P)/H\to-\max\{1-c/2-\lambda,0\}$. The exponent holds for adaptive and fixed tests, for uniform inputs and for randomized worst-input recovery. The converse counts reachable transcripts by controlling squared prediction error on every path. For sparse supports, allowing each guess to miss a fraction $\delta$ of the marks adds $\delta$ to the list rate. For zero-error identification, one fixed batch and a single answer-dependent test attain the optimal leading cost. When $L\to\infty$, fixed tests alone suffice for zero-error lists at normalized cost $2(1-\lambda)+o(1)$. Lean 4 proofs cover the success exponent and both zero-error results.
+A quantitative test counts the marks in a chosen subset of $n$ items.
+Suppose the number $k$ of marks is known, $k\to\infty$, and $n\ge2k$.
+Write $N=\binom nk$. Even with feedback, identifying the marked set
+with nonvanishing probability requires twice the counting bound to
+leading order. How fast does success decay below this threshold?
+Let the hard budget $q$ and list size $1\le L\le N$ satisfy
+$q\log_2 k/\log_2 N\to c$ and $\log_2 L/\log_2 N\to\lambda$.
+With either fixed or adaptive tests, optimal list success is
+$N^{-\max\{1-c/2-\lambda,0\}+o(1)}$ for uniform inputs and for
+randomized worst-input recovery.
+We bound the total squared error of predicting counts on each
+path of a testing tree. The first disagreement between paths
+separates their error vectors.
+For zero error, a fixed batch followed by one adaptive test suffices
+at the optimal leading cost. We also treat growing zero-error lists
+and partial recovery on sparse supports.
 \end{abstract}
 
 \section{Introduction}
@@ -87,10 +102,23 @@ Uniformly for $n\ge2k$ and sufficiently large $k$,
 The upper bound uses a fixed first batch. Only the last test may depend on the answers. In particular $\Qz(n,k)=2H/\ell+O(Hg/\ell^2)$.
 \end{theorem}
 
-\paragraph{How the two results fit together.}
-For a deterministic tree let $m$ denote the number of reachable leaves. A list decoder can succeed on at most $Lm$ supports. The challenge for the converse is to bound $m$ even when most of the leaves have tiny probability under the uniform input law. Section~\ref{converse} predicts the next count using only earlier counts. The errors have bounded total squared magnitude on every path, and the first disagreement between paths separates their error vectors. This gives a bound on $m$ without any assumption on the distribution of answers at a particular node.
+\paragraph{Two ways to count the same ambiguity.}
+A transcript is the sequence of answers. Its \emph{fiber} consists of
+the supports that produce it. A deterministic strategy partitions the
+$N$ supports into fibers, and the best decoder can cover at most $L$
+members of each. To rule out a high success probability we can therefore
+count how many fibers are nonempty. This remains useful even if success
+is concentrated on a very small fraction of the inputs.
 
-For achievability the relevant quantity is the number of supports giving the same answers as the true input. Section~\ref{match} controls its mean. Section~\ref{batch} controls its maximum by showing that a large set of indistinguishable supports must contain many linearly independent differences even after deleting coordinates. The same argument yields a zero-error result for growing lists in Proposition~\ref{growing}. These constructions are existential. Finding the consistent supports can require exhaustive search.
+The upper and lower bounds look at this partition from opposite
+directions. Section~\ref{converse} counts transcripts by packing
+prediction errors. Section~\ref{match} starts with one true support
+and counts how many competitors a random matrix leaves in its fiber.
+An average bound suffices for the exponent. Zero error requires a
+bound on the \emph{largest} fiber. Section~\ref{batch} shows why a
+large fiber would force many simultaneous collisions, and why ruling
+them out makes one final test enough. Finding the consistent supports
+can still require exhaustive search.
 
 \subsection{Relation to earlier work}
 \paragraph{The factor of two.}
@@ -110,7 +138,13 @@ Johnson \cite{johnson} develops finite-blocklength converses for group testing. 
 
 
 \section{Counting the leaves of an adaptive tree}\label{converse}
-A tree may concentrate its success on inputs that are particularly easy to identify. We therefore bound the number of answer strings that occur at least once. Put
+The example in the introduction rules out a uniform half-logarithm
+bound on the entropy of the next answer. Instead, ask how often a
+count can surprise a predictor that has seen the past. A large
+prediction error tells the predictor where to move mass. The initial
+uncertainty about the locations of the marks limits the total cost of
+these moves. We will bound the squared error by $R^2$ and the logarithm
+of the number of transcripts by $B(q)$, where
 \begin{equation}\label{B}
  R^2=\frac{k^2}{2}\ln(n/k),\qquad
  B(q)=\frac q2\log\!\left(2\pi e\left(\frac{R^2}{q}+\frac1{12}\right)\right)
@@ -145,12 +179,17 @@ for $0<b<1$. As a function of $a$ the middle expression has value and derivative
 \begin{equation}\label{energy}
  \sum_{t=1}^q e_t^2\le R^2 .
 \end{equation}
-The predictor never uses $u$. This fact lets us compare different paths.
+The distribution $u$ was used only to pay for the errors. The
+predictor itself uses just the past answers. In particular, it makes
+the same prediction for any two inputs up to their first disagreement.
 
 \emph{Packing by first disagreement.}
 Pad shorter paths by empty tests. Two distinct leaves first differ at a test determined by their common past. Their predictions there agree. Their counts, and hence the two errors at that coordinate, differ by a nonzero integer. The translates of $[-1/2,1/2)^q$ centered at the error vectors are consequently disjoint. This separation works even though the vectors need not lie on a common lattice.
 
-Suppose $q>0$. Choose one of the $m$ reachable leaves uniformly and add an independent uniform point of the unit cube centered at zero to its error vector. The resulting vector $W$ has density $1/m$ on a set of volume $m$. Its differential entropy in bits is $\log m$, and $\E\|W\|_2^2\le R^2+q/12$ by \eqref{energy}. The last term is the contribution of the independent smoothing noise \cite{massey}. Comparing this density with the centered Gaussian of covariance $vI_q$, where $v=R^2/q+1/12$, gives
+Suppose $q>0$. To count all $m$ reachable leaves, give each leaf
+probability $1/m$. Sampling a uniform input would give large fibers
+more weight and could hide most of the leaves. Add an independent
+uniform point of the unit cube centered at zero to the chosen error vector. The resulting vector $W$ has density $1/m$ on a set of volume $m$. Its differential entropy in bits is $\log m$, and $\E\|W\|_2^2\le R^2+q/12$ by \eqref{energy}. The last term is the contribution of the independent smoothing noise \cite{massey}. Comparing this density with the centered Gaussian of covariance $vI_q$, where $v=R^2/q+1/12$, gives
 \[
  \log m\le\frac q2\log(2\pi v)+
  \frac{\E\|W\|_2^2}{2v\ln 2}\le B(q)
@@ -170,7 +209,10 @@ Zero error requires $N$ distinct transcripts. From $q\ge H/\log(k+1)$ and \eqref
 
 
 \section{Recovery with fixed tests}\label{match}
-Let $A$ be a $q\times n$ matrix of independent fair bits. We call the collection of inputs with a given vector of counts a \emph{fiber}. For a fixed support $x$ let $M$ be the size of its fiber under $A$. If $x'$ is obtained by exchanging $j$ marked positions for $j$ unmarked ones, a row gives the same answer on both inputs with probability
+Let $A$ be a $q\times n$ matrix of independent fair bits. Fix a
+support $x$ and write $M$ for the size of its fiber under $A$.
+When we compare two inputs, the marked items they share contribute
+equally to every answer. Only the exchanged items matter. If $x'$ is obtained by exchanging $j$ marked positions for $j$ unmarked ones, a row gives the same answer on both inputs with probability
 \begin{equation}\label{pj}
  p_j=4^{-j}\sum_{i=0}^j\binom ji^2=4^{-j}\binom{2j}j .
 \end{equation}
@@ -184,6 +226,13 @@ The $j=0$ term is one. Choose $\min(M,L)$ distinct candidates uniformly from the
  \ge\frac{L}{L+\E M-1}.
 \end{equation}
 The first inequality uses $M,L\ge1$ and the second is Jensen's inequality. This step allows exponentially many competitors. Requiring the mean number of competitors to vanish would give only the reliable regime.
+
+There are two reasons a false candidate might survive. A nearby
+candidate is difficult to distinguish in one row, but there are few
+such candidates. Distant candidates are numerous, but each row
+reduces their number in expectation by a factor close to $\sqrt k$
+on the logarithmic scale. The next lemma handles the first group.
+We use the larger cutoff again for zero error.
 
 \begin{lemma}[Short differences]\label{short}
 For each fixed $\eta>0$ and $q\ge\eta H/\ell$,
@@ -286,7 +335,21 @@ In the opening example $c=3/2$ and $\lambda=0$. The critical missed fraction is 
 
 
 \section{Zero error and the largest fiber}\label{batch}
-A small mean number of competitors permits a few large fibers. For zero error every fiber must be manageable. Our first batch enforces two properties simultaneously. Distinct supports in a fiber are far apart, and the fiber contains too few independent differences to be large. Distance then ensures that one more subset can separate all members of a specified fiber.
+Work backwards from the last test. If every pair in a fiber
+differs by a linear number of exchanges, a fair test misses any
+particular pair with probability $O(k^{-1/2})$ by \eqref{pj}.
+A union bound over the pairs can then separate a fiber of order
+$k^{1/4}$, provided the constant is small enough. The final pool may
+depend on the fiber. We never have to find one pool that works for
+all fibers simultaneously.
+
+How can a fixed first batch enforce both distance and size?
+Lemma~\ref{short} rules out close pairs. For the size bound, imagine
+choosing one member of a large fiber as a reference. Every difference
+from it has to vanish under the same tests. If enough differences
+remain independent even after deleting some coordinates, this imposes
+many constraints on each random row. The next two lemmas quantify
+the cost of these constraints and show how to find them.
 
 \subsection{Independent differences inside a fiber}
 We use the following form of the multidimensional Littlewood--Offord bound. Ferber, Jain, and Zhao \cite[Th.~1.10]{fjz} give a rank formulation for an even number of parts. Kwan and Sauermann \cite[Th.~3.3]{ks} state a disjoint-bases version. The short Fourier proof below records a constant sufficient for our integer matrices and all $b\ge1$.
@@ -363,7 +426,12 @@ Once the consistent supports have been enumerated, the final row can be found by
 Choose each bit to avoid increasing the sum of these probabilities over all pairs. The final sum is an integer strictly below one. This argument does not give an efficient method to find the first matrix or enumerate its fibers.
 
 \subsection{When fixed tests suffice for zero-error lists}\label{lists}
-For a fixed matrix the smallest zero-error list size is exactly its largest fiber. Let $Q_{\rm na}^{(L)}$ and $Q_{\rm ad}^{(L)}$ be the minimum hard budgets for deterministic zero-error list recovery in the two classes. The following consequence of \eqref{bad} controls this maximum without a final test. It does not establish a gap for bounded lists.
+For a fixed matrix the smallest zero-error list size is exactly
+its largest fiber. The proof above paid for a last test because we
+needed one answer. With a growing list we can stop sooner. When the
+list rate is positive, even close pairs may remain. We will show
+that a single oversized fiber would already contain too many
+separated tuples. Let $Q_{\rm na}^{(L)}$ and $Q_{\rm ad}^{(L)}$ be the minimum hard budgets for deterministic zero-error list recovery in the two classes. The following consequence of \eqref{bad} controls this maximum without a final test. It does not establish a gap for bounded lists.
 
 \begin{proposition}[Growing zero-error lists]\label{growing}
 If $L\to\infty$ and $(\log L)/H\to\lambda\in[0,1]$, then
@@ -454,34 +522,30 @@ This gives $R^2$ in expectation and proves Lemma~\ref{tree} by conditional entro
 
 For zero error, \eqref{zb} on the central layer and Cantor--Mills \cite{cm} on the cube recover the unsigned estimate $2n/\log n+O(n\log\log n/(\log n)^2)$ of He \cite{he}.
 
-\section{A finite advantage of feedback}\label{small}
-For $n=7$, $k=2$, $q=3$, $L=2$, the optimal uniform success probabilities are
+\section{What feedback changes at finite size}\label{small}
+Consider a fixed deterministic strategy and let $m_y$ denote the
+size of the fiber of transcript $y$. Under the uniform law, the
+minimum number of failures over all list decoders is exactly
 \[
- \Pad(3,2)=1,\qquad \Pna(3,2)=20/21 .
+ N-\sum_y\min\{m_y,L\}=\sum_y [m_y-L]_+ .
 \]
-This example distinguishes equality of limiting exponents from equality of finite optima.
+Indeed the decoder can choose any $L$ members of an oversized
+fiber and all members of every smaller one. Thus a single fiber
+of size $L+1$ costs at least one failure, even if many other
+transcripts have unused list capacity.
 
-\paragraph{An adaptive tree.}
-First test $\{1,2,3\}$. The following table specifies all remaining queries. A dash denotes an immediate stop.
-\begin{center}
-\begin{tabular}{ccl}
-\hline
-First count & Second test & Third test by second count $b$\\
-\hline
-$0$ & $\{4\}$ & $\{5\}$ for either feasible $b$\\
-$1$ & $\{1,4,5\}$ & $0\mapsto\{2\},\quad 1\mapsto\{2,3,4\},\quad 2\mapsto$ ---\\
-$2$ & $\{1\}$ & ---\\
-\hline
-\end{tabular}
-\end{center}
-If the first two counts are one, the six possibilities are item $1$ with $6$ or $7$, or an item in $\{2,3\}$ with one in $\{4,5\}$. The third test splits these into three pairs. A first count of zero leaves two marks among four items, and testing two singletons leaves at most two possibilities. A first count of two leaves at most two possibilities after the second test. When the first count is one and $b=0$, testing $\{2\}$ separates the choice of $2$ or $3$ and leaves the choice of $6$ or $7$. For $b=2$ only $\{1,4\}$ and $\{1,5\}$ remain. Output the full surviving list.
-
-\paragraph{Three fixed tests.}
-The seven columns are vertices of the binary three-cube. The answers for a marked pair are its column sum. We show that some sum has at least three representations by pairs of indices.
-
-With seven distinct vertices there are three complementary pairs. A vertex repeated at least three times can be paired with another index in at least three ways, and two distinct repeated vertices give at least four pairs with the same sum. It remains to consider one doubled vertex $v$ and two absent vertices. If the complement of $v$ is present, there are at least two complementary pairs of vertices, and the one through $v$ occurs twice. Otherwise the absent complement lies on none of the three square faces through $v$. The other absent vertex cannot lie on all three. One face is therefore full, and its two diagonals have the same sum with the diagonal through $v$ occurring twice.
-
-At least one input must be missed. Seven distinct columns attain the bound. Apart from the complementary pairs, a sum of two distinct vertices has at most two unordered representations, since the vertices differ on at most two coordinates.
+For seven items, two marks, three tests and two guesses, this
+is exactly what happens. Three fixed tests assign each item a
+binary column of length three. Complementary columns give the
+same answer $(1,1,1)$ for a marked pair. With seven distinct
+columns there are three such pairs competing for two places.
+Repeating columns cannot eliminate the loss. With feedback, the
+third pool can instead split the six pairs in the most ambiguous
+branch into three classes of two. The exact optima are
+$\Pna(3,2)=20/21$ and $\Pad(3,2)=1$.
+Appendix~\ref{seven} gives the tree and the argument for repeated
+columns. This example concerns a finite layer and plays no role
+in either asymptotic theorem.
 
 \section{Discussion}
 The history in the introduction makes one test unusually informative.
@@ -497,12 +561,17 @@ uniform input law let $P$ be the success probability for that seed.
 On success the answers have joint entropy $H+\log P$. Each count
 has conditional variance at most $k/(4P)$ by comparison with its
 unconditional mean. The integer entropy bound and subadditivity
-give the claim. In contrast, the companion construction
+give the claim. The three-batch construction
 \cite{three} achieves $2H/q=\ell+g-O(\log g)$ with three batches
 and error tending to zero. This matches the coefficient of $g$
 allowed by Lemma~\ref{tree} under arbitrary feedback.
 
 \paragraph{Returning to $n=k^2$.}
+Here $H=k\ell+O(k)$. A denominator of $\ell+a g+o(g)$ means
+a saving of $(2a+o(1))kg/\ell$ tests relative to $2k$. Thus the
+question is how much of the three-batch saving one can retain
+with just one round of feedback.
+
 The two-batch design in \cite{short} achieves $\ell+2g/3-O(\log g)$.
 For every two-batch strategy with success bounded away from zero,
 \cite{samples} gives $2H/q\le\ell+g-\log g+O(1)$. The subtraction
@@ -520,9 +589,77 @@ Proposition~\ref{growing} allows any diverging list. Can fixed tests
 attain the single-guess zero-error constant throughout $k\to\infty$,
 $k=o(n)$?
 
+\clearpage
 \appendix
+\section{The seven-item example}\label{seven}
+
+There are $\binom72=21$ possible marked pairs. To attain success
+one with two guesses, every reachable transcript must leave at
+most two of these pairs. We give the adaptive choices explicitly,
+then prove that every fixed triple of tests leaves a larger fiber.
+
+\paragraph{An adaptive tree.}
+First test $\{1,2,3\}$. Denote its count by $a$ and the next
+count by $b$. The last column is the largest number of pairs
+remaining after the indicated tests. Output all remaining pairs.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{ccccc}
+\hline
+$a$ & Second pool & $b$ & Third pool & Largest list\\
+\hline
+$0$ & $\{4\}$     & $0$ or $1$ & $\{5\}$     & $2$\\
+$1$ & $\{1,4,5\}$ & $0$        & $\{2\}$     & $2$\\
+$1$ & $\{1,4,5\}$ & $1$        & $\{2,3,4\}$ & $2$\\
+$1$ & $\{1,4,5\}$ & $2$        & Stop        & $2$\\
+$2$ & $\{1\}$     & $0$ or $1$ & Stop        & $2$\\
+\hline
+\end{tabular}
+\end{center}
+The essential choice occurs when $a=b=1$. There are six pairs
+left, and each of the three possible answers must occur exactly
+twice. Testing $\{2,3,4\}$ gives count zero on $\{1,6\},\{1,7\}$,
+one on $\{2,5\},\{3,5\}$ and two on $\{2,4\},\{3,4\}$.
+
+If $a=1$ and $b=0$, the marks lie in $\{2,3\}$ and $\{6,7\}$,
+one in each. Testing $\{2\}$ identifies the former. If $a=1$
+and $b=2$, only $\{1,4\}$ and $\{1,5\}$ remain. For $a=0$ both
+marks lie among the last four items, and the two singleton tests
+leave only items $6,7$ untested in that group. For $a=2$ both
+marks lie among the first three items, so testing $\{1\}$ suffices.
+
+\paragraph{Why fixed tests lose at least one pair.}
+The seven columns are vertices of the binary three-cube. The
+answers for a marked pair give the sum of its columns. It suffices
+to find three pairs of indices with the same sum.
+
+Seven distinct vertices contain three complementary pairs.
+Three copies of one vertex can each be paired with the same
+fourth index. Two different doubled vertices give four pairs
+with a common sum.
+
+This leaves one doubled vertex $v$ and two absent vertices.
+If the complement of $v$ is present, at least two complementary
+pairs of vertices survive, and the one through $v$ occurs twice.
+Otherwise one absent vertex is the complement of $v$, which lies
+on none of the three square faces through $v$. The other absent
+vertex cannot lie on all three. One face is therefore full.
+Its two diagonals have the same sum, and the diagonal through
+$v$ occurs twice.
+
+\paragraph{Attainment.}
+Use seven distinct columns. Only the sum $(1,1,1)$ has three
+representations. In any other sum the two vertices differ on
+at most two coordinates, so there are at most two unordered
+representations. Exactly one of the 21 pairs must be omitted
+by an optimal decoder.
+
+\clearpage
 \section{Formal results and proof correspondence}\label{lean}
-The accompanying Lean 4 files give independent routes to several of the bounds. Table~\ref{scope} identifies the results by source file. The companion note gives the discrete proof, the parameter choices and the correspondence between the formal models. The files are checked separately and share definitions. This does not constitute a single formal equivalence theorem between all representations.
+Table~\ref{scope} lists the Lean 4 results. The proof companion
+explains the discrete argument and the links between models.
+Each file is checked separately. No single equivalence theorem
+connects all the models.
 
 \begin{table}[ht]
 \centering\small
@@ -538,7 +675,7 @@ Uniform and randomized worst-input exponents, including fixed tests, finite lott
 \emph{PartialRecovery} & Corollary~\ref{partialrate}, including a common block design and the zero-rate endpoint.\\[3pt]
 \emph{FullCube} & Corollary~\ref{cube} by embedding and restriction.\\[3pt]
 \emph{GrowingLists} & Proposition~\ref{growing} and a moment bound for all fiber sizes.\\[3pt]
-\emph{SevenQueries} & The finite optima in Section~\ref{small} with actual subset counts and list decoders.\\
+\emph{SevenQueries} & The finite optima of Appendix~\ref{seven} with actual subset counts and list decoders.\\
 \hline
 \end{tabular}
 \caption{Scope of the standalone Lean developments. File extensions are omitted.}\label{scope}
@@ -552,12 +689,20 @@ The Gaussian proof evaluates the product density one coordinate at a time. For p
 The error boxes are disjoint. Their Gaussian masses sum to at most one by induction on the tree. The formalized relative entropy comparison optimizes over $\beta$ and gives \eqref{B} in nats after multiplication by $\ln 2$. Conditional expectations in Section~\ref{classic} are finite averages over representatives sharing a history.
 
 \paragraph{Alternative arguments and limits.}
-The formal zero-error converse uses a weighted tree count. For Lemma~\ref{atom} the code uses a real group algebra in place of the Fourier integral. The formal version of Lemma~\ref{tuple} proves the existence of the required tuple and disjoint real bases under the stated distance and cardinality hypotheses. The formal exponent for the cube uses $x\mapsto(x,1-x)$ and queries the first half of a vector of weight $n$ on $2n$ coordinates. For Proposition~\ref{growing} the formal proof uses a moment bound at positive list rate (companion, Section~A.10). The critical-window illustration and Fourier derivation remain paper arguments.
+Lean uses a weighted tree count for the zero-error converse and
+a real group algebra for Lemma~\ref{atom}. For Lemma~\ref{tuple}
+it constructs the tuple and disjoint real bases under the stated
+hypotheses. For the cube it embeds $x$ as $(x,1-x)$ of weight $n$
+and queries the first half. For Proposition~\ref{growing} at positive
+list rate it uses a moment bound (companion, Section~A.10).
+The critical-window example and the Fourier derivation remain
+paper arguments.
 
-\section*{Disclosure of AI assistance}
+\paragraph{Disclosure of AI assistance.}
 OpenAI Codex (GPT-6) generated and revised the English manuscript, companion note, bibliography, Lean sources, numerical checks and documentation from supplied mathematical notes and instructions. It assisted in the literature search, development and review of the proofs, including the growing-list argument, and the comparison of the formal and written results. The formalization of Lemma~\ref{tuple} incorporates intermediate Lean proofs produced through DeepSeek Harness. Codex completed the real-minor argument used here. The recorded checks used Lean 4.36.0 under WebAssembly with warnings treated as errors and Mathlib 4.36.0 where needed.
 
 
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{massey} J. L. Massey, ``On the entropy of integer-valued random variables,'' in \emph{Proc. Beijing Int. Workshop on Information Theory}, Beijing, 1988, pp.~C1.1--C1.4. \href{https://www.isiweb.ee.ethz.ch/archive/massey_pub/pdf/BI527.pdf}{Workshop paper}.
