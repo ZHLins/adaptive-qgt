@@ -37,9 +37,23 @@ Theorem separate uses open-left, closed-right intervals. The functions boxMass a
 
 In StoppingAlgorithm, tailIntegral works with a nonnegative Lebesgue integral. FinTrials uses finite real weights and Trials uses a common probability law. The algorithm carries an integer time function and the proof of causality. Time is finite for each seed and input. Realization in both directions preserves the specified success event on the layer. In SevenQueries, subsets are represented by membership in lists and decisions by three conditional queries. This is a standalone finite testing model. A conversion to every other file's Plan type is outside the check.
 
+### From the formal statements to the paper
+
+The [proof companion](../paper/companion.pdf) develops the discrete argument and explains differences between the models. There is no single equivalence theorem connecting all of them.
+
+The Gaussian proof evaluates the product density one coordinate at a time. For precision $\beta>0$, the integral of the logarithm of the density $\sqrt{\beta/\pi}\exp(-\beta x^2)$ on a unit interval centered at $z$ is
+
+$$
+-\tfrac12\ln(\pi/\beta)-\beta(z^2+1/12).
+$$
+
+The error boxes are disjoint. Their Gaussian masses sum to at most one by induction on the tree. The relative entropy comparison optimizes over $\beta$ and yields the transcript bound in nats after multiplying the bound in bits by $\ln 2$. Conditional expectations in Section 5 are finite averages over representatives sharing a history.
+
+Lean uses a weighted tree count for the zero-error converse and a real group algebra for the atom estimate. The tuple argument constructs the tuple and disjoint real bases under its stated hypotheses. For the cube, it embeds $x$ as $(x,1-x)$ of weight $n$ and queries the first half. For Proposition 1 at positive list rate, the moment argument appears in Section A.10 of the companion.
+
 ## Batched testing
 
-The [six extension papers](../extensions/README.md) have 36 reports across six files. These check finite statements and algebraic implications under their hypotheses. The construction probabilities, asymptotic bounds, entropy models and theorems of those papers remain written proofs.
+The [two extension papers](../extensions/README.md) have 36 reports across six files. These check finite statements and algebraic implications under their hypotheses. The construction probabilities, asymptotic bounds, entropy models and theorems of those papers remain written proofs.
 
 | Source | Scope |
 |---|---|

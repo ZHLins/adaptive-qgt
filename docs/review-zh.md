@@ -4,7 +4,7 @@
 
 **结论**　保留两条定理、三条推论及命题 1 的数学陈述。本轮未找到推翻它们的反例。命题 1 的切入点是最大候选集合，单凭定理 1 的平均成功率趋于一推不出它。已在第 4.3 节写明有序元组乘积、体积的统一估计和极限顺序。下文说明仍不能声称什么。
 
-本文保留主稿原有复核范围，涉及参考文献 1–28。第 7 节新增的三条引用 29–31 是作者的[三批构造](../extensions/three-batch-threshold.pdf)、[短地址构造](../extensions/short-addresses.pdf)和[双抽样上界](../extensions/two-samples.pdf)。六篇扩展稿的验证范围另见[研究索引](../extensions/README.md)。
+本报告复核主稿参考文献 1–28。第 7 节引用的第 29、30 项分别是[三批论文](../extensions/three-batch/main.pdf)与[两批论文](../extensions/two-batch/main.pdf)。两篇扩展论文的验证范围见[研究索引](../extensions/README.md)。
 
 ## 1　命题 1 的独立重算
 

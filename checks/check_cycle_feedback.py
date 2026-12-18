@@ -1,4 +1,4 @@
-"""Exact finite checks for the cycle conditioning in cycle-feedback.md."""
+"""Exact finite checks for the cycle conditioning in Appendix G of the two-batch paper."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction

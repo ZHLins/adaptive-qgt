@@ -1,20 +1,14 @@
-# Feedback and the number of test batches
+# What changes when feedback is delayed?
 
-Helin Zhao · Beijing Starixs Technology Co., Ltd. · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722)
+[Main paper](../paper/main.pdf) · [Proof companion](../paper/companion.pdf) · [中文导读](../docs/guide-zh.md)
 
-[Main paper](../paper/main.pdf) · [Proof companion](../paper/companion.pdf) · [Lean audit](../verification/formal-audit.md) · [中文导读](../docs/two-samples-zh.md)
+The main paper fixes the leading threshold. The two papers here ask how many batches are needed for the smaller saving that becomes visible near this threshold. All tests in a batch are specified before any of its answers arrive. The number of tests is bounded on every execution.
 
-A quantitative test returns the number of marks in a chosen subset. Tests in a batch are fixed before any of its answers arrive. A later batch can use all earlier answers. Every execution has a hard limit of $q$ tests.
+[**Three batches**](three-batch/main.pdf) attain the full second-order coefficient with two opportunities to adapt. [Proof guide and source](three-batch/)
 
-The six research preprints below concern finer terms in the test budget. Unless otherwise specified, the input is a uniform set of $k$ marks, $k\to\infty$, $n\ge 2k$, with exact recovery, one guess and vanishing error. Permutation symmetry gives the corresponding randomized worst-input guarantee. The constructions allow exhaustive search.
+[**Two batches**](two-batch/main.pdf) leave one opportunity to adapt. The construction and converse meet at $n=k^2$ when the first design is fixed as in Corollary 1. The unrestricted two-batch problem at this density remains open. [Proof guide and appendices](two-batch/) · [中文导读](../docs/two-samples-zh.md)
 
-## Where to start
-
-For a concrete picture of feedback, start with the [even cycle](cycle-feedback.pdf). Its two alternating patterns give a single hidden bit that changes many counts together. The [three-batch proof](three-batch-threshold.pdf) explains how to align such changes across groups. With only two batches, one must prepare the first pools before learning which groups will be useful.
-
-For $n=k^2$, read the [short-address construction](short-addresses.pdf) alongside [Section 5 of the two-sample converse](two-samples.pdf). One paper shows why distributing address coordinates across several possible occupancies helps. The other explains when changing just the second pools cannot improve the construction.
-
-Each paper collects its verification notes in Appendix A. The covariance percentages, allocation table and sample coefficient comparisons are there for readers who want to check particular values. The proofs in the main text do not rely on those computations.
+The bounds below are for a uniform set of $k$ marks, $k\to\infty$, $n\ge2k$ and one guess. The constructions have vanishing error and permit exhaustive decoding. The upper bounds on the coefficient apply even to success bounded away from zero. A uniform permutation gives the randomized worst-input guarantee.
 
 ## Reading the bounds
 
@@ -30,48 +24,19 @@ Write $H=\log_2\binom nk$, $\ell=\log_2 k$, $g=\log_2\ell$ and $B=\log_2(n/k)$. 
 
 The two-batch upper bound $\ell+g-\log_2 g+O(1)$ still permits coefficient one. The restricted $2/3$ converses use different hypotheses. One restricts the features read by the second batch. The other permits every second pool but requires the first answers to be close in conditional entropy to counts in sufficiently small blocks.
 
-## Papers and evidence
+## Verification
 
-Each PDF is paired with a standalone LaTeX source. The links to Lean, the dependency report, the finite program and its output refer to that paper only. The asymptotic proofs in all six papers are written mathematical arguments. None of the finite checks establishes a full asymptotic theorem.
+The six rows correspond to proof techniques in the two papers. The Lean files check selected finite identities and implications. The entropy estimates, construction probabilities and asymptotic theorems are written arguments. The programs test finite examples.
 
-### [The Second-Order Threshold for Adaptive Quantitative Group Testing](three-batch-threshold.pdf)
+| Where to read | Supporting files |
+|---|---|
+| Three batches, Sections 2–4 | [Lean](../lean/Orientation.lean) · [Axioms](../verification/Orientation.txt) · [Python](../checks/check_orientation.py) · [Output](../checks/orientation-checks.txt) |
+| Two batches, Appendices A and E | [Lean](../lean/RestrictedColumns.lean) · [Axioms](../verification/RestrictedColumns.txt) · [Python](../checks/check_restricted_columns.py) · [Output](../checks/restricted-columns-checks.txt) |
+| Two batches, Appendix B | [Lean](../lean/ExteriorIncidence.lean) · [Axioms](../verification/ExteriorIncidence.txt) · [Python](../checks/check_exterior.py) · [Output](../checks/exterior-checks.txt) |
+| Two batches, Sections 2–4 and Appendix C | [Lean](../lean/AddressAllocation.lean) · [Axioms](../verification/AddressAllocation.txt) · [Python](../checks/check_allocation.py) · [Output](../checks/allocation-checks.txt) |
+| Two batches, Sections 5–8 and Appendix D | [Lean](../lean/TwoSamples.lean) · [Axioms](../verification/TwoSamples.txt) · [Python](../checks/check_samples.py) · [Output](../checks/sample-checks.txt) |
+| Two batches, Appendix G | [Lean](../lean/CycleFeedback.lean) · [Axioms](../verification/CycleFeedback.txt) · [Python](../checks/check_cycle_feedback.py) · [Output](../checks/cycle-feedback-checks.txt) |
 
-Three batches attain the second term for unrestricted feedback. Theorem 2 also determines the success exponent for lists on the scale $Hg/\ell$. Lean checks six parity, translation, alignment and counting statements.
+See the [formal audit](../verification/formal-audit.md#batched-testing) for the hypotheses and limits, and the [reproduction guide](../verification/README.md) for the checking commands.
 
-[LaTeX](three-batch-threshold.tex) · [Lean](../lean/Orientation.lean) · [Axioms](../verification/Orientation.txt) · [Python](../checks/check_orientation.py) · [Output](../checks/orientation-checks.txt)
-
-### [Two Batches for Quantitative Group Testing at Second Order](two-batch-threshold.pdf)
-
-The construction applies to every density and attains the unrestricted coefficient near half density. Section 6 treats the posterior covariance under independent revelation. Lean checks eight finite identities and implications for column restrictions, sign shifts, regression and masking.
-
-[LaTeX](two-batch-threshold.tex) · [Lean](../lean/RestrictedColumns.lean) · [Axioms](../verification/RestrictedColumns.txt) · [Python](../checks/check_restricted_columns.py) · [Output](../checks/restricted-columns-checks.txt)
-
-### [Two Batches for Very Sparse Quantitative Group Testing](exterior-batches.pdf)
-
-The construction assigns readable bits to subsets of active buckets. For $B\ge 2^{\ell^\beta}$ with fixed $0<\beta\le1$ it attains coefficient $\beta$. Six Lean results concern the local read rule and algebraic identities. The exterior basis change and probability estimates are on paper.
-
-[LaTeX](exterior-batches.tex) · [Lean](../lean/ExteriorIncidence.lean) · [Axioms](../verification/ExteriorIncidence.txt) · [Python](../checks/check_exterior.py) · [Output](../checks/exterior-checks.txt)
-
-### [Two-Batch Quantitative Group Testing with Short Addresses](short-addresses.pdf)
-
-Allocating different coordinates to different occupancies gives coefficient $2/3$ at $n=k^2$. Theorem 2 is restricted to the class in Section 6. Five Lean statements concern distances, list contraction, membership, rounding and disagreement counts.
-
-[LaTeX](short-addresses.tex) · [Lean](../lean/AddressAllocation.lean) · [Axioms](../verification/AddressAllocation.txt) · [Python](../checks/check_allocation.py) · [Output](../checks/allocation-checks.txt)
-
-### [Two-Sample Converses for Batched Quantitative Group Testing](two-samples.pdf)
-
-Theorem 1 bounds the gain for any fixed number of batches. At $n=k^2$, Theorem 2 concerns local first answers and Theorem 3 treats every subset of the rows of a typical fair matrix. Corollary 1 is a necessary condition for a general first design. Lean checks seven algebraic implications under the stated hypotheses.
-
-[LaTeX](two-samples.tex) · [Lean](../lean/TwoSamples.lean) · [Axioms](../verification/TwoSamples.txt) · [Python](../checks/check_samples.py) · [Output](../checks/sample-checks.txt)
-
-### [A Growing Second-Order Gain from Two Batches in Sparse Quantitative Group Testing](cycle-feedback.pdf)
-
-Alternating perfect matchings give an elementary example of a growing gain for sparse inputs. The rate is weaker than the general two-batch construction above. Lean checks four results for alternating cycles, parity counts and the squared contrast.
-
-[LaTeX](cycle-feedback.tex) · [Lean](../lean/CycleFeedback.lean) · [Axioms](../verification/CycleFeedback.txt) · [Python](../checks/check_cycle_feedback.py) · [Output](../checks/cycle-feedback-checks.txt)
-
-## Reproduction
-
-From the repository root run `python checks/run_all.py` for the numerical examples and `python lean/verify_all.py --records` for file hashes and saved dependencies. For a fresh single-file Lean check, use `python lean/verify_all.py --wasm PATH_TO_CHECKER --only TwoSamples`. The [verification notes](../verification/README.md) describe the external Lean environment. To compile a paper, run Tectonic on the corresponding source in this directory.
-
-These are research preprints. Each paper describes the use of AI in its preparation. When citing a specific result, use the author, title and year of the corresponding paper and a link to that PDF.
+The [earlier manuscripts](https://github.com/ZHLins/adaptive-qgt/tree/6e5a08a16579b63d9d2c7a6cd3df1fe9b854e7a6/extensions) remain available for tracing previous citations. The current papers share one bibliography per PDF. Each discloses AI assistance.

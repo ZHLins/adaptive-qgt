@@ -139,7 +139,6 @@ buckets to keep that bit uncertain. The last batch exploits the
 agreements, mixing these pools with ordinary random pools so that
 even inputs that agree on the reference bits can be distinguished.
 
-
 \subsection{Converse and fixed-test comparison}
 
 For clarity, the finite transcript estimate from \cite{first} is
@@ -239,7 +238,6 @@ bounds their average relative entropy in bits below by
 fixing the first \(M\) columns proves the claim.
 \end{proof}
 
-
 \subsection{Three sets of integer counts}
 
 Use \(w+1\) primary bits \(A,B_1,\ldots,B_w\), and three disjoint sets
@@ -323,7 +321,6 @@ Here \(r(E)\ge 4k/\ell^4\) suffices. At larger distances the atom is
 at most \(C_1\ell^{7/2}/\sqrt k\le2^{-(\ell-20g)/2}\) eventually.
 The union over the search set costs at most \(2^{-u}\).
 \end{proof}
-
 
 \subsection{Learning bucket weights in the first batch}
 
@@ -421,7 +418,6 @@ By Lemma~\ref{hidden} and independence, with high probability
  \sum_{i=1}^G\sum_{a=1}^t |m(Y_{ia})|\le Gt/4 .
 \end{equation}
 We henceforth fix a truth and history on the preceding good events.
-
 
 \section{Third batch and competing supports}
 
@@ -528,7 +524,6 @@ exchanges receive such masks except with probability
 On the good event the central binomial bound applies after conditioning
 on all other masks.
 
-
 For any fixed \(\delta>0\), at \(j>\delta k\) and for a nonexceptional candidate we improve the atom to
 \begin{equation}\label{atom}
  \Pr(T=0)\le \frac{C_2}{\sqrt{Gd^2}} .
@@ -603,7 +598,6 @@ Consequently their total with \eqref{last} is
 The remaining \(\log g\) in \eqref{achbudget} absorbs this term
 and integer rounding. This proves Theorem~\ref{reliable}.
 
-
 \section{Success exponent and lists}
 
 We prove the lower bound in Theorem~\ref{exponent}.
@@ -668,35 +662,34 @@ taking the parameters from either strict side on successively longer
 tails gives by diagonalization sequences with success tending to one
 or zero at the same limiting pair. This finishes the proof.
 
+\section{How much feedback is necessary?}
 
-\section{What remains undetermined}
+Three batches attain the full coefficient of \(g\). The remaining
+uncertainty concerns both the smaller terms in the budget and the
+number of times the design must adapt. For three batches, the
+converse in \cite{two} gives \(2H/q\le\ell+g-\log\log g+O(1)\)
+when success stays bounded away from zero. The construction here
+loses \(O(\log g)\) in the denominator. Whether arbitrary feedback
+can attain \(\ell+g-O(1)\) remains open in this analysis.
 
-The correction \(g\) is sharp up to \(o(g)\). With three batches
-the upper bound on \(2H/q\) in \cite{samples} is
-\(\ell+g-\log\log g+O(1)\) for success bounded away from zero.
-Our construction loses \(O(\log g)\) in the denominator.
-Whether arbitrary feedback can attain \(\ell+g-O(1)\) remains
-open in this analysis. With two batches at \(n=k^2\), the construction
-of \cite{short} gives coefficient \(2/3\), leaving a gap to one.
+For two batches the first measurements must encode relative address
+information before the occupancies are known. At \(n=k^2\), allocating
+coordinates across possible occupancies gives coefficient \(2/3\)
+\cite{two}. A matching upper bound holds when those first measurements
+are retained. Whether two batches can attain one at this density
+remains open.
 
-\clearpage
-\appendix
-\section{Finite checks and formal scope}
-The companion file \emph{Orientation.lean} checks the parity and
-translation identities, the alignment rule and full primary count,
-the disagreement arithmetic and the range of dummy completions.
-These six statements were checked in Lean~4.36.0 under WebAssembly in
-strict mode with warnings treated as errors.
-A separate finite calculation enumerates small binary matrices for
-the entropy increments and computes exact posterior biases from
-integer histograms in four examples. The entropy lemma, concentration,
-Fourier estimates, and asymptotic results are paper proofs.
+\paragraph{Supporting material.}
+The \href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/README.md}{verification guide}
+describes the finite checks for the orientation argument. The
+asymptotic estimates are mathematical proofs.
 
 \paragraph{AI assistance.}
 OpenAI Codex developed the construction and proofs, wrote and revised
 the English manuscript, assisted with literature searches, and produced
 the Lean and numerical checks.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
 
@@ -712,8 +705,7 @@ the Lean and numerical checks.
 
 \bibitem{first} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf}{A Sharp Success Exponent for Adaptive Quantitative Group Testing},'' preprint, 2026.
 
-\bibitem{samples} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-samples.pdf}{Two-Sample Converses for Batched Quantitative Group Testing},'' preprint, 2026.
+\bibitem{two} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-batch/main.pdf}{Two Batches for Quantitative Group Testing at Second Order},'' preprint, 2026.
 
-\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
 \end{thebibliography}
 \end{document}

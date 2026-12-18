@@ -1,4 +1,4 @@
-"""Finite checks for Two-Sample Converses for Batched Quantitative Group Testing.
+"""Finite checks for the two-sample bounds in the two-batch paper.
 
 Entropy identities use products of integer counts, with no rounding. A
 separate without-replacement inequality is evaluated in floating point.

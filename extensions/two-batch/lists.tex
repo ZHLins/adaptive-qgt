@@ -1,0 +1,216 @@
+\section{List recovery and binary coin weighing}\label{app-lists}
+
+The transcript bound in Section~\ref{sec-intro} also limits list
+success. For the opposite direction we reserve some sites for the
+list and test the remainder. The constructions require the first
+pools to be fixed before the reserved weight is known. We give
+the corresponding simulations separately.
+
+\subsection{List success in the second-order window}\label{g-sec:list}
+
+Allow at most \(L_n\ge1\) guesses and count success when the list
+contains the truth. Let \(P_2\) be the optimal two-batch success for
+either criterion in Theorem~\ref{g-main}. These optima agree. Averaging
+over the random seed bounds worst-input success by the deterministic
+average optimum. Conversely, a uniform random permutation gives each
+fixed support the average success.
+
+\begin{corollary}\label{g-list}
+Put \(S=Hg/\ell\). Suppose
+\[
+ (2H/q-\ell)/g\longrightarrow a\in\mathbb R,\qquad
+ \log L_n/S\longrightarrow\lambda\in[0,\infty).
+\]
+For any \(c\) allowed by Theorem~\ref{g-main},
+\begin{equation}\label{g-sandwich}
+ -\pos{a-c-\lambda}
+ \le\liminf\frac{\log P_2}{S}
+ \le\limsup\frac{\log P_2}{S}
+ \le-\pos{a-1-\lambda}.
+\end{equation}
+If \(a<c+\lambda\), then \(P_2\to1\).
+In particular the exponent is exact when \(1/2-p=O(1/\sqrt\ell)\).
+\end{corollary}
+
+\begin{proof}
+A list of length \(L_n\) contributes at most \(\log L_n\) to the
+logarithmic transcript bound in Section~\ref{sec-intro}. Substituting the test
+budget and using \(qg/(2S)\to1\) gives the upper bound.
+
+For the lower bound we use the reservation argument of \cite{three}.
+When \(a<c\), Theorem~\ref{g-main} already gives reliability. Otherwise
+fix \(\rho>a-c\), set \(s=\rho g/\ell\), and reserve
+\(n_2=\floor{sn}\) uniformly chosen positions. Include the count \(W\)
+of the other \(n_1=n-n_2\) positions in the first batch. For
+\(h=\ceil{k^{3/4}}\), the hypergeometric variance bound gives
+\(\abs{W-(1-s)k}\le h/2\) with probability \(1-o(1)\).
+
+Prepare the two-batch strategy of Theorem~\ref{g-main} with
+\(N=n_1+4h\) sites and weight \(K=\floor{(1-s)k}+h\).
+We have \(N\ge2K\), and \(K/N=p+O(h/n)\), so any density
+condition for \(c\) is preserved. Use an independent uniform
+permutation of the measured sites and \(4h\) dummy slots.
+In the original order give the first \(K-W\) dummy slots a mark,
+which is feasible on the weight event. Omit all dummy sites from the
+physical pools and add their contributions after learning \(W\).
+This uses only two batches because the locations of the dummy
+slots are fixed before testing, independently of their values.
+Conditional on any measured input on the weight event, the permutation
+makes the simulated support uniform. Outside this event allow failure
+within the same budget.
+
+Uniformly on the event,
+\[
+ \log\binom NK=H-\rho S+o(S),\qquad
+ H_2(W)=\log\binom{n_2}{k-W}=\rho S+o(S).
+\]
+Indeed, Stirling gives \(\log\binom uv=u h_2(v/u)+O(\log(v+1))\)
+for \(1\le v\le 2u/3\). At proportional splits the entropy terms
+scale exactly. Rounding and perturbations of order \(h\) cost
+\(O(h(B+1))=o(S)\) by differentiation, since \(h=o(sk)\) and the
+two densities stay within a factor \(1+o(1)\) of \(p\).
+The inner budget plus one test is at most
+\[
+ \frac{2H}{\ell}\left(1-(c+\rho+o(1))\frac{g}{\ell}\right),
+\]
+which fits \(q\). After successful measured recovery, a uniform list
+of distinct completions up to the limit \(L_n\) contains the truth
+with probability \(\min(1,L_n2^{-H_2(W)})\). Thus the lower limit
+is at least \(-\pos{\rho-\lambda}\). Let \(\rho\downarrow a-c\).
+For \(c\le a<c+\lambda\), choose \(\rho<\lambda\) to fit all
+completions with high probability.
+\end{proof}
+
+A zero exponent does not in general imply reliability. In the central
+regime, fix \(\lambda\) and take \(a=1+\lambda\). Applying the strict
+bounds at \(a\pm1/j\) on successively longer tails gives sequences
+with the same limiting parameters and with success tending to zero
+or to one.
+
+\subsection{Lists in the very sparse regime}
+
+\begin{corollary}\label{w-list}
+Assume \(\liminf(\log\log B)/g\ge1\). Put \(S_0=Hg/\ell\) and let
+\(P_2(q,L_0)\) be the optimal two-batch success with at most
+\(L_0\ge1\) guesses. If \((2H/q-\ell)/g\to a\in\mathbb R\) and
+\(\log L_0/S_0\to\lambda\in[0,\infty)\), then
+\[
+ \frac{\log P_2(q,L_0)}{S_0}\longrightarrow-\pos{a-1-\lambda}.
+\]
+This holds under either criterion in Theorem~\ref{w-main}. For
+\(a<1+\lambda\) success tends to one.
+\end{corollary}
+
+\begin{proof}
+The transcript bound in Section~\ref{sec-intro} gains at most \(\log L_0\) on
+the right. This and \(P_2\le1\) give the upper bound.
+For \(a<1\) apply Theorem~\ref{w-main}. Otherwise use the reservation
+argument of \cite{three}. Fix \(\rho>a-1\), put
+\(z=\rho g/\ell\), and reserve \(n_2=\floor{zn}\) random sites.
+Measure the weight \(W\) on the other \(n_1=n-n_2\) sites in the
+first batch. For \(b_0=\ceil{k^{3/4}}\), the hypergeometric variance
+bound gives \(|W-(1-z)k|\le b_0/2\) with probability \(1-o(1)\).
+
+Run Theorem~\ref{w-main} with fixed parameters
+\(N=n_1+4b_0\), \(K_0=\floor{(1-z)k}+b_0\).
+Permute the measured sites together with \(4b_0\) dummy slots
+uniformly before testing. In the original order assign marks to
+the first \(K_0-W\) dummy slots, feasible on the weight event.
+Omit all dummy slots from physical pools and add their known counts
+after \(W\) is learned. This also works for first-batch counts,
+since membership of real sites in those pools is independent of
+the dummy values. Conditional on any feasible measured input the
+permutation makes the padded input uniform. Allow failure on
+atypical weights within the same budget.
+
+We have \(\log(N/K_0)=B+o(1)\), preserving the hypothesis, and
+\[
+ \log\binom N{K_0}=H-\rho S_0+o(S_0),\qquad
+ \log\binom{n_2}{k-W}=\rho S_0+o(S_0)
+\]
+uniformly on the event. Indeed \(H=kB+O(k)\), the proportional
+splits preserve \(B\) up to \(o(1)\), and the weight perturbations
+cost \(O(b_0 B+k)=o(S_0)\). The inner budget plus one test is at
+most \((2H/\ell)(1-(1+\rho+o(1))g/\ell)\), which fits \(q\).
+After recovering the measured part choose up to \(L_0\) distinct
+completions uniformly. The lower limit of normalized log success
+is at least \(-\pos{\rho-\lambda}\). Let \(\rho\downarrow a-1\),
+taking \(\rho<\lambda\) for reliability if \(a<1+\lambda\).
+Fixing a seed gives the deterministic uniform-average guarantee.
+\end{proof}
+
+The construction allows exhaustive decoding and vanishing error.
+Neither an efficient decoder nor a zero-error bound at this order
+follows from the argument.
+
+\subsection{Application to binary coin weighing}
+
+For an arbitrary unknown binary word of length \(n\) we can remove the
+assumption of a known weight. Martinsson and Su \cite[Sec.~1.3]{ms}
+discuss the leading constant question. Matpic \cite{matpic} stated
+the leading term and Zixuan He \cite{he} obtained the matching
+adaptive converse for zero-error weighing. Here we allow vanishing
+error under a hard budget and consider a finer window.
+
+\begin{corollary}\label{g-cube}
+Set \(\ell_n=\log n\), \(g_n=\log\ell_n\) and \(S_n=ng_n/\ell_n\).
+Let \(P\) be the optimal success probability of recovering the word
+with at most \(L_n\) guesses and \(q\) subset counts. For
+\((2n/q-\ell_n)/g_n\to a\in\mathbb R\) and \(\log L_n/S_n\to\lambda\in[0,\infty)\),
+\[
+ \frac{\log P}{S_n}\ \longrightarrow\ -\pos{a-1-\lambda}.
+\]
+The result holds for two batches and for unrestricted feedback,
+under deterministic uniform-average or randomized worst-input success.
+For \(a<1+\lambda\) two batches give success tending to one.
+\end{corollary}
+
+\begin{proof}
+For the upper bound count transcripts separately on each weight
+layer, complementing words above half weight by subtracting each
+answer from the pool size. The transcript bound of \cite{first}
+applies with \(k^2\ln(n/k)=O(n^2)\) uniformly, with at most one
+transcript on each trivial layer. Summation over the \(n+1\) layers
+and multiplication by \(L_n\) give
+\[
+ \log P\le\log(n+1)+\log L_n-n+
+                 \tfrac q2(\ell_n+g_n+O(1)).
+\]
+This suffices together with \(P\le1\).
+
+For the lower bound choose any fixed \(\rho>\max(0,a-1)\).
+Reserve \(\floor{\rho S_n}\) positions and put \(u=n-\floor{\rho S_n}\).
+Use a uniform random bit mask \(F\) on these \(u\) measured positions.
+For any fixed input their flipped version is uniform.
+Writing \(x(U)\) for the original count, the flipped count on \(U\)
+is \(x(U\triangle F)-x(F)+|U\cap F|\).
+Thus a query on \(F\) suffices to translate every desired query.
+In the first batch also learn the flipped total weight \(W\) by
+using \(U=[u]\).
+
+Put \(h=\ceil{u^{3/4}}\), \(N=u+4h\), \(K=\floor{N/2}\).
+With probability tending to one \(0\le K-W\le4h\). Simulate the
+central design of Theorem~\ref{g-main} on \(N\) positions with
+\(K-W\) marked dummy sites in a fixed order. Omit the dummy sites
+from every physical pool and add their known contributions after
+the first answers arrive. An independent uniform permutation of
+all \(N\) slots can be selected before testing, since the dummy
+assignment in the original order depends only on \(W\).
+Hence the first pools are predetermined conditional on the random
+seed and the simulation uses two batches. For each feasible weight and measured word the permuted input is
+uniform on the prescribed layer. Atypical weights can be charged
+as failures with the same query budget.
+
+Now \(\log\binom NK=n-\rho S_n+o(S_n)\) and \(\log K=\ell_n+O(1)\).
+The inner budget plus two counts is at most
+\((2n/\ell_n)(1-(1+\rho+o(1))g_n/\ell_n)\), which fits \(q\).
+Undo the mask after decoding. List uniformly chosen distinct
+completions of the reserved positions, up to \(L_n\) or all
+completions if fewer. This gives lower normalized log success
+at least \(-\pos{\rho-\lambda}\) in the limit inferior.
+Let \(\rho\) decrease to \(\max(0,a-1)\).
+When \(a<1+\lambda\) and \(\lambda>0\), one can take \(\rho<\lambda\).
+If \(a<1\), taking \(\rho=0\) directly recovers the full word with
+high probability, including for one guess. Finally fix a seed for
+uniform-average recovery.
+\end{proof}

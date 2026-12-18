@@ -18,3 +18,22 @@ preferred-citation:
       affiliation: "Beijing Starixs Technology Co., Ltd."
   year: 2026
   url: "https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf"
+references:
+  - type: unpublished
+    title: "The Second-Order Threshold for Adaptive Quantitative Group Testing"
+    authors:
+      - family-names: Zhao
+        given-names: Helin
+        orcid: "https://orcid.org/0009-0009-9979-1722"
+        affiliation: "Beijing Starixs Technology Co., Ltd."
+    year: 2026
+    url: "https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch/main.pdf"
+  - type: unpublished
+    title: "Two Batches for Quantitative Group Testing at Second Order"
+    authors:
+      - family-names: Zhao
+        given-names: Helin
+        orcid: "https://orcid.org/0009-0009-9979-1722"
+        affiliation: "Beijing Starixs Technology Co., Ltd."
+    year: 2026
+    url: "https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-batch/main.pdf"

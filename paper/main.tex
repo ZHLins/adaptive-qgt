@@ -135,8 +135,6 @@ Martinsson and Su \cite[Sec.~1.3]{ms} asked about the adaptive leading constant 
 \paragraph{Lists.}
 Johnson \cite{johnson} develops finite-blocklength converses for group testing. Counting all binary answer strings is effective for noiseless yes-or-no tests. Counting all $(k+1)^q$ strings in the quantitative problem loses the factor of two. On the design side a fixed matrix maps a support to a sum of distinct indexed columns. Gu's $B_h[g]$ codes \cite[Def.~4.1]{gu} instead bound the number of multiset representations of each sum. Section~\ref{batch} studies a uniform bound on the number of distinct supports per answer, whereas Theorem~\ref{main} permits discarding candidates.
 
-
-
 \section{Counting the leaves of an adaptive tree}\label{converse}
 The example in the introduction rules out a uniform half-logarithm
 bound on the entropy of the next answer. Instead, ask how often a
@@ -205,8 +203,6 @@ If $q\ell/H\to c>0$, then \eqref{sand} gives $R^2/q=O_c(k\ell)$, so
 It follows from \eqref{finite} that the upper limit of $(\log \Pad)/H$ is at most $\min\{0,\lambda+c/2-1\}$. When $c=0$ use $q\log(k+1)=o(H)$. This proves the converse in Theorem~\ref{main}.
 
 Zero error requires $N$ distinct transcripts. From $q\ge H/\log(k+1)$ and \eqref{sand} we get $R^2/q\le k\ln(k+1)/2\le k\ell/2$ for sufficiently large $k$. As $2\pi e(1/2+1/12)<16$, the bound $H\le B(q)$ implies $2H\le q(\ell+g+4)$. This is the lower bound in Theorem~\ref{zero}.
-
-
 
 \section{Recovery with fixed tests}\label{match}
 Let $A$ be a $q\times n$ matrix of independent fair bits. Fix a
@@ -331,8 +327,6 @@ This proves a lower exponent of $-\pos{\alpha-c/2-\lambda}$. Let $\alpha$ decrea
 \end{proof}
 
 In the opening example $c=3/2$ and $\lambda=0$. The critical missed fraction is $1/4$. The exponent at equality is zero. The conclusion about reliable recovery needs a strict inequality. Scarlett and Cevher \cite[App.~D, Th.~3]{sc} give a Hamming-ball converse for fixed class proportions. Hahn-Klimroth, Kaaser, and Rau \cite{hkr,hkrpre} give guarantees for approximate recovery using doubly regular pooling and a specific decoder. Corollary~\ref{partialrate} optimizes success over all designs in the noiseless known-weight model.
-
-
 
 \section{Zero error and the largest fiber}\label{batch}
 Work backwards from the last test. If every pair in a fiber
@@ -472,8 +466,6 @@ This counts all offending fibers at once. In either case, a fixed design exists,
 
 At $\lambda=1$ the assertion is an $o(H/\ell)$ upper bound. It gives no equivalent for a smaller positive scale. For bounded $L$, including $L=1$, the proof cannot take $r$ arbitrarily large while keeping $2^{r-1}\le L$.
 
-
-
 \section{Posterior variance and the full binary cube}\label{classic}
 We now allow every $x\in\bits^n$ and do not reveal its weight. The measurements are still unsigned subset counts. For this problem Zixuan He \cite{he} establishes the zero-error leading constant, previously stated by Matpic \cite{matpic}. We explain how to obtain an exponent for list success and how the posterior argument changes on a sparse layer.
 
@@ -572,14 +564,15 @@ a saving of $(2a+o(1))kg/\ell$ tests relative to $2k$. Thus the
 question is how much of the three-batch saving one can retain
 with just one round of feedback.
 
-The two-batch design in \cite{short} achieves $\ell+2g/3-O(\log g)$.
-For every two-batch strategy with success bounded away from zero,
-\cite{samples} gives $2H/q\le\ell+g-\log g+O(1)$. The subtraction
-of $\log g$ leaves the coefficient of $g$ unchanged. The optimal
-two-batch coefficient in this example is still between $2/3$ and
-one. The two restricted converses in \cite{short,samples} give
-$2/3$ under different hypotheses. The latter allows arbitrary
-second pools when the first answers admit a suitable local description.
+At this density the construction in \cite{two} achieves
+$\ell+2g/3-O(\log g)$. The same paper bounds every two-batch
+strategy with success bounded away from zero by
+$2H/q\le\ell+g-\log g+O(1)$. The subtraction of $\log g$ leaves
+the coefficient of $g$ unchanged. Thus the optimal coefficient at
+$n=k^2$ lies between $2/3$ and one. The value $2/3$ is sharp
+if we keep the first measurements of that construction and allow
+arbitrary second pools. An improvement would have to change what
+the first answers reveal.
 
 \paragraph{Zero error.}
 The vanishing-error constructions need not work on every input.
@@ -599,34 +592,20 @@ most two of these pairs. We give the adaptive choices explicitly,
 then prove that every fixed triple of tests leaves a larger fiber.
 
 \paragraph{An adaptive tree.}
-First test $\{1,2,3\}$. Denote its count by $a$ and the next
-count by $b$. The last column is the largest number of pairs
-remaining after the indicated tests. Output all remaining pairs.
-\begin{center}
-\renewcommand{\arraystretch}{1.17}
-\begin{tabular}{ccccc}
-\hline
-$a$ & Second pool & $b$ & Third pool & Largest list\\
-\hline
-$0$ & $\{4\}$     & $0$ or $1$ & $\{5\}$     & $2$\\
-$1$ & $\{1,4,5\}$ & $0$        & $\{2\}$     & $2$\\
-$1$ & $\{1,4,5\}$ & $1$        & $\{2,3,4\}$ & $2$\\
-$1$ & $\{1,4,5\}$ & $2$        & Stop        & $2$\\
-$2$ & $\{1\}$     & $0$ or $1$ & Stop        & $2$\\
-\hline
-\end{tabular}
-\end{center}
-The essential choice occurs when $a=b=1$. There are six pairs
-left, and each of the three possible answers must occur exactly
-twice. Testing $\{2,3,4\}$ gives count zero on $\{1,6\},\{1,7\}$,
-one on $\{2,5\},\{3,5\}$ and two on $\{2,4\},\{3,4\}$.
 
-If $a=1$ and $b=0$, the marks lie in $\{2,3\}$ and $\{6,7\}$,
-one in each. Testing $\{2\}$ identifies the former. If $a=1$
-and $b=2$, only $\{1,4\}$ and $\{1,5\}$ remain. For $a=0$ both
-marks lie among the last four items, and the two singleton tests
-leave only items $6,7$ untested in that group. For $a=2$ both
-marks lie among the first three items, so testing $\{1\}$ suffices.
+First test $\{1,2,3\}$ and let $a$ be its count. If $a=0$, test
+$\{4\}$ and $\{5\}$. The two untested positions in the last four
+then allow at most two completions. If $a=2$, testing $\{1\}$
+leaves at most two pairs among the first three items.
+
+When $a=1$, test $\{1,4,5\}$ and call the result $b$.
+For $b=2$ the pair consists of item 1 and either 4 or 5.
+For $b=0$ there is one mark in each of $\{2,3\}$ and $\{6,7\}$,
+so testing $\{2\}$ leaves two choices.
+For $b=1$ there are six pairs. Either item 1 is paired with 6 or 7,
+or one item in $\{2,3\}$ is paired with 4 or 5. The test
+$\{2,3,4\}$ gives zero in the first case. In the second it gives
+one for partner 5 and two for partner 4. Each answer leaves two pairs. Output all remaining pairs.
 
 \paragraph{Why fixed tests lose at least one pair.}
 The seven columns are vertices of the binary three-cube. The
@@ -654,53 +633,14 @@ at most two coordinates, so there are at most two unordered
 representations. Exactly one of the 21 pairs must be omitted
 by an optimal decoder.
 
-\clearpage
-\section{Formal results and proof correspondence}\label{lean}
-Table~\ref{scope} lists the Lean 4 results. The proof companion
-explains the discrete argument and the links between models.
-Each file is checked separately. No single equivalence theorem
-connects all the models.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}p{.32\linewidth}p{.63\linewidth}@{}}
-\hline
-Source & Main checked statements\\
-\hline
-\emph{Feedback}, \emph{WorstRate}, \emph{Symmetry} &
-Uniform and randomized worst-input exponents, including fixed tests, finite lotteries and the upper bound for measurable random seeds.\\[3pt]
-\emph{GaussianTree} & Pathwise error, Gaussian packing and list count. Posterior variance and conditional entropy on the cube and fixed layers.\\[3pt]
-\emph{SharpLower}, \emph{SharpUpper} & Both explicit bounds in \eqref{zb}, including the single last test.\\[3pt]
-\emph{StoppingAlgorithm} & Equivalence of actual and truncated stopping models, the tail integral and Corollary~\ref{expected}.\\[3pt]
-\emph{PartialRecovery} & Corollary~\ref{partialrate}, including a common block design and the zero-rate endpoint.\\[3pt]
-\emph{FullCube} & Corollary~\ref{cube} by embedding and restriction.\\[3pt]
-\emph{GrowingLists} & Proposition~\ref{growing} and a moment bound for all fiber sizes.\\[3pt]
-\emph{SevenQueries} & The finite optima of Appendix~\ref{seven} with actual subset counts and list decoders.\\
-\hline
-\end{tabular}
-\caption{Scope of the standalone Lean developments. File extensions are omitted.}\label{scope}
-\end{table}
-
-\paragraph{What is checked directly.}
-The Gaussian proof evaluates the product density one coordinate at a time. For precision $\beta>0$, the integral of the logarithm of the density $\sqrt{\beta/\pi}\exp(-\beta x^2)$ on a unit interval centered at $z$ equals
-\[
- -\tfrac12\ln(\pi/\beta)-\beta(z^2+1/12).
-\]
-The error boxes are disjoint. Their Gaussian masses sum to at most one by induction on the tree. The formalized relative entropy comparison optimizes over $\beta$ and gives \eqref{B} in nats after multiplication by $\ln 2$. Conditional expectations in Section~\ref{classic} are finite averages over representatives sharing a history.
-
-\paragraph{Alternative arguments and limits.}
-Lean uses a weighted tree count for the zero-error converse and
-a real group algebra for Lemma~\ref{atom}. For Lemma~\ref{tuple}
-it constructs the tuple and disjoint real bases under the stated
-hypotheses. For the cube it embeds $x$ as $(x,1-x)$ of weight $n$
-and queries the first half. For Proposition~\ref{growing} at positive
-list rate it uses a moment bound (companion, Section~A.10).
-The critical-window example and the Fourier derivation remain
-paper arguments.
+\paragraph{Supporting material.}
+The \href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/companion.pdf}{proof companion}
+gives a discrete argument for the exponent and alternative proofs.
+The \href{https://github.com/ZHLins/adaptive-qgt/blob/main/verification/formal-audit.md}{verification guide}
+describes which statements have been checked in Lean and how the models differ.
 
 \paragraph{Disclosure of AI assistance.}
 OpenAI Codex (GPT-6) generated and revised the English manuscript, companion note, bibliography, Lean sources, numerical checks and documentation from supplied mathematical notes and instructions. It assisted in the literature search, development and review of the proofs, including the growing-list argument, and the comparison of the formal and written results. The formalization of Lemma~\ref{tuple} incorporates intermediate Lean proofs produced through DeepSeek Harness. Codex completed the real-minor argument used here. The recorded checks used Lean 4.36.0 under WebAssembly with warnings treated as errors and Mathlib 4.36.0 where needed.
-
 
 \clearpage
 \begin{thebibliography}{99}
@@ -733,10 +673,10 @@ OpenAI Codex (GPT-6) generated and revised the English manuscript, companion not
 \bibitem{fjz} A. Ferber, V. Jain, and Y. Zhao, ``On the number of Hadamard matrices via anti-concentration,'' \emph{Combin. Probab. Comput.}, vol.~31, pp.~455--477, 2022. \href{https://doi.org/10.1017/S0963548321000377}{doi:10.1017/S0963548321000377}.
 \bibitem{ks} M. Kwan and L. Sauermann, ``Resolution of the quadratic Littlewood--Offord problem,'' \emph{Compos. Math.}, vol.~161, no.~12, pp.~3089--3139, 2025. \href{https://doi.org/10.1112/S0010437X25102789}{doi:10.1112/S0010437X25102789}.
 \bibitem{ghk} V. Guruswami, J. H{\aa}stad, and S. Kopparty, ``On the list-decodability of random linear codes,'' \emph{IEEE Trans. Inf. Theory}, vol.~57, no.~2, pp.~718--725, 2011. \href{https://doi.org/10.1109/TIT.2010.2095170}{doi:10.1109/TIT.2010.2095170}.
-\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch-threshold.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
 
-\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
+\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch/main.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
 
-\bibitem{samples} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-samples.pdf}{Two-Sample Converses for Batched Quantitative Group Testing},'' preprint, 2026.
+\bibitem{two} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-batch/main.pdf}{Two Batches for Quantitative Group Testing at Second Order},'' preprint, 2026.
+
 \end{thebibliography}
 \end{document}

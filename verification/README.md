@@ -16,7 +16,7 @@ Every source includes its own `#print axioms` commands. The script checks the re
 
 ### Extension papers
 
-The [extension index](../extensions/README.md) links six manuscripts to their Lean sources, reports, Python examples and expected outputs. For a fresh check of the two-sample inequalities use `python lean/verify_all.py --wasm PATH_TO_CHECKER --only TwoSamples`. The [audit table](formal-audit.md#batched-testing) lists the limits of the formal coverage. All six asymptotic arguments are paper proofs.
+The [extension index](../extensions/README.md) maps the two batched-testing papers to their six Lean files, reports, Python examples and expected outputs. For a fresh check of the two-sample inequalities use `python lean/verify_all.py --wasm PATH_TO_CHECKER --only TwoSamples`. The [audit table](formal-audit.md#batched-testing) lists the limits of the formal coverage. The asymptotic theorems of both extensions are written proofs.
 
 To reproduce all nine numerical records, including the three for the main paper, run `python checks/run_all.py` with Python 3.10 or later. The script compares each program's standard output with the corresponding text file, ignoring line-ending conventions. A difference in a floating-point example can depend on the local math library.
 

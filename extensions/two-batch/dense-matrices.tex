@@ -1,0 +1,104 @@
+\section{Typical dense first matrices}\label{app-random}
+
+We return to \(n=k^2\) and the notation of Sections~\ref{sec-marks}
+and~\ref{sec-match}. Random Bernoulli designs have been studied
+for recovery with fixed tests \cite{fl}. A dense random first batch
+is a natural benchmark. Its tests
+carry nearly as many bits as nonadaptive counts allow. One might
+hope to retain that efficiency and then exploit feedback. The
+following result rules out a growing gain for almost every such
+matrix, even when the choice of first rows and the entire continuation
+are optimized after the matrix is seen.
+
+\begin{theorem}\label{u-random}
+Let \(n=k^2\) and draw a \(2k\times n\) matrix of independent fair
+bits. For \(u\ge1\), with probability at least \(1-2^{-uk}\) the
+following holds simultaneously for every subset of rows used as
+the first batch. Every two-batch completion with uniform success
+at least \(p_0\) satisfies
+\begin{equation}\label{u-randomcap}
+ 2H/q\le\ell+C_{p_0}(1+u)
+\end{equation}
+for a constant independent of the subset, \(u\) and \(k\).
+In particular, for any fixed \(c>0\) the probability that some
+subset admits a completion with \(2H/q\ge\ell+cg\) is at most
+\(2^{-\Omega_{p_0,c}(kg)}\).
+\end{theorem}
+
+\begin{proof}
+We need only show that the first answers retain almost all their
+entropy after removing both samples of marks. By \eqref{u-curv}
+and monotonicity, the second difference is at most
+\(G(1)-G(1-2p)\). To bound the retained entropy from below,
+we bound the chance that two independent sums of fewer columns
+coincide.
+
+We may take \(q\le2k\), as larger budgets already satisfy the
+bound. Let the subset have \(m=q_1\) rows and set
+\(\tau=1-m/(2k)\). If \(\tau<\ell^{-1/2}\), then \(1-x\le\tau\)
+and \eqref{u-xbound} suffices. Otherwise take
+\(s=\floor{k(1-\tau/2)}\). For the matrix \(R\) of any fixed choice of \(m\) rows
+let \(C_s(R)\) be the probability that two independent sequences
+of \(s\) independent uniform draws have the same sum of columns.
+We first show
+\begin{equation}\label{u-collision}
+ \E_R C_s(R)\le 2^{-m\ell/2+Ck}
+\end{equation}
+with an absolute \(C\).
+
+Let \(r\) be the number of sites whose multiplicities in the
+two sequences differ. For \(r>0\) an independent fair row gives
+equal sums with probability at most
+\(2^{-r}\binom r{\floor{r/2}}\le C'/\sqrt r\).
+Complement the bits at negative differences, making all nonzero
+coefficients positive. The equal-sum subsets form an antichain,
+and a uniform maximal chain meets at most one of them.
+For \(r\ge k/16\) this proves the required bound by independence
+of the rows. For small \(r\) use the additional estimate
+\[
+ \Pr(r\le h)\le
+ \binom nh \left(\frac{s+h}{n}\right)^s
+ \le 2^{-(s-h)\ell+O(k)},\qquad 0\le h\le k/16 .
+\]
+Indeed, after the first sequence is fixed all new sites in the
+second must lie in some set of \(h\) sites. In the last inequality
+use \(h\log(ek/h)=O(k)\), with the zero case interpreted separately.
+For \(r\le k/\ell^2\) this estimate alone suffices since
+\(s\ge m/2-1\). For \(k/\ell^2<r<k/16\) multiply the estimate
+at \(h=\floor{k/16}\) by \((C'\ell/\sqrt k)^m\).
+The loss \(mg+O(k)\) is absorbed by \((s-h)\ell\), since
+\(s\ge k/2-1\). This proves \eqref{u-collision} including repetitions.
+
+By Markov's inequality and a union bound over at most \(2^{2k}\) subsets,
+except with probability \(2^{-uk}\) all the relevant \(C_s(R)\) are at most
+\(2^{-m\ell/2+(C+u+2)k}\) for large \(k\).
+For any such choice use the one-block polynomial of
+Corollary~\ref{u-necessary}. Jensen's inequality gives
+\(f(s)\ge-\log C_s(R)\). Choose \(D=8/\tau\), \(p=1/D\).
+A binomial variable of parameters \(k,1-2p\) has mean
+\(k(1-\tau/4)\). Its probability of falling below \(s\) is
+at most \(\exp(-k\tau^2/8)\) by Hoeffding's inequality.
+Monotonicity and \(f(s)\le m\log(k+1)\) give
+\[
+ G(1-2p)\ge m\ell/2-O((1+u)k).
+\]
+Each coordinate of the independent sum of \(k\) columns has variance
+at most \(k/4\), so \(G(1)=f(k)\le m\ell/2+O(k)\).
+By \eqref{u-curv} and monotonicity,
+\(J_D\le G(1)-G(1-2p)=O((1+u)k)\). Finally,
+\(q_2\log D\le2k\tau\log(8/\tau)=O(k)\).
+Apply \eqref{u-master} with \(\eta=0\) and use \(q=\Omega(k)\).
+This proves \eqref{u-randomcap}. Taking \(u=cg/(2C_{p_0})\) proves
+the probability statement for large \(k\).
+\end{proof}
+
+For any first matrix \(R\) with \(\tau\ge\ell^{-1/2}\) and
+\(q\le2k\), the proof gives
+\[
+ \frac{2H}{q}\le \ell+O_{p_0}\left(1+
+ \frac{\max\{0,m\ell/2+\log C_s(R)\}}{k}\right).
+\]
+Only the estimate of \(C_s(R)\) used randomness of \(R\).
+A positive coefficient requires a collision probability larger
+than \(2^{-m\ell/2}\) by a factor \(2^{\Omega(kg)}\).
+Specially structured matrices may satisfy this requirement.

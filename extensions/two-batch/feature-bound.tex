@@ -1,0 +1,261 @@
+\section{A converse for pools using a bounded number of features}\label{app-features}
+
+Here we return to \(20g\le B\le\ell^C\) and to
+\(\Delta=\min\{2g/3,g/3+\log B\}\). This argument limits how
+a second pool can read the address information within a group.
+Theorem~\ref{u-local} allows arbitrary second pools but constrains
+the expected block occupancy.
+
+\begin{theorem}\label{s-upper}
+For the class specified in Section~\ref{s-class}, any strategy with
+success bounded away from zero requires
+\[
+ q\ge\frac{2H}{\ell+\Delta+o(g)} .
+\]
+The construction of Theorem~\ref{s-main} belongs to this class.
+\end{theorem}
+
+In particular if \(B=\ell^{\beta+o(1)}\), the coefficient attained
+and optimal within this class is \(\min\{2/3,1/3+\beta\}\).
+The converse permits nonbinary count records and nonlinear features.
+It does not restrict a general two-batch strategy to this form.
+
+\subsection{A diameter bound under random revelation}
+
+Information can remain in the integer part of a count even when
+the parity is known. To handle such side information we use a
+random revelation argument related to pinning \cite{mont} and
+erasure-channel methods \cite{kp}. Our statistic is the diameter
+of the conditional support at a fixed retention probability.
+
+\begin{lemma}\label{s-diam}
+Let \(X=(X_i)_{i=1}^P\) be any random vector of finite symbols and
+\(Y\) an arbitrary finite observation. Independently of \((X,Y)\)
+retain coordinates in \(S\) independently with probability
+\(0<\alpha\le1/2\), and reveal \((S,Y,X_{S^c})\).
+For fixed maps \(\phi_i\) let \(\mathcal L\) be the conditional
+support of \((\phi_i(X_i))_{i\in S}\) given these data.
+Write \(d\) for its Hamming diameter, \(\nu=P\alpha\), and set
+\(Z=d\mathbf1_{\{|\mathcal L|\le 2^R\}}\) for \(R\ge1\). Then
+for integers \(x,D\ge1\), with absolute implied constants,
+\begin{align}
+ \Pr(Z\ge x)&\lesssim R\nu x^{-3/2},\label{s-tail}\\
+ \E\min(Z,D)^2&\lesssim R\nu\sqrt D .\label{s-trunc}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Pad the list by the known feature values outside \(S\).
+Further revelation can only shrink this list. For fixed \(x\)
+let \(F(a)\) denote the expectation of \(\min(d,x)\) at retention
+probability \(a\). Differentiating the finite product law gives
+\[
+ F'(a)=\frac{\operatorname{Cov}(\min(d,x),|S|)}{a(1-a)},
+ \qquad 0\le F'(a)\le x\sqrt{\frac{P}{a(1-a)}}.
+\]
+The first inequality is monotonicity under nested masks, and the
+second follows by Cauchy--Schwarz.
+
+If \(x\ge 32R\), further reveal each retained coordinate independently
+with probability \(\theta=16R/x\le1/2\).
+Conditional on the current data and the truth, a candidate at distance
+at least \(x/4\) from the truth survives with probability at most
+\((1-\theta)^{x/4}\). Indeed each differing feature implies a
+different underlying symbol. On the event \(Z\ge x\), a union bound
+over at most \(2^R\) candidates gives failure probability at most
+\(2^R e^{-4R}<1/2\) for destroying all such candidates. Otherwise
+the new diameter is at most \(x/2\). On every outcome the capped
+diameter cannot increase, including when the initial list is long.
+Thus
+\[
+ \tfrac x4\Pr(Z\ge x)
+ \le F(\alpha)-F(\alpha(1-\theta))
+ \lesssim x\theta\sqrt\nu .
+\]
+This gives \(O(R\sqrt\nu/x)\), which implies \eqref{s-tail} if
+\(\nu\ge x/2\). For \(x<32R\) and \(\nu\ge x/2\) use the trivial
+probability bound. If \(\nu<x/2\) and \(x\ge2\), then
+\(\Pr(|S|\ge x)\le \nu/(\,x-\nu\,)^2\le4\nu/x^2\) by Chebyshev.
+For \(x=1\) use \(\Pr(|S|\ge1)\le\nu\).
+Finally sum \((2x-1)\Pr(Z\ge x)\) from 1 to \(D\) to obtain
+\eqref{s-trunc}.
+\end{proof}
+
+The exponent \(3/2\) on the right of \eqref{s-tail} cannot be increased
+uniformly with the factor \(\nu\). Take \(P=2s\), \(\alpha=1/2\),
+uniform independent bits and \(s-1\) random fair parity checks as
+\(Y\). The event \(|S|=s\) has probability \(\Theta(s^{-1/2})\).
+Conditional on this event the restricted matrix has rank \(s-1\)
+with probability \(\prod_{j=2}^{s}(1-2^{-j})\) bounded away from
+zero. Its nonzero kernel word is then uniform among nonzero words
+by invariance under invertible column transformations. With high
+probability its weight is at least \(s/4\). Averaging fixes a
+matrix for which \(R=1\), the identity features and
+\(x=\floor{s/4}\) give the claimed order.
+
+\subsection{Which strategies does the upper bound cover?}\label{s-class}
+
+Here is a class of two-batch designs. A seed, if used, is fixed
+before the input. The functions specifying the strategy can depend
+on it. Let \(R\ge1\) be an integer with \(\log R=o(g)\).
+
+\begin{enumerate}
+\item Partition part of the population into disjoint groups, each
+of size at most \(n/2\). Each group has \(P\) primary buckets of
+equal size \(b\), and may contain auxiliary items. The parameters
+may differ by group. Require \(bp\le1-p\), with \(p=k/n\).
+\item Local records comprise the primary bucket weights, the total
+group weight and any fixed integer subset counts within the group.
+The first transcript is a deterministic function of the joint
+record \(U\) and must permit its decoding with probability
+\(1-o(1)\) on the uniform input. It suffices that joint success of
+record and support recovery be bounded away from zero. The record list is fixed by the design. All local counts must be
+obtained within the first budget.
+\item A group has at most \(C_3 B\) fixed features for a constant
+\(C_3\). Each feature specifies one map per primary bucket from
+sites to a finite alphabet. When all primary weights are at most
+one, the feature vector lists the values at the occupied sites,
+one per active bucket. A feature is eligible when this vector has
+at most \(2^R\) possible values given the true local record under
+the uniform model.
+\item Each second row has a fixed baseline pool. From the decoded
+records it may replace the primary part in any number of groups
+whose primary weights are at most one. Within each switched group,
+choose at most \(R\) eligible features. In each active bucket,
+membership of a site in the new pool may be any Boolean function
+of its values under these features. Choices of groups, functions
+and features may depend on all decoded records and on the row.
+All other sites retain baseline membership.
+\end{enumerate}
+
+Theorem~\ref{s-main} uses \(R=1\), one feature per address bit,
+and fixed baselines obtained by drawing all fair masks in advance.
+The two possible primary words give eligibility even after the
+full integer record is known. Its records also determine total
+group weights. Our converse does not constrain designs using
+cross-group information that cannot be recovered in this local
+form, or unrestricted choices of functions on all address bits.
+
+\subsubsection{Applying the revelation bound to actual records}
+
+For a feature in one group use \(Z\) as in Lemma~\ref{s-diam},
+zero on primary weights exceeding one or on ineligibility.
+Write \(\nu_0=Pbp\). We claim \eqref{s-tail}--\eqref{s-trunc}
+hold with \(O(\nu_0)\) replacing \(\nu\) under uniform input.
+
+First work under the independent site law and condition on all
+primary weights in the group being at most one. The active set has
+independent retention with
+\(\alpha=bp/(1-p+bp)\le1/2\), so \(P\alpha\le2\nu_0\).
+Draw a uniform hypothetical address \(X_i\) in every bucket,
+including empty buckets. Form a hypothetical vector of the fixed
+local counts with a mark at every \(X_i\), keeping the auxiliary
+items as drawn. This observation and the \(X_i\)'s are jointly
+independent of the mask. Given the mask and the dummy addresses
+outside it, subtraction of the known inactive contributions gives
+exactly the actual local counts. Conversely those contributions
+can be added back. The dummy addresses give no further information
+on the actual experiment. This identifies the conditional support
+with the one in Lemma~\ref{s-diam}. Removing the conditioning on
+primary cleanliness can only reduce the bounds, since we set
+\(Z=0\) off that event.
+
+The local conditional law given any feasible record is the same
+under either input law because the group total is recorded and all outside
+completions are equally available to each local realization.
+Moreover the ratio of the local uniform-layer mass to the product
+mass is at most a constant. Its numerator is a point probability
+for the outside binomial count on at least \(n/2\) sites, of order
+at most \(1/\sqrt k\), and its denominator is
+\(\Pr_{\rm ref}(\mathrm{total}=k)\asymp1/\sqrt k\).
+This proves the claim. In particular it costs no factor growing
+with \(k\) to sum these local bounds.
+
+\subsubsection{A disclosure bound for the second batch}
+
+We prove Theorem~\ref{s-upper}. For a randomized strategy with joint
+success bounded below first fix a seed with joint uniform success
+bounded below. Denote this success event by \(\mathcal E\), with
+probability \(\pi_0\ge c>0\). For analysis define second rows from
+the true records, agreeing with the actual rows on \(\mathcal E\).
+Use
+\[
+ D=\ceil{\ell^{2/3}R^2}.
+\]
+As additional information \(V\), disclose all eligible feature
+vectors with diameter greater than \(D\) in every group. Their
+indices are known given \(U\). Using \eqref{s-tail}, the local law
+comparison and \(\sum \nu_0\le k\), we have
+\begin{equation}\label{s-genie}
+ \HH(V\mid U)\lesssim k B R^2 D^{-3/2}=O(H/\ell).
+\end{equation}
+No disclosure is used by the physical strategy.
+
+Conditional on \(U,V\), different groups and the ungrouped remainder
+are independent, since each group total is specified and all further
+conditions are local. For a switched group with \(s\) active buckets,
+the diameter of its new count is bounded by
+\[
+ \min\left(s,\ \sum_{j\ {\rm chosen},\ Z_j\le D} Z_j\right).
+\]
+Indeed disclosed values cannot differ and each change in membership
+requires a different feature value. This diameter squared is at most
+\(sRD\), and also at most \(R\sum_j\min(Z_j,D)^2\), now summed over
+all the group's features. Sum over switched groups and take
+expectations, using \eqref{s-trunc} for the second bound. The resulting
+variance bound for their combined new count is
+\[
+ O\big(k\min(RD,\ B R^2\sqrt D)\big).
+\]
+To form the actual row, add the entire baseline count and subtract
+the old primary counts in switched groups. The baseline has
+unconditional variance at most \(k/4\). Given \(U,V\) the switched
+index set is fixed and the old primary counts are independent across
+groups. The expected sum of their conditional variances is bounded
+by the sum of the unconditional variances over all primary parts,
+at most \(k\) by the hypergeometric bound. Thus every second answer
+\(T\) satisfies
+\begin{equation}\label{s-var}
+ \E\Var(T\mid U,V)
+ \lesssim k\big(1+\min(RD,\ B R^2\sqrt D)\big)
+ \le k\,2^{\Delta+o(g)} .
+\end{equation}
+This argument does not assume independence after conditioning on
+successful recovery.
+
+\subsubsection{Conditioning on successful recovery}
+
+For any answer \(T\) and information \(F\), the expected conditional
+variance given \(F\) under the success law is at most
+\(\E\Var(T\mid F)/\pi_0\). Compare to the original predictor
+\(\E(T\mid F)\) and discard the failure contribution. Also
+\(\HH(V\mid U,\mathcal E)\le\HH(V\mid U)/\pi_0\)
+by conditioning on the binary event indicator and averaging.
+Here the notation with \(\mathcal E\) means the law on success.
+
+An integer variable of variance \(v\) has entropy at most
+\(\tfrac12\log(2\pi e(v+1/12))\) by adding independent uniform
+noise on \([-1/2,1/2]\). Apply this bound, concavity and
+subadditivity. The first rows are fixed and have unconditional
+variance at most \(k/4\) each. On \(\mathcal E\) they determine
+\(U\). The recovered support is uniform over the success set and
+is determined by the records and second answers, since the records
+also determine the first transcript. For fixed batch sizes, padding
+unused second tests with empty pools, \eqref{s-genie} and \eqref{s-var}
+therefore give
+\[
+ H+\log\pi_0\le
+ \frac{q_1}{2}(\ell+O(1))+O(H/\ell)
+ +\frac{q_2}{2}(\ell+\Delta+o(g)).
+\]
+Rearrangement proves Theorem~\ref{s-upper}. In particular at
+\(n=k^2\) any improvement in the coefficient beyond \(2/3\)
+requires leaving at least one of the stated conditions. The source of the two terms in \(\Delta\) is visible in
+\eqref{s-var}. Capping the change per group at order \(D\) costs a
+factor \(D\) in the variance. Summing instead over the available
+features costs a factor of order \(B\sqrt D\). At \(D\) of order
+\(\ell^{2/3}\) up to subpolynomial factors these estimates cross
+at \(B=\ell^{1/3+o(1)}\). A complementary converse in Theorem~\ref{u-local} allows arbitrary
+second pools, with a different restriction on the block sizes and
+the entropy of the first records. Neither converse covers every
+two-batch strategy.

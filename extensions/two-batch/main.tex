@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two Batches for Quantitative Group Testing at Second Order},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/0009-0009-9979-1722}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\ce}{\mathcal E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{Two Batches for Quantitative Group Testing\\ at Second Order}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD 0009-0009-9979-1722}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A quantitative test counts the marked items in a chosen subset.
+How much can we save if we see the first batch of answers before
+choosing the remaining tests? For \(k\) marks among \(n=k^2\)
+items, write \(H=\log_2\binom nk\), \(\ell=\log_2 k\) and
+\(g=\log_2\ell\). We construct a two-batch strategy with vanishing
+error and hard budget \(q\) satisfying
+\(2H/q=\ell+2g/3-O(\log g)\). We prove that the coefficient \(2/3\)
+is optimal for these first measurements, even if the entire second
+batch is redesigned. For arbitrary two-batch strategies with success
+bounded away from zero we prove \(2H/q\le\ell+g-\log_2 g+O(1)\).
+The gap between the two coefficients remains open. The proof uses
+two disjoint samples to bound the information in a batch of counts.
+We also give constructions for all \(n\ge2k\), attaining coefficient
+one both near half density and for sufficiently long addresses.
+\end{abstract}
+
+\section{What must the first batch reveal?}\label{sec-intro}
+
+Suppose that a collection of buckets each contains one marked item.
+Each such item has an address within its bucket. If we know the
+relative parities of one address bit across all the buckets, two
+complementary patterns remain. A pool chosen to match one pattern
+then contains all of these marks or none of them. Its count can
+fluctuate on the scale of the number of buckets. A fixed pool
+typically fluctuates on the square-root scale.
+
+With three batches we can first locate suitable buckets, then learn
+the relative bits, then use this larger fluctuation \cite{three}.
+With two batches we must specify the parity measurements before we
+know which buckets will contain one mark. This paper studies both
+sides of that constraint. We allocate different address coordinates
+to different possible numbers of occupied buckets. We then ask how
+much information \emph{any} choice of second pools can extract from
+the resulting first answers.
+
+\subsection{Model and scale}
+
+A set \(X\) of \(k\) marked items is uniform among the \(k\)-subsets
+of \([n]\). A test of \(P\subseteq[n]\) returns \(|X\cap P|\).
+Each batch, including its length, is determined by the earlier
+answers and the random seed. At most \(q\) tests may be used on
+every execution. The decoder returns one support unless a list is
+explicitly allowed. Computation time is unrestricted. We assume
+\(k\to\infty\) and \(n\ge2k\), and put
+\[
+ H=\log\binom nk,\qquad \ell=\log k,\qquad
+ g=\log\ell,\qquad B=\log(n/k).
+\]
+Logarithms are binary except for \(\ln\). We use \(\HH,\MI,\TV\)
+for entropy in bits, mutual information in bits and total variation
+distance. The letter \(p\) denotes \(k/n\) in the constructions
+and a sampling probability in the converse arguments.
+
+The leading constant question appears in Aldridge, Johnson and
+Scarlett \cite[Sec.~5.10.1]{ajs}. Soleymani and Javidi study the
+number of stages \cite{stage}, Bshouty studies adaptive weighing
+\cite{bsh}, and Martinsson treats integer feedback in combinatorial
+query games \cite{mart}. The success exponent in \cite{first}
+places the leading threshold at \(2H/\ell\) with or without feedback.
+We measure the saving by the coefficient \(c\) in
+\[
+             2H/q=\ell+cg+o(g).
+\]
+A larger \(c\) means fewer tests. At \(n=k^2\), the leading budget
+is \(2k+O(k/\ell)\), and the saving relative to \(2k\) is
+\((2c+o(1))kg/\ell\).
+
+For comparison, the transcript bound of \cite{first} gives
+\[
+ \log P\le-H+\frac q2\log\!\left(2\pi e
+       \left(\frac{k^2\ln(n/k)}{2q}+\frac1{12}\right)\right)
+\]
+for any adaptive strategy with positive budget \(q\) and uniform
+success \(P\). At \(q\sim2H/\ell\) the logarithm is at most
+\(\ell+g+O(1)\). Thus success bounded away from zero requires
+\(c\le1\). Three batches attain one \cite{three}. Fixed tests
+have \(c\le0\), as also follows from Theorem~\ref{u-batches}.
+
+\subsection{A construction for short addresses}
+
+For \(20g\le B\le\ell^C\), with fixed \(C>0\), set
+\[
+            \Delta=\min\{2g/3,\ g/3+\log B\}.
+\]
+The address of a mark has order \(B\) bits. In particular \(B=\ell\)
+at \(n=k^2\), where \(\Delta=2g/3\).
+
+\begin{theorem}[Allocating address coordinates]\label{s-main}
+For \(20g\le B\le\ell^C\) there are two-batch strategies with exact recovery probability
+\(1-o(1)\) and budget
+\begin{equation}\label{s-budget}
+ q=\floor{\frac{2H}{\ell+\Delta-14\log g}} .
+\end{equation}
+This holds for deterministic uniform-average and randomized worst-input
+success.
+\end{theorem}
+
+The proof in Sections~\ref{sec-group}--\ref{sec-second} gives a
+particular first batch. At \(n=k^2\) the coefficient \(2/3\) is
+sharp for this first batch, even with arbitrary second pools.
+Corollary~\ref{fixed-design} proves this by examining what can
+be learned from two disjoint samples of the marks.
+
+\subsection{How much can a second batch add?}
+
+For the converses we require success at least \(p_0>0\), fixed as
+\(k\to\infty\). The first estimate holds at every density and
+uses no structural assumption. Its proof also treats more than
+two batches.
+
+\begin{theorem}[Any fixed number of batches]\label{u-batches}
+For a fixed integer \(b\ge1\), any \(b\)-batch strategy satisfies
+\begin{equation}\label{u-iter}
+ \frac{2H}{q}\le \ell+g-\log^{(b-1)}g+O_{p_0,b}(1),
+\end{equation}
+where \(\log^{(0)}g=g\) and higher superscripts denote iteration.
+For two batches with predetermined \(x=q_1/q\) allowed to depend on \(k\),
+\begin{equation}\label{u-xbound}
+ \frac{2H}{q}\le \ell+(1-x)g+\log(x+4/\ell)+O_{p_0}(1).
+\end{equation}
+\end{theorem}
+
+For two batches the penalty in \eqref{u-iter} is \(\log g\).
+Attaining that bound within a constant would require
+\(x=\Theta(1/g)\). If \(x\le\ell^{-\delta}\) for fixed
+\(0<\delta<1\), the coefficient is at most \(1-\delta\).
+The penalty alone cannot distinguish \(2/3\) from one.
+
+For a second result take \(n=k^2\). Write \(U\) for the answers
+to a deterministic first batch. Partition the sites in advance
+into nonempty blocks of sizes \(n_j\), with
+\(\nu_j=kn_j/n\) and \(\nu=\max_j\nu_j\).
+A record \(F\) consists of all block totals and any fixed collection
+of subset counts taken separately within blocks. There is no bound
+on the number of these counts. Measure the discrepancy on the
+uniform layer by
+\[
+ \eta=\HH(F\mid U)+\HH(U\mid F).
+\]
+In particular, the first answers need not determine the records
+exactly, and some first tests may mix blocks in other ways.
+
+\begin{theorem}[Local first answers]\label{u-local}
+Suppose \(n=k^2\), \(\nu\le k/2\) and \(\eta=O(k)\).
+For arbitrary second pools depending on \(U\), put \(v=\max(1,\nu)\).
+Then
+\begin{equation}\label{u-localbound}
+ \frac{2H}{q}\le\ell+
+ \min\left\{\frac{g}{2}+\frac{\log v}{4}
+                   -\frac{\log g}{2},\ g-\log g\right\}+O(1).
+\end{equation}
+The constant may depend on \(p_0\) and the bound on \(\eta/k\).
+If \(\eta=o(kg)\) and \(\nu\le\ell^{a+o(1)}\) for fixed \(a\ge0\),
+the coefficient is at most \(\min\{1/2+a/4,1\}\).
+If \(U\) is a function of \(F\), one can also include \(\log v\)
+in the first minimum and \(a\) in the second.
+\end{theorem}
+
+All converses apply to deterministic average success. For a randomized
+scheme, fixing a seed with at least the average success also covers
+worst-input guarantees. The structural hypotheses must then hold
+for the selected seed. For example, if a nonnegative discrepancy
+has seed average \(O(k)\), Markov's inequality discards seeds of
+probability at most \(p_0/2\) at the price of a constant factor.
+Some remaining seed has success at least \(p_0/2\), and the same
+argument applies to \(o(kg)\). The block size bound in this example
+is uniform over seeds.
+
+\paragraph{Why these bounds meet.}
+When the first answers are determined by local records with maximum
+expected occupancy \(\ell^{a+o(1)}\) and discrepancy \(o(kg)\),
+the coefficient is at most both \(a\) and \(1/2+a/4\).
+These bounds coincide at \(a=2/3\). Our construction realizes this
+scale. An improvement at \(n=k^2\) therefore requires changing
+what the first measurements reveal. The general bound still permits
+a coefficient of one because \(\log g=o(g)\).
+
+\paragraph{Other densities.}
+Appendix~\ref{app-general} gives coefficient \(1/3\) for all
+\(n\ge2k\) and one if \(1/2-k/n=O(\ell^{-1/2})\).
+Appendix~\ref{app-long} gives one for very long addresses,
+\(\liminf(\log\log B)/g\ge1\), by making a different shared bit
+available to each subset of active buckets. These results use
+vanishing error and permit exhaustive decoding.
+
+\input{construction}
+
+\input{converses}
+
+\section{The remaining gap}\label{sec-outlook}
+
+At \(n=k^2\) we can now separate two questions about the first
+batch. How many tests should it use? What should their answers
+reveal? Theorem~\ref{u-batches} answers the first question for a
+design that comes within a constant of the general upper bound
+on \(2H/q\). Such a design must spend a fraction \(\Theta(1/g)\)
+of its budget before feedback. That fraction alone cannot explain
+which first measurements are useful.
+
+Corollary~\ref{fixed-design} addresses the second question for
+the construction here. Even a second pool that combines all
+the available address bits is subject to the same coefficient
+\(2/3\). To improve it by a fixed amount, a first design must
+create the dependence in~\eqref{u-test} and make it visible to
+subset counts. A typical dense random first matrix fails this
+test even after selecting a subset of its rows
+(Appendix~\ref{app-random}). Whether a different first design can
+exceed \(2/3\) remains open.
+
+Longer addresses provide a useful comparison. The construction
+in Appendix~\ref{app-long} attains one by giving each subset
+of a prescribed size a separate readable bit. The storage bound
+in Section~\ref{sec-storage} limits the size of these subsets
+to \(O(g)\) at \(n=k^2\). A construction there would have to
+use the available address bits more economically to obtain
+the same gain.
+
+\paragraph{Guide to the appendices.}
+Appendices~\ref{app-general} and~\ref{app-long} treat the remaining
+density ranges. Appendices~\ref{app-features} and~\ref{app-random}
+give two further converse arguments. Appendix~\ref{app-covariance}
+determines a sharp local covariance bound under independent
+revelation. Appendix~\ref{app-lists} treats lists and unknown
+weights. Appendix~\ref{app-cycles} gives an elementary construction
+in which the two possible patterns are perfect matchings. Each
+appendix specifies its own local parameters.
+
+\appendix
+\numberwithin{equation}{section}
+
+\clearpage
+\input{all-densities}
+
+\clearpage
+\input{long-addresses}
+
+\clearpage
+\input{feature-bound}
+
+\clearpage
+\input{dense-matrices}
+
+\clearpage
+\input{covariance}
+
+\clearpage
+\input{lists}
+
+\clearpage
+\input{cycles}
+
+\paragraph{Supporting material.}
+The \href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/README.md}{repository}
+links each argument to its finite calculations and Lean statements.
+These checks cover selected identities and implications.
+The probability estimates and asymptotic theorems are written proofs.
+
+\paragraph{AI assistance.}
+OpenAI Codex developed the constructions and mathematical arguments,
+prepared and revised the manuscript, assisted with literature searches,
+and wrote the Lean sources and numerical checks.
+
+\clearpage
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch/main.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
+
+\bibitem{stage} M. Soleymani and T. Javidi, ``Quantitative group testing with tunable adaptation,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2024, pp.~3017--3022. \href{https://doi.org/10.1109/ISIT57864.2024.10619221}{Conference paper}.
+
+\bibitem{bsh} N. H. Bshouty, ``Optimal algorithms for the coin weighing problem with a spring scale,'' in \emph{Proc. 22nd Annu. Conf. Learning Theory}, 2009. \href{https://www.learningtheory.org/colt2009/papers/004.pdf}{Conference paper}.
+
+\bibitem{mart} A. Martinsson, ``Optimal schemes for combinatorial query problems with integer feedback,'' \emph{Combin. Theory}, vol.~3, no.~2, Art.~18, 2023. \href{https://doi.org/10.5070/C63261997}{doi:10.5070/C63261997}.
+
+\bibitem{first} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf}{A Sharp Success Exponent for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{mt} M. Madiman and P. Tetali, ``Information inequalities for
+joint distributions, with interpretations and applications,''
+\emph{IEEE Trans. Inf. Theory}, vol.~56, no.~6, pp.~2699--2713, 2010.
+\href{https://doi.org/10.1109/TIT.2010.2046253}{doi:10.1109/TIT.2010.2046253}.
+\href{https://arxiv.org/abs/0901.0044}{arXiv:0901.0044}.
+
+\bibitem{mad} M. Madiman, ``On the entropy of sums,'' in \emph{Proc. IEEE
+Information Theory Workshop}, 2008.
+\href{https://doi.org/10.1109/ITW.2008.4578674}{doi:10.1109/ITW.2008.4578674}.
+\href{https://www.stat.yale.edu/~mm888/Pubs/2008/ITW-sums08.pdf}{Author's copy}.
+
+\bibitem{det} M. Elyasi and S. Mohajer, ``Determinant codes with
+helper-independent repair for single and multiple failures,'' 2018.
+\href{https://arxiv.org/abs/1812.01142}{arXiv:1812.01142}.
+
+\bibitem{exterior} I. Duursma and H.-P. Wang, ``Multilinear algebra
+for minimum storage regenerating codes,'' 2020.
+\href{https://arxiv.org/abs/2006.16998}{arXiv:2006.16998}.
+
+\bibitem{mont} Andrea Montanari, ``Estimating random variables from random sparse
+observations,'' \emph{European Transactions on Telecommunications}, vol.~19, no.~4, pp.~385--403, 2008.
+\href{https://doi.org/10.1002/ett.1289}{doi:10.1002/ett.1289}.
+\href{https://arxiv.org/abs/0709.0145}{arXiv:0709.0145}.
+
+\bibitem{kp} S. Kumar and H. D. Pfister,
+``Reed--Muller codes achieve capacity on erasure channels,'' 2015.
+\href{https://arxiv.org/abs/1505.05123}{arXiv:1505.05123}.
+
+\bibitem{fl} U. Feige and A. Lellouche, ``Quantitative group testing and the rank of random matrices,'' 2020. \href{https://arxiv.org/abs/2006.09074}{arXiv:2006.09074}.
+
+\bibitem{ms} A. Martinsson and P. Su, ``Mastermind with a linear number of queries,'' \emph{Combin. Probab. Comput.}, vol.~33, pp.~143--156, 2024. \href{https://doi.org/10.1017/S0963548323000366}{doi:10.1017/S0963548323000366}.
+
+\bibitem{matpic} Matpic, ``How few distances fix a word,'' Nov.~2, 2026. \href{https://www.matpic.com/essays/how-few-distances-fix-a-word/\#why-half-a-logarithm}{Why half a logarithm?}
+
+\bibitem{he} Z. He, ``The sharp leading constant for adaptive binary coin weighing,'' Zenodo, preprint, ver.~1.0, Dec.~9, 2026. \href{https://doi.org/10.5281/zenodo.25025837}{doi:10.5281/zenodo.25025837}.
+
+\end{thebibliography}
+\end{document}

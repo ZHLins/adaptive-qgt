@@ -1,0 +1,118 @@
+\section{How often can one group give a large variance?}\label{app-covariance}
+
+Lemma~\ref{g-useful} pays a factor of order \(w^{-1/2}\) for a group
+that can produce variance of order \(w^2\). We show why this probability
+scale arises even when the decoder uses full integer observations
+in a model with independent active columns. Related questions occur
+in random coordinate revelation \cite[Th.~2.2]{mont} and in
+erasure-channel EXIT functions \cite{kp}. We use a fixed retention
+probability and measure the sum of squared posterior covariances.
+
+\begin{theorem}\label{g-limit}
+Let \(U\in\{-1,1\}^P\) and a finite observation \(Y\) have any joint
+law. Independently, retain each coordinate in \(S\) with probability
+\(\alpha\in(0,1)\), independently across coordinates. Reveal
+\(\mathcal F=(S,Y,U_{S^c})\). Write \(R=|S|\), \(\nu=P\alpha\),
+\(C=\operatorname{Cov}(U\mid\mathcal F)\) and
+\(f(S)=\E[\operatorname{tr}C\mid S]\). Then
+\begin{equation}\label{g-revelation}
+ \E\|C\|_F^2
+ \le \E\sum_{i:C_{ii}>0}\frac{\sum_j C_{ji}^2}{C_{ii}}
+ =\frac{\operatorname{Cov}(f(S),R)}{1-\alpha}
+ \le \frac{\E[R\pos{R-\nu}]}{1-\alpha}.
+\end{equation}
+Uniformly along sequences with \(\alpha\le1/2\) and \(\nu\to\infty\),
+\begin{equation}\label{g-extremal}
+ \sup_{(U,Y)}\E\|C\|_F^2
+   =(1+o(1))\frac{\nu^{3/2}}{\sqrt{2\pi(1-\alpha)}} .
+\end{equation}
+The same asymptotic maximum holds for independent fair signs with
+only a fixed binary syndrome as \(Y\). For any fixed \(\eta>0\),
+\begin{equation}\label{g-variance-tail}
+ \Pr\left\{\max_{b\in[-1,1]^P} b^\top Cb\ge\eta\nu^2\right\}
+ = O_\eta(\nu^{-1/2}).
+\end{equation}
+The coefficients in the maximum may depend on the observations.
+\end{theorem}
+
+\begin{proof}
+For \(i\in S\) reveal the sign \(U_i\) as well. Conditional on
+\(\mathcal F\), the predictor of \(U_j\) given \(U_i\) is affine,
+since \(U_i\) has only two values. Its slope is \(C_{ji}/C_{ii}\)
+when \(C_{ii}>0\). By total variance the expected drop of the trace
+is \(\sum_j C_{ji}^2/C_{ii}\), interpreted as zero for a constant
+sign. Averaging for fixed \(S\) gives \(f(S)-f(S\setminus\{i\})\)
+because the mask is independent of the original experiment.
+The expected drop, counted as zero if \(i\notin S\), is therefore
+\[
+ \alpha\bigl(\E[f\mid i\in S]-\E[f\mid i\notin S]\bigr)
+ =\frac{\operatorname{Cov}(f,\mathbf1_{\{i\in S\}})}{1-\alpha}.
+\]
+Sum over \(i\). The first inequality of \eqref{g-revelation} uses
+\(C_{ii}\le1\) and the last uses \(0\le f(S)\le R\).
+
+For the upper constant write \(R=\nu+(R-\nu)\) in the last numerator.
+The second term contributes at most \(\nu(1-\alpha)\). The normalized
+binomial variable \((R-\nu)/\sqrt{\nu(1-\alpha)}\) converges to a
+standard normal and has unit second moment. Uniform integrability gives
+\(\E\pos{R-\nu}\sim\sqrt{\nu(1-\alpha)/(2\pi)}\).
+Also \(b^\top Cb\le R\|C\|_F\), since columns outside \(S\) vanish.
+On \(R\le2\nu\), the event in \eqref{g-variance-tail} requires
+\(\|C\|_F^2\ge\eta^2\nu^2/4\). Apply Markov's inequality and use a
+binomial tail for \(R>2\nu\).
+
+For the lower constant take \(U_i=(-1)^{X_i}\) with independent
+fair bits \(X_i\), and observe \(Y=DX\bmod 2\) for a fixed binary
+matrix. Conditional on \(\mathcal F\), the retained bits are uniform
+on a translate of \(\ker D_S\). The coordinate functionals on this
+kernel are either zero or balanced. Thus \(C_{ii}\) is zero or one.
+Two nonzero functionals give \(|C_{ij}|=1\) if identical and
+\(C_{ij}=0\) otherwise. Partition the nonzero functionals into
+classes \(\mathcal C(S)\) of identical functionals. We obtain
+\begin{equation}\label{g-influence}
+ f(S)=\sum_{A\in\mathcal C(S)}|A|,\qquad
+ \E\sum_{A\in\mathcal C(S)} |A|^2
+ =\E\|C\|_F^2=\frac{\operatorname{Cov}(f(S),R)}{1-\alpha}.
+\end{equation}
+Equivalently, restricting to \(x_i=0\) kills exactly the nonzero
+functionals equal to the \(i\)th one, so
+\(\sum_{i\in S}(f(S)-f(S\setminus\{i\}))=\sum_A |A|^2\).
+
+Take \(D\) with \(r=\floor{\nu}\) rows of independent fair entries.
+Given a set \(S\) of size \(s\le r\), the chance of a nontrivial
+kernel is at most \(2^{s-r}\) by a union bound over nonzero words.
+For \(s>r\), a fixed coordinate vanishes on the kernel only if its
+unit vector is in the row space, of probability at most \(2^{r-s}\)
+by a union bound over nonzero row combinations. Hence
+\[
+ \E_D\abs{f(S)-s\mathbf1_{\{s>\nu\}}}\le s\,2^{-|s-r|}.
+\]
+Multiplying by \(|s-\nu|\) and averaging over \(S\) costs \(O(\nu)\),
+since \(|s-\nu|2^{-|s-r|}\) is bounded. Equations
+\eqref{g-revelation} and \eqref{g-influence} now differ in their upper
+and attained values by at most \(O(\nu)\) on average over matrices.
+Some deterministic matrix attains at least that average.
+\end{proof}
+
+\paragraph{Integer observations and sharpness of the probability scale.}
+For independent fair bits, an integer observation \(Y=DX+Z\), with
+independent auxiliary noise \(Z\), reduces after revelation to
+\(D_S X_S+Z\) by subtraction. The extra revealed bits are then
+independent of the retained experiment. Auxiliary weights may also be
+included in \(Y\) if independent of the primary mask. This covers the
+one-coordinate experiment of \eqref{g-observation} after known inactive
+contributions are removed, under the independent site law with \(t=1\).
+Here \(\nu\in[w,w+1]\). By Lemma~\ref{g-useful}, with probability
+\(\Omega(w^{-1/2})\) the group is useful, and conditional on useful
+weights the posterior sign mean has magnitude at most \(1/2\) with
+probability at least \(3/4\). Choose \(b_i=(-1)^{x_i^0}\) on the
+kernel support and zero elsewhere. Then \(b^\top U=d\sigma\), giving
+conditional variance at least \(3d^2/4\). Thus the order in
+\eqref{g-variance-tail} is attained for a fixed small \(\eta>0\) even
+with integer observations.
+
+This local bound requires the independent mask and revelation model.
+It does not bound arbitrary two-batch strategies, or the accumulated
+effect of weaker correlations. The allocation of Theorem~\ref{s-main}
+uses several possible occupancies. Appendix~\ref{app-long} uses
+many different words in the same group.
