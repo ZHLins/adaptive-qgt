@@ -484,9 +484,41 @@ With seven distinct vertices there are three complementary pairs. A vertex repea
 At least one input must be missed. Seven distinct columns attain the bound. Apart from the complementary pairs, a sum of two distinct vertices has at most two unordered representations, since the vertices differ on at most two coordinates.
 
 \section{Discussion}
-Feedback can make a single test unusually informative. The pathwise error budget limits how often this can happen. Giving equal mass to reachable leaves yields the same exponent from a posterior calculation.
+The history in the introduction makes one test unusually informative.
+The pathwise bound limits how often this can happen. Theorem~\ref{main}
+therefore gives the same exponent for fixed and adaptive tests. What
+can feedback save when this exponent is zero?
 
-Can fixed tests attain the single-guess zero-error constant throughout $k\to\infty$, $k=o(n)$? Proposition~\ref{growing} allows any diverging list but leaves bounded lists open in our analysis. Two other questions concern the second-order effect of feedback in \eqref{zb} and efficient construction and decoding for the two-batch guarantee.
+\paragraph{The next term for vanishing error.}
+For one guess, compare designs by the denominator $2H/q$. For fixed tests and
+success bounded away from zero, $2H/q\le\ell+O(1)$. To see this,
+fix a seed with at least the average success probability. Under the
+uniform input law let $P$ be the success probability for that seed.
+On success the answers have joint entropy $H+\log P$. Each count
+has conditional variance at most $k/(4P)$ by comparison with its
+unconditional mean. The integer entropy bound and subadditivity
+give the claim. In contrast, the companion construction
+\cite{three} achieves $2H/q=\ell+g-O(\log g)$ with three batches
+and error tending to zero. This matches the coefficient of $g$
+allowed by Lemma~\ref{tree} under arbitrary feedback.
+
+\paragraph{Returning to $n=k^2$.}
+The two-batch design in \cite{short} achieves $\ell+2g/3-O(\log g)$.
+For every two-batch strategy with success bounded away from zero,
+\cite{samples} gives $2H/q\le\ell+g-\log g+O(1)$. The subtraction
+of $\log g$ leaves the coefficient of $g$ unchanged. The optimal
+two-batch coefficient in this example is still between $2/3$ and
+one. The two restricted converses in \cite{short,samples} give
+$2/3$ under different hypotheses. The latter allows arbitrary
+second pools when the first answers admit a suitable local description.
+
+\paragraph{Zero error.}
+The vanishing-error constructions need not work on every input.
+For the zero-error budget in \eqref{zb}, the second-order term
+and efficient construction and decoding remain open in our analysis.
+Proposition~\ref{growing} allows any diverging list. Can fixed tests
+attain the single-guess zero-error constant throughout $k\to\infty$,
+$k=o(n)$?
 
 \appendix
 \section{Formal results and proof correspondence}\label{lean}
@@ -556,5 +588,10 @@ OpenAI Codex (GPT-6) generated and revised the English manuscript, companion not
 \bibitem{fjz} A. Ferber, V. Jain, and Y. Zhao, ``On the number of Hadamard matrices via anti-concentration,'' \emph{Combin. Probab. Comput.}, vol.~31, pp.~455--477, 2022. \href{https://doi.org/10.1017/S0963548321000377}{doi:10.1017/S0963548321000377}.
 \bibitem{ks} M. Kwan and L. Sauermann, ``Resolution of the quadratic Littlewood--Offord problem,'' \emph{Compos. Math.}, vol.~161, no.~12, pp.~3089--3139, 2025. \href{https://doi.org/10.1112/S0010437X25102789}{doi:10.1112/S0010437X25102789}.
 \bibitem{ghk} V. Guruswami, J. H{\aa}stad, and S. Kopparty, ``On the list-decodability of random linear codes,'' \emph{IEEE Trans. Inf. Theory}, vol.~57, no.~2, pp.~718--725, 2011. \href{https://doi.org/10.1109/TIT.2010.2095170}{doi:10.1109/TIT.2010.2095170}.
+\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch-threshold.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
+
+\bibitem{samples} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-samples.pdf}{Two-Sample Converses for Batched Quantitative Group Testing},'' preprint, 2026.
 \end{thebibliography}
 \end{document}

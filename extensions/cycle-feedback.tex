@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A Growing Second-Order Gain from Two Batches in Sparse Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/0009-0009-9979-1722}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\title{A Growing Second-Order Gain from Two Batches\\ in Sparse Quantitative Group Testing}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD 0009-0009-9979-1722}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A quantitative test counts the marked items in a pool. We compare fixed tests
+with strategies that select a second batch after observing the first.
+Let \(k\to\infty\) with \(k=o(n)\), write \(H=\log_2\binom nk\),
+\(\ell=\log_2 k\) and \(s=\min\{\ell,\log_2(n/k)\}\).
+We give a two-batch strategy for exact recovery with vanishing error using
+\(2H/(\ell+\log_2\ln s+O(1))\) tests under a hard budget.
+Every fixed design at this budget has success tending to zero.
+The first batch identifies blocks in which the marked items occupy one
+of two alternating perfect matchings of an even cycle. These choices
+increase the variance of the next counts. Repeating the cycle labels
+independently makes it possible to control the number of competing
+supports with highly correlated answers.
+\end{abstract}
+
+\section{How much can one round of feedback save?}
+
+A pool sampled with independent fair bits gives a count with variance
+\(k/4\) for every support of size \(k\). A fixed pool applied to a uniform
+support obeys essentially the same variance bound. If a first batch
+reveals that several marked items must enter a new pool together or all
+stay out, their contributions can instead be perfectly correlated. The
+problem is to find enough of these configurations at a low cost and to
+use them repeatedly without giving the same answers for many different
+supports.
+
+Aldridge, Johnson and Scarlett discuss the leading constant for quantitative
+testing in \cite[Sec.~5.10.1]{ajs}. Bshouty studies adaptive spring-scale
+weighing \cite{bsh}, and Martinsson treats query games with integer
+feedback \cite{mart}. Soleymani and Javidi study the tradeoff between
+the number of stages and the number of quantitative tests \cite{stage}.
+Feige and Lellouche investigate recovery algorithms for random Bernoulli
+matrices \cite{fl}. For known growing weight, the success exponent in
+\cite{first} places the leading threshold at \(2H/\ell\) for both fixed
+and adaptive tests. We ask how far apart the two budgets can be below
+that scale, with unrestricted decoding complexity.
+
+\subsection{Model and result}
+A support is a subset of \(k\) items in a population of \(n\). Each test
+specifies a subset of the population and returns its intersection size
+with the support. A strategy specifies all the first pools in advance
+and all the remaining pools after receiving the first counts. The budget
+applies to every execution. All randomness used by the strategy is
+independent of the unknown support before testing.
+
+Let \(k\to\infty\), \(k=o(n)\), and suppose the unknown support has known size
+\(k\). Tests return exact integer subset counts. The decoder returns one support.
+Use binary logarithms except for \(\ln\), and write
+\[
+ x=n/k,\quad B=\log_2 x,\quad \ell=\log_2 k,\quad
+ s=\min\{B,\ell\},\quad H=\log_2\binom nk,\quad C_0=\log_2(\pi e/2).
+\]
+\begin{theorem}
+There is a two-batch design with hard budget
+\[
+ \left\lfloor\frac{2H}{\ell+C_0+\log_2\ln s-2}\right\rfloor
+ \tag{1}
+\]
+and exact recovery probability \(1-o(1)\). This holds for deterministic
+uniform-average recovery and randomized worst-input recovery. Every fixed
+design has success at most \((4+o(1))/\ln s=o(1)\) at this budget. \end{theorem}
+
+\subsection{Converse for fixed tests}
+
+Let \(q\) be the budget (1). Fix the seed and write \(P>0\) for the uniform success probability. On the success set the answers identify the input,
+so their joint conditional entropy is \(H+\log_2 P\). A fixed row under
+the uniform layer has variance at most \(k(n-k)/(4(n-1))\le k/4\).
+Computing the conditional second moment about its unconditional mean
+bounds its conditional variance by \(k/(4P)\). Add independent uniform
+noise on \([-1/2,1/2]\) to each integer count. Its differential entropy
+equals the original discrete entropy and its variance increases by
+\(1/12\). Subadditivity and Gaussian maximum entropy therefore give
+\[
+ H+\log_2 P\le \frac q2 \log_2\!\left(2\pi e
+                          \left(\frac{k}{4P}+\frac1{12}\right)\right).
+\]
+Using \(2H/q\ge\ell+C_0+\log_2\ln s-2\) and \(P\le1\) gives
+\[
+ (1+2/q)\log_2 P\le 2-\log_2\ln s+O(1/k).
+\]
+Thus \(P\le(4+o(1))/\ln s\), since \(\log_2\ln s=o(q)\).
+The bound is uniform over fixed designs, hence also applies to randomized
+fixed tests by averaging.
+
+The proof below gives a growing denominator advantage even for sequences
+where \(B/\ell\) has no limit. The savings over any reliable fixed design
+are at least \((2-o(1))H\log_2\ln s/\ell^2\) tests. Indeed the same
+entropy inequality with \(P\to1\) gives the lower bound
+\(2H/(\ell+C_0+o(1))\) on the number of fixed tests.
+
+\section{Why an even cycle helps}
+
+Assign the sites of a block one of \(2w\) edge labels on a cycle of
+length \(2w\), \(w\ge2\). Ask for the vertex totals, where each mark counts
+at both ends of its edge. If every total is one, the edge occupancies
+\(z_0,\ldots,z_{2w-1}\) satisfy \(z_{j-1}+z_j=1\) with cyclic indices.
+There are exactly two possibilities, the two alternating perfect matchings.
+All \(w\) marks lie on one parity of edges. A fair choice of parity as a
+query gives either zero or \(w\) marks, with centered variance \(w^2/4\).
+A fair independent site mask gives \(w/4\). Under independent uniform labels
+for \(w\) marks the probability of the matching event is
+\[
+ p_w=\frac{2\cdot w!}{(2w)^w}\ge 2(2e)^{-w}.
+\]
+The two orientations are equiprobable. Different independent label coordinates supply independent
+orientations conditional on their individual vertex totals.
+
+The first batch learns many such margins by pooling across blocks. The
+second batch samples a successful coordinate with replacement in each eligible block
+for each row, with a fixed probability of using a fair site mask instead.
+Many independently variable orientations make the set of strongly
+correlated rivals small. The many sites sharing a label tuple retain most
+of the original entropy.
+
+
+\subsection{Blocks and parameters}
+
+For sufficiently large \(s\), take
+\[
+ D=\lfloor (\ln s)/2\rfloor,\quad \lambda=9D/10,\quad
+ t=\lceil B/(\ln s)^5\rceil,\quad
+ Q=\prod_{w=2}^D(2w),\quad M=Q^t,\quad p_* = s^{-9/10}.
+\]
+Since \(\ln(2e)/2<9/10\), we have \(p_w\ge p_*\) for \(2\le w\le D\),
+\(tp_*\to\infty\), and \(\log_2 M=O(tD\log_2 D)=o(B)\).
+Each of the \(t\) rounds of labels contains a separate cycle coordinate
+for each \(w\in\{2,\ldots,D\}\). Here a round indexes a column
+of labels. All such columns are used in the same first physical batch.
+
+Retain \(n_0=M\lfloor n/M\rfloor\) items. The omitted remainder has
+probability at most \(kM/n=M/x=o(1)\) of containing any mark under
+the uniform law. Conditional on avoiding it the support is uniform on the
+retained layer. Write \(H_0=\log_2\binom{n_0}k\le H\), with
+\(H_0\sim kB\). Divide \(n_0/M\) copies of the full label alphabet into
+\(m=\lfloor k/\lambda\rfloor\) blocks with numbers of copies differing by
+at most one. A block of size \(b_i\) has exactly \(b_i/M\) sites of each
+label tuple. Uniformly, \(b_i\sim\lambda x\). This choice avoids paying
+an entropy penalty for rounding up every block.
+
+Use independent Bernoulli item indicators with parameter \(k/n_0\) as
+a reference law. Conditioning on total \(k\) costs a factor \(O(\sqrt{k})\)
+in failure bounds by Stirling. The block weights \(W_i\) are independent
+under the reference, with means \(\mu_i=\lambda+o(1)\) uniformly.
+Under the conditioned law, with probability tending to one,
+\[
+ \max_i W_i\le 10\ell,\quad \sum_i W_i^2=O(k\lambda),\qquad
+ \sum_{2\le W_i\le D} W_i(W_i-1)=(1+o(1))k\lambda .
+ \tag{2}
+\]
+Indeed \(\Pr(W_i\ge u)\le(e\mu_i/u)^u\) for \(u\ge\mu_i\).
+The full second factorial moment is \((1-1/b_i)\mu_i^2\).
+Its portion above \(D=10\lambda/9\) equals that moment times the probability
+that a binomial with two trials removed exceeds \(D-2\), which is
+\(e^{-\Omega(\lambda)}\) by a binomial tail bound. Truncating at
+\(10\ell\) and applying Hoeffding to the independent blocks gives (2)
+after conditioning. Errors \(k^{3/4}\) in the concentrated sums suffice.
+
+\section{First batch}
+\subsection{Queries and reference measures}
+
+Recover one vector of block weights and then the individual vectors of
+vertex totals for all cycle coordinates. For each \(2w\)-cycle use
+vertices \(0,\ldots,2w-3\). Each parity class of vertices sums to the
+block weight, so the missing two totals follow. Call each target vector
+a stage. Their number \(J\) satisfies \(J=1+tD(D-1)\).
+For weights each row includes entire blocks independently with fair bits.
+For a vertex stage, in each block take the sites incident to that vertex
+or their within-block complement with equal probabilities. Use fresh
+independent choices in each block and row, all made before any answers.
+The decoder supplies earlier estimates as context. For the error analysis
+use true contexts and charge the first decoding error in each chain.
+
+Use the following reference probabilities to specify the search sets.
+
+\begin{itemize}
+\item For \(B\le\ell^2\), use the exact Bernoulli reference. Within each
+  block condition a stage on all preceding local target values, in a
+  fixed order keeping the vertices of each cycle consecutive.
+\item For \(B>\ell^2\), use the same law of the weights. Given these weights,
+  sample ordered sites independently with replacement in each block.
+  Each cycle coordinate now has independent uniform edge labels on the
+  slots. Its local stage probabilities condition only on the weight and
+  earlier vertices in that cycle coordinate. Under (2), the probability
+  of a duplicate within any block is at most
+  \(\sum_i W_i^2/(2\min_i b_i)=o(1)\). Given the weights, conditioning
+  on no duplicate recovers the exact position law. Thus the total
+  probability of any bad event on the weight region (2) increases by a
+  factor at most two. This comparison applies to the full set of
+  coordinates simultaneously.
+\end{itemize}
+
+\subsection{Typical histories}
+For stage \(j\), let \(g_j\) be the sum of local negative log conditional
+probabilities under the chosen reference and let \(E_j=\mathbb{E} g_j\)
+under that reference before conditioning on total weight. Uniformly,
+\[
+ k s^{-1/2}\le E_j\le Ck,\qquad
+ \Pr\{|g_j-E_j|>k^{3/4}\}\le \exp(-k^{1/3})
+ \tag{3}
+\]
+eventually, where the probability can also be taken under the actual
+layer law on the weight region (2). For the lower bound on a vertex
+stage, a weight-one block has a uniform tuple. Conditional on all earlier
+coordinates, the current cycle is uniform. If its previous vertices
+have zero counts, at least two edge choices survive, and both answers
+at the current vertex occur. The conditional entropy averaged over
+previous vertices is at least \(1/(2w)\), by taking that event alone.
+The weight-one probability is \((1+o(1))\lambda e^{-\lambda}\).
+For the weight stage the zero-weight probability \((1+o(1))e^{-\lambda}\)
+already gives the lower bound after summation. Indeed
+\(\lambda\le(9/20)\ln s\), and the factors of \(D\) and \(\lambda\)
+in the lower bounds cost at most a power of \(\ln s\). For the upper bound use
+the entropy of the weight (bounded by \(1+\mu_i\) via a geometric
+comparison) and \(\log_2(W_i+1)\le W_i\) for each vertex.
+
+Here are details of concentration in (3). In the exact regime a feasible
+local history of weight \(u\) contains at least one pattern of occupancies
+\(a_v\) of the \(M\) tuple cells. Its probability under the reference is at
+least
+\[
+ (1-k/n_0)^{b_i}
+ \prod_{v:a_v>0}\left(\frac{\mu_i}{M a_v}\right)^{a_v}.
+\]
+This follows by using \(\binom{b_i/M}{a_v}\ge(b_i/(Ma_v))^{a_v}\).
+The negative log of every feasible conditional factor is therefore
+\(O(\lambda+u\log_2(u+1)+u\log_2 M)\). In the replacement regime the
+same bound uses \(2D\) in place of \(M\), since one cycle suffices,
+and the weight factor alone uses the binomial law. Thus in both cases
+the summands truncated to \(u\le10\ell\) are polynomial in \(\ell\).
+The binomial tail makes the lost expectations negligible. Hoeffding,
+conditioning on the total and the preceding duplicate comparison prove
+(3) with room in the exponent.
+
+
+\subsection{Decoding the margins}
+For each stage search among legal vectors of total at most \(k\), entries
+at most \(10\ell\), and conditional product probability at least
+\(2^{-E_j-k^{3/4}}\). Use
+\[
+ r_j=\left\lceil\frac{2(E_j+2k^{3/4})}{\ell-2\log_2 s}\right\rceil .
+ \tag{4}
+\]
+Return the unique candidate consistent with the counts of the stage, declaring failure if uniqueness fails. If a rival differs in \(h\) blocks, the probability of a row collision
+is at most \(\min(1/2,C/\sqrt h)\). For vertex totals subtract the
+complement shifts using the known weights. Absorbing signs leaves the
+usual antichain bound for nonzero weighted fair bits. For
+\(h\le k/\ell^2\), the number of rivals has log
+\(O(k\log_2\ell/\ell^2)=o(r_j)\) by choosing changed blocks and symbols.
+For \(k/\ell^2<h\le k s^{-3/4}\), use
+\(\sum_h\binom mh\binom{k+h}{h}\) by the total bound. Its log is
+\(O(ks^{-3/4}\log_2 s+\ell)=o(E_j)\), and the atom is at most
+\(C\ell/\sqrt k\). For larger \(h\) the atom is at most
+\(C s^{3/8}/\sqrt{k}\) and the entire search set has size at most
+\(2^{E_j+k^{3/4}}\). These three bounds and (3) give per-stage error
+at most \(\exp(-k^{1/4})\) on the typical weight event, including the
+self-information error, when true contexts are supplied.
+
+Write \(E=\sum_j E_j\) and \(q_{\rm first}=\sum_j r_j\).
+The weight recovery and its self-information window both succeed with high probability. For \(B\le\ell^2\)
+the number of stages is polynomial in \(\ell\), so all stages and
+windows succeed with high probability. For \(B>\ell^2\) count an entire
+label round as bad if any of its stages fails its window or decodes
+incorrectly with the true weight and earlier true local vertices.
+On a round with no such error, sequential decoding with the recovered
+weights is correct. Different rounds never use one another's estimates in
+this regime. Markov's inequality on the bad fraction gives at most
+\(\tau t\) bad rounds with high probability, where \(\tau=\ell^{-3}\).
+This step accommodates unbounded address length. For smaller \(B\) set
+\(\tau=0\). Replace an unusable margin estimate by an arbitrary vertex vector. On a failed weight estimate use arbitrary legal pools and output.
+All budgets are deterministic, including on failure histories.
+
+\section{Second batch and search size}
+
+For a block of weight \(w\in[2,D]\) let \(A_i\) be the set of rounds
+whose reported \(2w\)-cycle has all vertex totals one. The block is
+eligible if \(|A_i|\ge tp_*/2\). Other blocks are ineligible. With
+probability tending to one,
+\[
+ \sum_{i\ {\rm eligible}} W_i(W_i-1)=(1+o(1))k\lambda .
+ \tag{5}
+\]
+Indeed, under sampling with replacement in a block the number of true
+matching rounds has law \({\rm Bin}(t,p_w)\). The probability of fewer
+than \(3tp_*/4\) is at most \(e^{-c t p_*}\). The same bound up to a
+factor two holds for the actual positions given the weights, since
+\(D^2/\min b_i=o(1)\) bounds the duplicate cost for this individual block.
+Thus the expected missing factorial weight conditional on (2) is
+\(o(k\lambda)\), and Markov applies. The bad rounds can change each
+frequency by at most \(\tau=o(p_*)\). This proves (5).
+
+Choose a second-batch row independently in each block. On eligible blocks
+with probability \(\theta=19/20\), pick a uniform member of \(A_i\) and a
+fair parity of its edges, and pool all sites with this parity. In every
+other case use independent fair site bits. Repeat independently across
+rows. The second batch is chosen from the first estimates alone.
+
+Search for supports with the decoded weights whose vertex totals agree
+with the reports outside some common set of at most \(\lfloor\tau t\rfloor\)
+rounds. Return a unique candidate matching the new answers, with arbitrary
+output in case of failure or ambiguity. The truth is included on the good
+events. Let
+\[
+ L=H_0-E+5Jk^{3/4}+10\tau Jk+10\ell+2t .
+ \tag{6}
+\]
+On those events the search before the new answers has size at most \(2^L\).
+To prove this, for a possible candidate exception set drop constraints on
+its union with the true bad rounds. On all retained rounds the exact true
+margins are enforced.
+
+In the exact regime no constraints are dropped. The reference probability
+of the history is \(2^{-\sum_j g_j}\). The history implies weight \(k\),
+so the fiber has size \(2^{H_0-\sum_j g_j}/\Pr(\mathrm{total}=k)\).
+This is bounded by (6). In the replacement regime the weight vector
+alone has the same identity with \(g_{\rm wt}\) for the weight stage.
+Given the weights, the fraction of position choices satisfying all
+retained margins is at most twice the corresponding replacement
+probability, by the joint duplicate bound. That probability equals
+\(2^{-\sum_{\rm retained} g_j}\) over retained vertex stages, because the
+full cycle coordinates are independent given the weights. The lost
+expected information is at most \(2\tau tD(D-1)k\), since every vertex
+stage has expectation at most \(k\). There are at most \(2^t\) choices
+of the exception set. Equation (3) on the retained rounds now proves
+(6), including the cost of the total-weight conditioning.
+
+
+\subsection{Conditional orientations and covariance}
+
+Fix the first history and the truth on the preceding high-probability
+events. Write \(Y,Y'\) for the true and rival row counts centered at
+\(k/2\). Both have mean zero. Every clean parity query in an eligible
+block has centered value \(\pm w/2\) for either support, with its sign
+determined by the matching orientation and the coin choosing which
+parity to query. On the union of dropped rounds the centered absolute
+value is at most \(w/2\). The chance of picking a dropped round in any
+eligible block is at most \(4\tau/p_*\). From (2) and (5), uniformly for
+the truth and all candidates,
+\[
+ \operatorname{Var}Y=(1+o(1))V,\quad
+ \operatorname{Var}Y'=(1+o(1))V,\qquad V=\frac{k}{4}(1+\theta\lambda).
+ \tag{7}
+\]
+The fair-site part of the covariance is at most the number of shared
+sites divided by four, hence at most \(k/4=o(V)\). The contribution of
+dropped rounds is \(O(k\lambda\tau/p_*)=o(V)\). For the rest the
+covariance is \(\theta Z/4\), with
+\[
+ Z=\sum_{i\ {\rm eligible}}\frac{W_i^2}{|A_i|}
+    \sum_{a\in A_i\ {\rm retained}}
+                  \sigma_{ia}(X)\sigma_{ia}(X').
+\]
+Here \(\sigma\) is \(+1\) or \(-1\) according to the occupied parity.
+
+For each fixed dropped set the clean orientation signs of a random rival
+are independent fair signs under the replacement law conditional on the
+retained margins and weights. This follows by labeling the \(w\) slots.
+The \(w!\) assignments for each matching orientation are equally likely,
+and the local constraints factor over cycle coordinates. In the exact
+regime this same sign law holds on eligible blocks even though positions
+are sampled without replacement. One retained matching forces the \(w\)
+slots in that block to have distinct edge labels, hence distinct sites.
+Conditioning on no duplicates there imposes no further condition.
+Blocks are independent conditional on their local histories. In the
+replacement regime use the factor-two comparison on the joint event of
+matching the retained margins and having a large sign sum, before
+conditioning on the margins.
+
+The sum of squared coefficients in \(Z\) is at most
+\[
+ \sum_{i\ {\rm eligible}} W_i^4/|A_i|
+       \le 2kD^3/(tp_*).
+\]
+By Hoeffding the raw fraction with \(|Z|>k\) is at most
+\(2\exp(-c ktp_*/D^3)\). Multiplying each raw size in the proof of (6)
+by this fraction, then summing over the dropped sets, bounds the number
+of such candidates by
+\[
+  2^L\,2\exp(-c ktp_*/D^3).
+ \tag{8}
+\]
+A candidate with several witnesses can be counted more than once.
+Outside this exceptional class the correlation is \(o(1)\) uniformly
+by (7). The exponent in (8) dominates
+\((H_0/\ell)\log_2(2+\lambda)\), because
+\(t\ell/B\ge s/(\ln s)^5\) and \(p_*=s^{-9/10}\).
+
+\section{Reliability in the second batch}
+\subsection{Close rivals and exceptional orientations}
+
+Put \(A=\log_2(1+\theta\lambda)\) and take
+\[
+ q_{\rm last}=\left\lceil\frac{2L}{\ell+C_0+A-1/2}\right\rceil.
+ \tag{9}
+\]
+We have \(L\sim H_0\), \(q_{\rm last}\sim2H_0/\ell\), since \(J=O(tD^2)=o(B)\).
+Consider rivals at exchange distance \(j\) with block distances \(j_i\).
+Revealing which blocks use fair site masks leaves at least \(j/40\)
+exchanges in those blocks except with probability \(\exp(-cj/\ell)\),
+by weighted Hoeffding and \(\sum j_i^2\le 10\ell j\).
+The fair-site difference conditional on the other blocks has binomial
+maximum atom \(O(1/\sqrt j)\) on this event. Thus for \(j>k/\ell^2\)
+the same bound holds unconditionally. For every \(j\ge1\), one differing
+block uses a fair mask with probability at least \(1/20\), and on this
+branch its maximum atom is at most \(1/2\). Hence the row collision
+probability is at most \(39/40\).
+
+The log count of rivals for \(1\le j\le k/\ell^2\) is
+\(O(k(B+\log_2\ell)/\ell^2)=o(q_{\rm last})\) by summing
+\(\binom kj\binom{n_0-k}j\). For \(k/\ell^2<j\le k/2\) the log count
+is at most \(H_0/2+O(k)\) by the same estimate. The preceding atoms
+eliminate both classes. At \(j>k/2\), (8) and the atom \(C/\sqrt k\)
+give a vanishing union bound for exceptional signs, since
+\(L-q_{\rm last}\ell/2=O(q_{\rm last}\log_2(2+\lambda))\).
+
+\subsection{A one-dimensional collision estimate}
+For the remaining rivals let \(T=Y-Y'=\sum_i T_i\) be the integer
+row difference. Block contributions are independent and centered, with
+\(|T_i|\le W_i\). By (7) and the covariance estimate,
+\(\operatorname{Var}T=(2+o(1))V\) uniformly. We use only an upper bound
+on its atom at zero. For \(|u|\le\ell^{-2}\) the Taylor expansion of
+the cosine and the bounded ranges give
+\[
+ \left|\mathbb{E} e^{iu T_i}\right|
+ \le \exp\left[-(1-o(1))\frac{u^2}2\operatorname{Var}T_i\right].
+\]
+Indeed each contribution is symmetric, by the fair complement coin
+or fair site bits. The cosine is positive throughout this range for
+large \(k\), and \(\mathbb{E} T_i^4\le (10\ell)^2\mathbb{E} T_i^2\).
+
+On the full interval \([-\pi,\pi]\), the fair branch has characteristic
+modulus \(|\cos(u/2)|^{2j_i}\) from the \(2j_i\) exclusive sites.
+Its probability is at least \(1/20\). Using \(j_i\le10\ell\), we have
+\(1-|\cos(u/2)|^{2j_i}\ge c j_i\min(u^2,1/\ell)\).
+Thus the product modulus is at most
+\(\exp[-c' k\min(u^2,1/\ell)]\) since \(j>k/2\). The part of the
+Fourier integral with \(|u|>\ell^{-2}\) costs \(O(e^{-c' k/\ell^4})\).
+On the smaller interval integrate the Gaussian upper bound on the
+whole line. Integer Fourier inversion now gives
+\[
+ \Pr(T=0)\le\frac{1+o(1)}{\sqrt{2\pi\operatorname{Var}T}}
+       =\frac{1+o(1)}{\sqrt{\pi k(1+\theta\lambda)}}.
+ \tag{10}
+\]
+All estimates condition on the truth and the first batch alone.
+The second-batch rows are conditionally independent. Since
+\(C_0-\log_2\pi=\log_2(e/2)<1/2\), (9) and (10) imply
+\[
+  2^L\Pr(T=0)^{q_{\rm last}}
+  \le 2^{-q_{\rm last}(1/2-\log_2(e/2)-o(1))/2}=o(1).
+\]
+This accounts for all remaining rivals by a union bound with a common
+upper bound on the atom.
+
+\subsection{Adding the budgets}
+
+We have \(E\le CkJ\) and \(J/B=O(D^2/(\ln s)^5)\).
+The ceilings and windows in (4) cost \(o(H_0/\ell^2)\). In particular
+\(Jk^{3/4}\ell/H_0=O((J/B)\ell/k^{1/4})=o(1)\).
+The extra terms in (6) total \(o(H_0/\ell)\), since also
+\(\tau\ell\to0\). Moving the \(E\) part of the entropy budget from
+the denominator of (9) to that of (4) costs
+\[
+ O(E\log_2 s/\ell^2)=o(H_0/\ell^2).
+\]
+Consequently
+\[
+ q_{\rm first}+q_{\rm last}=
+ \frac{2H_0}{\ell+C_0+A-1/2}+o(H_0/\ell^2).
+\]
+Since \(\theta\lambda=(171/400)\ln s+O(1)\), we have
+\(A=\log_2\ln s+\log_2(171/400)+o(1)\).
+The inequality \(\log_2(171/400)-1/2>-2\) leaves a fixed positive
+denominator margin in (1), enough for integer rounding.
+Averaging over all design randomness gives deterministic uniform-average
+success. A uniform random permutation before running the design gives
+the same success on every fixed support, including the possible loss
+from the omitted remainder. Every branch uses the same two batch sizes.
+
+
+
+\section{Scope of the cycle construction}
+
+The construction isolates a source of variance that is visible
+directly in the integer margins. At \(n=k^2\) the gain in the
+denominator is \(\log_2\ln\log_2 k+O(1)\).
+The parity construction in \cite{two} gives a larger gain of
+\((1/3+o(1))\log_2\ell\) throughout the sparse regime.
+For \(n=k^2\), distributing address coordinates across occupancies
+raises this coefficient to \(2/3\) \cite{short}. The best coefficient
+for two unrestricted batches in that example remains open.
+
+\paragraph{Verification.}
+The accompanying Lean~4 file \emph{CycleFeedback.lean} proves the
+alternation of unit-margin cycles, feasibility of both patterns, the
+two parity counts and the squared contrast. These statements hold for
+arbitrary positive \(w\). A separate enumeration checks the matching
+probability up to \(w=7\) and the conditional distribution of the
+orientations in three small product designs. The probabilistic and
+asymptotic arguments in this paper are written proofs.
+
+\paragraph{AI assistance.}
+OpenAI Codex developed the construction and mathematical arguments,
+drafted the manuscript, assisted with literature searches, and wrote
+the Lean source and finite enumeration program. The Lean checks used
+the WebAssembly runtime for Lean~4.36.0 in strict mode.
+
+\begin{thebibliography}{9}
+\bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
+
+\bibitem{fl} U. Feige and A. Lellouche, ``Quantitative group testing and the rank of random matrices,'' 2020. \href{https://arxiv.org/abs/2006.09074}{arXiv:2006.09074}.
+
+\bibitem{bsh} N. H. Bshouty, ``Optimal algorithms for the coin weighing problem with a spring scale,'' in \emph{Proc. 22nd Annu. Conf. Learning Theory}, 2009. \href{https://www.learningtheory.org/colt2009/papers/004.pdf}{Conference paper}.
+
+\bibitem{mart} A. Martinsson, ``Optimal schemes for combinatorial query problems with integer feedback,'' \emph{Combin. Theory}, vol.~3, no.~2, Art.~18, 2023. \href{https://doi.org/10.5070/C63261997}{doi:10.5070/C63261997}.
+
+\bibitem{stage} M. Soleymani and T. Javidi, ``Quantitative group testing with tunable adaptation,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2024, pp.~3017--3022. \href{https://doi.org/10.1109/ISIT57864.2024.10619221}{Conference paper}.
+
+\bibitem{first} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf}{A Sharp Success Exponent for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{two} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-batch-threshold.pdf}{Two Batches for Quantitative Group Testing at Second Order},'' preprint, 2026.
+
+\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
+\end{thebibliography}
+\end{document}

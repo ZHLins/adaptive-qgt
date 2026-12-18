@@ -1,0 +1,6 @@
+'QGT.Exterior.readAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Exterior.readFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Exterior.fillRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Exterior.completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Exterior.tripleShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Exterior.signedPool' depends on axioms: [propext, Quot.sound]

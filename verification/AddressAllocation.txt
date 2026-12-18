@@ -1,0 +1,5 @@
+'QGT.AddressAllocation.triangle' depends on axioms: [propext, Quot.sound]
+'QGT.AddressAllocation.survivors' depends on axioms: [propext, Quot.sound]
+'QGT.AddressAllocation.poolBound' depends on axioms: [propext, Quot.sound]
+'QGT.AddressAllocation.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.AddressAllocation.disagreements' depends on axioms: [propext, Quot.sound]

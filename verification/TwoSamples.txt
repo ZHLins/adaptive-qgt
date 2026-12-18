@@ -1,0 +1,7 @@
+'QGT.TwoSamples.coarseError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.commonBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.siteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.recordIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.recordNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.TwoSamples.slopeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]

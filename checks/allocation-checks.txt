@@ -1,0 +1,9 @@
+4164 binary matrices, full-rank and kernel-weight probabilities verified
+65536 prior, feature, truth and initial mask cases passed
+65536 two-feature pool comparisons passed
+Fair binary syndromes only, Bin(2w,1/2) active count, t=w
+    w    one target     a targets    usable-bit ratio
+   16    0.079975      0.262871          0.821735
+   64    0.040653      0.255777          0.786468
+  256    0.020356      0.249693          0.766628
+ 1024    0.010182      0.246555          0.756715

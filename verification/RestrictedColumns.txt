@@ -1,0 +1,8 @@
+'QGT.RestrictedColumns.vanishesOnRestriction' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.centeredBit' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.centeredWord' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.layerSum' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.signedShift' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.flipCount' depends on axioms: [propext, Quot.sound]
+'QGT.RestrictedColumns.binaryRegression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.RestrictedColumns.maskCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]

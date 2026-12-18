@@ -2,7 +2,7 @@
 
 ## Lean
 
-Use [verify_all.py](../lean/verify_all.py) from the repository root. The [audit table](formal-audit.md) maps the eleven standalone files to their results. All recorded runs used Lean 4.36.0 (wasm64), strict mode, warnings as errors and Mathlib 4.36.0 where needed. The checker and dependencies are external.
+Use [verify_all.py](../lean/verify_all.py) from the repository root. The [audit table](formal-audit.md) maps the 17 standalone files to their results. All recorded runs used Lean 4.36.0 (wasm64), strict mode, warnings as errors and Mathlib 4.36.0 where needed. The checker and dependencies are external.
 
 ```sh
 python lean/verify_all.py --records
@@ -10,9 +10,15 @@ python lean/verify_all.py --wasm PATH_TO_CHECKER --only SevenQueries
 python lean/verify_all.py --wasm PATH_TO_CHECKER
 ```
 
-The first command checks the repository manifest and compares saved reports against [targets.txt](targets.txt). It cannot establish that Lean ran. The second checks the small Std example. The third runs all eleven files sequentially. Supply the directory containing check.mjs and use Node.js with the offline checker. Without either flag the script invokes Lake from the current directory, which requires a compatible Mathlib project. Native Lean was not tested here.
+The first command checks the repository manifest and compares saved reports against [targets.txt](targets.txt). It cannot establish that Lean ran. The second checks the small Std example. The third runs all 17 files sequentially. Supply the directory containing check.mjs and use Node.js with the offline checker. Without either flag the script invokes Lake from the current directory, which requires a compatible Mathlib project. Native Lean was not tested here.
 
 Every source includes its own `#print axioms` commands. The script checks the reported names and rejects dependencies outside propext, Classical.choice and Quot.sound. Hashes are in the [manifest](../SHA256SUMS). Read the theorem statements for the precise hypotheses.
+
+### Extension papers
+
+The [extension index](../extensions/README.md) links six manuscripts to their Lean sources, reports, Python examples and expected outputs. For a fresh check of the two-sample inequalities use `python lean/verify_all.py --wasm PATH_TO_CHECKER --only TwoSamples`. The [audit table](formal-audit.md#batched-testing) lists the limits of the formal coverage. All six asymptotic arguments are paper proofs.
+
+To reproduce all nine numerical records, including the three for the main paper, run `python checks/run_all.py` with Python 3.10 or later. The script compares each program's standard output with the corresponding text file, ignoring line-ending conventions. A difference in a floating-point example can depend on the local math library.
 
 ### Feedback.lean
 

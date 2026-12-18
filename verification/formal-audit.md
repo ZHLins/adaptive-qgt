@@ -1,10 +1,10 @@
 # Lean verification record
 
-The eleven files are **standalone developments**. Check one at a time. Shared definitions and proofs recur because the offline checker elaborates one source at a time. Do not concatenate them or import them together. Repeated theorem names in the dependency reports count once per file and do not represent independent replications.
+The 17 files are **standalone developments**. Check one at a time. Shared definitions and proofs recur because the offline checker elaborates one source at a time. Do not concatenate them or import them together. Repeated theorem names in the dependency reports count once per file and do not represent independent replications.
 
-All eleven distributed sources were checked directly. Each file contains the dependency commands listed in its report. The [verification script](../lean/verify_all.py) handles all files through the same interface.
+All 17 distributed sources were checked directly. Each file contains the dependency commands listed in its report. The [verification script](../lean/verify_all.py) handles all files through the same interface.
 
-## Results and scope
+## Main paper and proof companion
 
 | Manuscript | Source and main declaration | Meaning and boundary |
 |---|---|---|
@@ -37,9 +37,22 @@ Theorem separate uses open-left, closed-right intervals. The functions boxMass a
 
 In StoppingAlgorithm, tailIntegral works with a nonnegative Lebesgue integral. FinTrials uses finite real weights and Trials uses a common probability law. The algorithm carries an integer time function and the proof of causality. Time is finite for each seed and input. Realization in both directions preserves the specified success event on the layer. In SevenQueries, subsets are represented by membership in lists and decisions by three conditional queries. This is a standalone finite testing model. A conversion to every other file's Plan type is outside the check.
 
+## Batched testing
+
+The [six extension papers](../extensions/README.md) have 36 reports across six files. These check finite statements and algebraic implications under their hypotheses. The construction probabilities, asymptotic bounds, entropy models and theorems of those papers remain written proofs.
+
+| Source | Scope |
+|---|---|
+| Orientation | Parity and shift identities, orientation alignment, primary counts, disagreements and dummy range |
+| RestrictedColumns | Restrictions, centered words, signed shifts, flip counts, binary regression and covariance |
+| ExteriorIncidence | Read and fill maps in the transformed coordinates, completion of a square, triple shifts and signed pools |
+| AddressAllocation | Hamming distance and contraction, a pool bound, rounding and disagreement arithmetic |
+| TwoSamples | Rounding, algebra for common information and conditional mutual information, the site bound, discrete concavity and a slope comparison |
+| CycleFeedback | Feasibility and alternation, parity counts and squared contrast |
+
 ## Recorded runs
 
-Lean 4.36.0 wasm64 with Mathlib 4.36.0 where needed, strict mode and warnings treated as errors. Exit codes link to the saved output. The reports below cover 125 selected declaration occurrences across the files. Each report examines transitive axiom dependencies. Every reported set is contained in {propext, Classical.choice, Quot.sound}. See [targets](targets.txt) for the list and the repository manifest for file integrity.
+Lean 4.36.0 wasm64 with Mathlib 4.36.0 where needed, strict mode and warnings treated as errors. Exit codes link to the saved output. The reports below cover 161 selected declaration occurrences across the files, 125 for the main paper and companion and 36 for batched testing. Each report examines transitive axiom dependencies. Every reported set is contained in {propext, Classical.choice, Quot.sound}. See [targets](targets.txt) for the list and the repository manifest for file integrity.
 
 | File | Exit | Reports | SHA-256 of distributed source |
 |---|---:|---:|---|
@@ -54,6 +67,12 @@ Lean 4.36.0 wasm64 with Mathlib 4.36.0 where needed, strict mode and warnings tr
 | [SevenQueries](../lean/SevenQueries.lean) | [0](SevenQueries.txt) | 8 | `1f5cdd191eb6279afa9ddf857a6bee7d79baac1dbd0307ea8ab3cc28af269dd1` |
 | [GaussianTree](../lean/GaussianTree.lean) | [0](GaussianTree.txt) | 33 | `9c4ce3efbfe38df7f95d95abbd26d7a743f0ba9c46b68d40c691a6adf69aac07` |
 | [GrowingLists](../lean/GrowingLists.lean) | [0](GrowingLists.txt) | 7 | `6dd74b4dd4312fa0d8e19dbdf8737c878660d3cf8400125a5989c0480c079730` |
+| [Orientation](../lean/Orientation.lean) | [0](Orientation.txt) | 6 | `11c7e062060c05cd56fb3a53eb71ca6e07c924e5737fc8b40dad3a7124903fbc` |
+| [RestrictedColumns](../lean/RestrictedColumns.lean) | [0](RestrictedColumns.txt) | 8 | `5248663a2f179701b579a08427061a75a1d6a82943a891f6f17f8d546b6af032` |
+| [ExteriorIncidence](../lean/ExteriorIncidence.lean) | [0](ExteriorIncidence.txt) | 6 | `951f455fa34bc884faa5b68b9e4c0269bfe559215e1c18c0ab0cdcc7644546b0` |
+| [AddressAllocation](../lean/AddressAllocation.lean) | [0](AddressAllocation.txt) | 5 | `5e28abe15b524f0bcef045ecfdb1f6ee122e04d70aeb5501b8f3b372ee28472f` |
+| [TwoSamples](../lean/TwoSamples.lean) | [0](TwoSamples.txt) | 7 | `1ba9dd5d00626c8b0dc140a0aa8afc32d7b24e6d59d8b081e53151418e027786` |
+| [CycleFeedback](../lean/CycleFeedback.lean) | [0](CycleFeedback.txt) | 4 | `a2cf438a95b3c55ea7b48c0265c3b1c073044ef6135b205ddb3e8ff1f7af68b3` |
 
 The PartialRecovery log preserves an informational suggestion from ring during a tactic sequence. The tactic did not close that intermediate goal on its own. The enclosing proof finished, the checker returned zero and the reports include both restrictLimit and partialExponent.
 

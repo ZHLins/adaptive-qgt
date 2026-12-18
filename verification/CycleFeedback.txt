@@ -1,0 +1,4 @@
+'QGT.CycleFeedback.patternFeasible' depends on axioms: [propext, Quot.sound]
+'QGT.CycleFeedback.alternating' depends on axioms: [propext, Quot.sound]
+'QGT.CycleFeedback.parityCounts' depends on axioms: [propext, Quot.sound]
+'QGT.CycleFeedback.squaredContrast' depends on axioms: [propext, Quot.sound]

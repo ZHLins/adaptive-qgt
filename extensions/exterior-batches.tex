@@ -1,0 +1,736 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two Batches for Very Sparse Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/0009-0009-9979-1722}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{Two Batches for Very Sparse\\ Quantitative Group Testing}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD 0009-0009-9979-1722}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For noiseless quantitative group testing with a known number \(k\) of
+marked items, put \(\ell=\log_2 k\), \(g=\log_2\ell\) and
+\(B=\log_2(n/k)\). When \(B\ge 2^{\ell^{1-o(1)}}\), two batches suffice
+for exact recovery with vanishing error using
+\(2\log_2\binom nk/(\ell+g-o(g))\) tests. This matches the
+second-order coefficient for arbitrary feedback. More generally, for
+\(B\ge 2^{\ell^\beta}\) with fixed \(0<\beta\le1\) we attain coefficient
+\(\beta\). An exterior power construction gives many shared bits after
+restriction to the occupied buckets. A tensor product of signed
+matrices masks the integer parts of the first answers using only
+ordinary subset counts. The argument is existential and puts no
+restriction on decoding time.
+\end{abstract}
+
+\section{What can one round of feedback buy?}
+
+A test returns the exact number of marked items in a chosen subset of
+\([n]\). A two-batch strategy specifies every first pool in advance,
+then specifies all remaining pools from the first answers. We require
+the same test bound on every path. The unknown set has known weight
+\(k\to\infty\), with \(2k\le n\). Write
+\[
+ H=\log\binom nk,\quad \ell=\log k,\quad g=\log\ell,\quad
+ B=\log(n/k),\quad u=\ceil{\sqrt g}.
+\]
+Logs are binary except \(\ln\). The question about the first-order
+constant in \cite[Sec.~5.10.1]{ajs} motivates a finer question about
+the number of batches. For comparison the transcript estimate of
+\cite{first} gives, for any adaptive strategy with \(q>0\) tests and
+uniform success \(P\),
+\[
+ \log P\le -H+\frac q2\log\!\left(2\pi e\left(
+       \frac{k^2\ln(n/k)}{2q}+\frac1{12}\right)\right).
+\]
+At \(q\sim 2H/\ell\) the last logarithm is at most
+\(\ell+g+O(1)\). The coefficient of \(g\) cannot exceed one for
+success bounded away from zero. A three-batch strategy reaches one
+\cite{three}. A two-batch strategy reaches \(1/3\) for all densities
+and one near half density \cite{two}. Here we address the other
+extreme, where a marked item in an occupied bucket has a long address.
+
+\begin{theorem}\label{main}
+Let
+\begin{equation}\label{width}
+ w=\min\left\{\floor{\ell/2^{45u}},\floor{\log B/(8g)}\right\}.
+\end{equation}
+If \(w\ge\ell^\gamma\) eventually for some fixed \(\gamma>0\), there
+is a two-batch strategy with exact recovery probability \(1-o(1)\)
+and hard budget
+\begin{equation}\label{budget}
+ \floor{\frac{2H}{\ell+\log w-35u}} .
+\end{equation}
+This holds for deterministic uniform-average success and randomized
+worst-input success.
+\end{theorem}
+
+In particular if \(\liminf(\log\log B)/g\ge1\), then
+\(\log w=g-o(g)\). This includes \(n/k\ge2^{k^\epsilon}\) for
+fixed \(\epsilon>0\). For \(B\ge2^{\ell^\beta}\) we have
+\(\log w\ge\beta g-o(g)\) for fixed \(0<\beta\le1\).
+At \(n=k^2\) the address space is much smaller. The allocation
+in \cite{short} attains \(2/3\) there, and the optimal coefficient
+remains open.
+
+\paragraph{The obstruction and the construction.}
+A scalar parity system can leave a common undecided bit in a group
+of \(w\) randomly active inputs. In the construction of \cite{two}
+this happens with probability of order \(w^{-1/2}\). Here one
+active input supplies a vector of bits. A single fixed system, after
+the active set is known, leaves an independent parameter for each
+\(w\)-subset of the active inputs. Every member of a subset can
+read its parameter in a suitable basis. The second batch samples
+disjoint subsets so that the corresponding count differences add
+independently. The two costs are the address length in
+\eqref{width} and the auxiliary randomness needed to make parity
+information useful in an integer experiment.
+
+\section{A shared bit for every subset}
+
+Exterior powers also occur in exact-repair codes for distributed
+storage \cite{det,exterior}. We use a binary tensor constraint and
+give the restriction argument explicitly. Let \(V=\mathbb F_2^r\),
+\(2\le w\le r\), and \(T=\binom r{w-1}\). Define
+\[
+ \partial:\bigwedge^w V\longrightarrow V\otimes\bigwedge^{w-1}V,
+ \qquad
+ \partial(v_1\wedge\cdots\wedge v_w)
+   =\sum_{i=1}^w v_i\otimes\bigwedge_{j\ne i}v_j.
+\]
+The formula is alternating by cancellation in characteristic two.
+In any basis, the image has zero coefficients at \((i,J)\) when
+\(i\in J\), and equal coefficients at all \((i,J)\) with the same
+\(w\)-set \(\{i\}\cup J\) otherwise. These conditions are sufficient
+by expanding the basis wedges, and \(\partial\) is injective.
+
+\begin{lemma}\label{wedge}
+Fix a column \(v_i\in V\) at every potential primary bucket. For the
+active set \(S\), take unknown words \(x_i\in\bigwedge^{w-1}V\) and
+observe the coset of
+\[
+             \sum_{i\in S} v_i\otimes x_i
+             \pmod{\operatorname{im}\partial}.
+\]
+The syndrome uses at most \(rT\) fixed binary checks, ignoring
+inactive columns. If the active columns are independent and \(s=|S|\),
+each syndrome fiber has \(\binom sw\) free bits. After subtracting a
+particular solution, the free bit indexed by \(A\subseteq S\),
+\(|A|=w\), is readable as a linear functional of \(x_i\) for each
+\(i\in A\).
+\end{lemma}
+
+\begin{proof}
+Test zero entries and compare each other entry with a representative
+of its class in the original basis. These checks are fixed. After
+restriction, extend the active columns to a basis of \(V\). For a
+homogeneous solution the first tensor factor is supported on active
+basis elements. Thus every wedge involving an inactive basis element
+has zero coefficient. The remaining coefficients \(z_A\) are arbitrary,
+and for any particular solution \(x^0\) we have
+\[
+ x_i-x_i^0=\sum_{A\ni i}z_A\bigwedge_{j\in A\setminus\{i\}}v_j .
+\]
+Taking one coefficient in this basis proves the claim. For independent
+uniform input words the free bits are independent and fair given the
+syndrome.
+\end{proof}
+
+For an address block of \(T\) bits each check is physically possible
+modulo two. Within each bucket the required linear functional is one
+Boolean function of the address, even if it involves many coordinates.
+Pool all sites on which it equals one. The integer count also carries
+information beyond the parity. We next control that information.
+
+\section{Masking the integer counts}\label{sec:noise}
+
+Set \(j=2^u\), \(h=16u\), \(d=j^h\) and \(r=\ceil{\ell^3}\).
+In particular \(\ell^{16}\le d\le\ell^{18}\) eventually.
+A quantity called negligible in this section is smaller than every
+fixed inverse power of \(\ell\). Write \(D_v\) for the law on
+\(\mathbb Z\) proportional to \(\exp(-x^2/(2v))\). Here \(v\) is
+a scale parameter.
+
+\begin{lemma}\label{mask}
+There is a fixed signed matrix with \(d\) rows and at most
+\(d\,2^{23u}\) columns, with entries in \(\{0,1,-1\}\), whose product
+with independent fair bits is, up to negligible total variation, a
+mixture of translates of \(D_v^{\otimes d}\) with \(v\ge d\).
+The same conclusion holds with the following redundancy. Each of
+the \((2j)^h\) columns of the basic tensor matrix described below
+may be repeated any number between \(2j^4\ceil{g^2}\) and
+\(8j^4\ceil{g^2}\) times.
+\end{lemma}
+
+\begin{proof}
+Take a Sylvester Hadamard matrix \(Q\) of order \(j\), so that
+\(QQ^\top=Q^\top Q=jI\). The basic matrix is
+\([Q\ I]^{\otimes h}\). The column count including repetitions is at
+most \(d\,2^{16u}8j^4\ceil{g^2}\le d\,2^{23u}\) eventually.
+
+First consider a single column. Divide its bits into \(\ceil{g^2}\)
+blocks of length \(2j^4\), setting aside the excess. A centered
+binomial sum on one block dominates a constant times the law
+\(D_{j^2}\) truncated to \([-j^2,j^2]\) and renormalized. Indeed the
+binomial masses there are at least \(c/j^2\) by Stirling, while
+the truncated masses are at most \(C/j^2\). Realize each block by
+the resulting two-component mixture. Except with probability
+\(\exp(-\Omega(g^2))\), at least one block uses the truncated law.
+Use the first such block, absorbing every other sum and centering
+constant in a random translate. Removing truncation costs
+\(O(e^{-c j^2})\). By independence and a union bound over the
+polynomially many columns, the basic matrix therefore acts, up to
+negligible error and translation, on independent \(D_{j^2}\) inputs.
+
+For one tensor step take two independent vectors \(X,Y\) with
+independent \(D_a\) entries, \(a\ge j^2\). Completing the square in
+the probability of \(QX+Y=z\) gives a constant times
+\[
+ e^{-\|z\|^2/(2a(j+1))}
+ \prod_{b=1}^j \sum_{m\in\mathbb Z}
+ \exp\left(-\frac{j+1}{2a}
+        \left(m-\frac{(Q^\top z)_b}{j+1}\right)^2\right).
+\]
+For \(b_0\ge1\) the periodized Gaussian of scale \(b_0\) equals
+\(\sqrt{2\pi b_0}(1+O(e^{-2\pi^2 b_0}))\) uniformly in the center.
+Indeed its Fourier coefficients divided by the constant term are
+\(e^{-2\pi^2 b_0 m^2}\), by integrating the Gaussian over the line.
+With \(b_0=a/(j+1)\), normalization gives total variation
+\(O(je^{-c j})\) from \(D_{a(j+1)}^{\otimes j}\).
+Apply the tensor factors one at a time, each to disjoint groups
+of inputs. The total number of applications is at most \(h(2j)^h\),
+polynomial in \(\ell\), and total variation contracts under subsequent
+maps. Thus the final scale \(v=j^2(j+1)^h\) suffices.
+\end{proof}
+
+For \(d\) parallel primary counts \(F\in\{0,\ldots,r\}^d\), use
+three independent copies \(Z_i\) of such noise, independent of \(F\).
+The observations are
+\begin{equation}\label{triple}
+ Y=(F+Z_1+Z_2,\ Z_1+Z_3,\ Z_2+Z_3).
+\end{equation}
+Signed coefficients will be implemented by selecting bit-zero sites
+instead of bit-one sites and subtracting known bucket weights.
+
+\begin{lemma}\label{leak}
+The parity vector \(D=F\bmod2\) is recoverable from \(Y\) and
+\[
+ I(F;Y\mid D)=O(dr^2/v)+o(1)=O(r^2)
+\]
+in bits, with \(v\) as in Lemma~\ref{mask}, uniformly over the law of \(F\).
+\end{lemma}
+
+\begin{proof}
+Subtract the last two vectors from the first. Given \(D\), write
+\(F=D+2a\). Replace the noises by their approximations and condition
+on the three independent translation variables, which carry no
+information on \(F\). Relative to the reference input \(D\), the
+output for \(F\) is simulated by translating the underlying three
+Gaussian vectors by \(a,a,-a\). The relative entropy between an
+integer translate of \(D_v\) by \(b\) and \(D_v\) equals
+\(b^2/(2v\ln2)\) by symmetry. Data processing and the upper bound
+on mutual information by average divergence to any reference law
+give at most \(3dr^2/(2v\ln2)\).
+
+For completeness, the actual and ideal experiments can be coupled
+at the same input with disagreement probability \(\epsilon\)
+negligible by Lemma~\ref{mask}. Adding the disagreement indicator
+to the observations changes conditional entropy by at most
+\(h_2(\epsilon)\), where \(h_2\) is binary entropy. On disagreement
+charge the full \(d\log(r+1)\) bits. Thus the approximation adds a
+negligible error.
+\end{proof}
+
+The point of using \(d\) rows together is that the leakage per row
+is \(O(r^2/d)\), yet the number of noise bits per row is only
+\(2^{O(\sqrt g)}=\ell^{o(1)}\).
+
+\section{A fixed layout for the first batch}
+
+Put \(p=k/n\), \(A_0=2^{32u}\), \(t=\floor{B-100g}\),
+\(b=2^t\), \(\mu=bp\) and \(\alpha=\mu(1-p)^{b-1}\).
+The hypothesis on \(w\) makes \(B\) larger than every power of
+\(\ell\). We have \(t\sim B\), \(\mu\asymp\ell^{-100}\),
+\(\alpha\sim\mu\) and \(H\sim kB\). Each bucket has \(b\) sites,
+each with a distinct \(t\)-bit address. Use
+\(m=\floor{t/T}\) blocks of \(T=\binom r{w-1}\) address bits.
+Indeed
+\begin{equation}\label{long}
+ \log T\le 4wg\le\tfrac12\log B,\qquad
+ \log T=o(\ell),\qquad mT\sim B .
+\end{equation}
+In particular \(T=k^{o(1)}\). Neither the number of blocks nor the
+address length needs an upper bound in terms of \(k\).
+
+For probability estimates start with independent Bernoulli-\(p\)
+site indicators. A bucket is active if its weight equals one, with
+probability \(\alpha\). Conditioning on total weight \(k\) gives
+the uniform input at cost \(O(\sqrt k)\) in failure probability
+by Stirling. Once bucket weights are given, all singleton addresses
+are independent and uniform under either law.
+
+\subsection{Packets and usable addresses}
+
+A packet has \(d\) primary groups, each with
+\[
+ P_0=\ceil{(r-2\ell^{9/5})/\alpha}
+\]
+buckets. Fix a binary \(r\times P_0\) matrix for Lemma~\ref{wedge}.
+The number \(s\) of active buckets in a group lies in
+\([r-3\ell^{9/5},r-\ell^{9/5}]\) except with probability
+\(\exp(-\Omega(\ell^{3/5}))\) by binomial concentration. In this
+interval the active columns of a random fair matrix are dependent
+with probability at most \(2^{s-r}\). Averaging fixes a single matrix
+with negligible joint failure probability for this interval and
+independence test. Use this matrix throughout. For such a group,
+\begin{equation}\label{many}
+ \binom sw=(1+o(1))\,rT/w
+\end{equation}
+uniformly, since \(w(r-s)/r=o(1)\) and \(w/r=o(1)\).
+
+For each address block pad the fixed syndrome checks with zeros
+to \(rT\) checks and index them by \((a,c)\in[r]\times[T]\).
+The same check in the \(d\) groups gives \(F\) in \eqref{triple}.
+For each \(a\) allocate three separate noise systems. Each system
+has \((2j)^h\) sets of
+\[
+ N_0=\ceil{4j^4\ceil{g^2}/\alpha}
+\]
+auxiliary buckets, one set per tensor column. For check \((a,c)\),
+feed bit \(c\) of the corresponding address block of each active
+auxiliary bucket into its assigned column. The same buckets serve
+different \(c\)'s and different blocks using distinct bits. This is
+why the number of auxiliary buckets contains no factor \(T\).
+The physical pools are fixed for all buckets before their weights
+are known. On a positive coefficient include the sites with that
+bit equal to one. On a negative coefficient include those with bit
+zero and later subtract the bucket weight. A primary check uses
+the Boolean pool of Section~2. The primary and the three auxiliary
+sets are disjoint, so each entry of \eqref{triple} is implemented by
+one local subset count followed by a known correction.
+
+Call a packet good when every bucket has weight at most one, each
+primary group meets the size and independence requirements, and the
+active counts of all column sets fall in the repetition interval of
+Lemma~\ref{mask}. The packet size \(K\) in buckets satisfies
+\[
+ K=dP_0+3r(2j)^h N_0,\qquad K\mu\le dr\,2^{25u},
+ \qquad K\le\ell^{125}
+\]
+eventually. The chance of any double occupancy is at most
+\(K\mu^2/2=O(\ell^{-75})\). A union of binomial tails over the
+polynomially many auxiliary sets bounds their failure probability
+by a polynomial times \(\exp(-\Omega(j^4\ceil{g^2}))\).
+Thus the bad packet probability is \(O(\ell^{-70})\).
+
+Use \(G=\floor{k/(drA_0)}\) disjoint packets, occupying at most
+\(n\,2^{-7u}\) sites. Include a separate first-batch test for each
+bucket weight. The \(GK\) tests cost \(o(H/\ell^2)\) by the growth of
+\(B\). With high probability at most \(G/\ell^{10}\) packets are bad,
+by concentration over independent packets before conditioning on
+the total weight. Also every bucket weight is at most \(10\ell\)
+with high probability, by the factorial tail \(\Pr(W\ge a)\le1/a!\)
+and a union bound. We use a failure convention within the same
+hard budget if either weight condition fails.
+
+\subsection{The remaining uncertainty}
+
+Fix weights satisfying these conditions. In one block let \(Z\)
+now denote the string of all free bits in the good packets, obtained
+by taking the first solution in a fixed ordering for each syndrome
+in Lemma~\ref{wedge}. Let \(Y_*\) be the full collection of local
+counts in the good packets for this block. Write
+\begin{equation}\label{M}
+ M=\sum_{\text{good groups}}\binom sw
+       \sim GdrT/w,\qquad mM\sim H/(A_0w).
+\end{equation}
+Here and below a good group means a primary group in a good packet.
+Given their syndromes these \(M\) bits are uniform. Across the
+\(GrT\) or fewer triples the auxiliary inputs are independent given
+the weights. Even though primary counts may be dependent, the
+leakages in Lemma~\ref{leak} can be added. Indeed, given all primary
+words the outputs are independent, and given the syndromes their
+joint entropy is at most the sum of the entropies conditional on
+the individual syndromes. Subtraction and data processing give
+\begin{equation}\label{entropy}
+ M-\HH(Z\mid Y_*)\le CGrTr^2=O(\ell^{-9}M).
+\end{equation}
+Here \(\HH\) is entropy in bits under the given weights. We used
+\(wr^2/d=O(\ell^{-9})\).
+
+Retain as typical only strings of conditional probability at most
+\(2^{-9M/10}\) for the specified counts. For any fixed counts at
+most \(2^{9M/10}\) strings fail this test. If the average failure
+probability is \(\epsilon\), adjoining the failure indicator gives
+\(\HH(Z\mid Y_*)\le1+M-\epsilon M/10\). Thus the truth fails
+with probability \(O(\ell^{-9})\) per block. This entropy argument
+allows biased and dependent free bits after the integer answers.
+
+\section{Compressing the first answers}
+
+There are \(J=3drT\) raw local count components per packet and block.
+Testing them separately in each packet would be too expensive.
+For each component make a vector of the local counts across all
+packets. A random subset sum of this vector costs one test by union
+of the corresponding disjoint local pools. All random subsets are
+chosen independently before any answers. Only the decoder uses the
+weights and earlier components as context.
+
+Put \(\xi=k/\ell^{400}\), \(D_0=\ceil{\ell^{130}}\), and
+\[
+ R(E)=\ceil{\frac{2(E+2\xi)}{\ell-1000g}}.
+\]
+For a vector of at most \(k\) entries in \([0,D_0]\cap\mathbb Z\),
+any fixed search set of at most \(2^{E+\xi}\) possibilities containing
+the truth admits recovery of each fixed truth with error at most
+\(\exp(-k^{1/3})\) using \(R(E)\) uniform independent subset sums.
+To see this, a rival differing in \(a\) entries has single-row atom
+at most \(\min(1/2,C/\sqrt a)\). Complement the flags for negative
+coefficients and apply the antichain bound to positive coefficients.
+For \(a\le k/\ell^{410}\) the log count of all possible changes
+is \(O(kg/\ell^{410})=o(R(E))\), by choosing the positions and
+new entries. For larger \(a\), the atom is eventually at most
+\(2^{-(\ell-1000g)/2}\). Union bounds give the assertion.
+
+\paragraph{Component budgets.}
+Order the \(J\) components of one block. In a good packet use the
+true conditional law of each raw count given the packet weights
+and earlier counts of that block. In a bad packet use a uniform
+factor on \(\{0,\ldots,D_0\}\). On the weight cutoff all physical
+entries lie in this range. Let \(E_i\) be the expected sum across
+packets of the negative log factors for component \(i\), under the
+unconditioned site law. Charge \(\log(D_0+1)\) for bad packets even
+off the cutoff. These numbers do not depend on the realized weights
+or the block. The chain rule and the number of singleton bits give
+\[
+ E_*=\sum_{i=1}^J E_i
+ \le GK\mu T+O(G\ell^{-70}Jg),\qquad E=mE_*=O(H/g).
+\]
+Use \(R(E_i)\) sums per component and block. On each search keep
+vectors of conditional product probability at least \(2^{-E_i-\xi}\)
+and return the unique matching one, declaring failure if necessary.
+Any impossible context can be treated as a failure of that block.
+
+\paragraph{Error events.}
+With true contexts a good packet costs at most \(KT\) bits per
+component because all feasible events arise from at most \(KT\)
+fair bits. Before conditioning, each component cost sum is within
+\(\xi\) of its expectation except with probability
+\(2\exp(-2\xi^2/(G(KT+\log(D_0+1))^2))\) by Hoeffding.
+Since \(T=k^{o(1)}\) and \(K\) is polynomial in \(\ell\), the
+exponent in magnitude is \(k^{1-o(1)}\) or larger.
+Union over the \(J=k^{o(1)}\) components and conditioning on the
+total preserve an exponentially small bound in a power of \(k\).
+The search set size bound follows by summing its probabilities.
+The first erroneous component in a block has true context, so the
+subset-sum bound applies. This analysis charges weight failures once.
+
+Call a block failed if some cost window fails, the local reports are
+incorrect, or its true free string fails the conditional probability
+test of Section~4. With \(\tau=\ell^{-4}\), Markov's inequality and
+\eqref{entropy} give at most \(\floor{\tau m}\) failed blocks with
+probability \(1-o(1)\). This uses the expected fraction, avoiding a
+union bound over an unrestricted \(m\). The first-batch cost is
+\begin{equation}\label{cost1}
+ q_1=GK+m\sum_i R(E_i)
+     =\frac{2E}{\ell-1000g}+o(H/\ell^2),
+\end{equation}
+since \(mJ=O(Bdr)\) and \(dr\le\ell^{22}\) eventually.
+
+\section{The second batch}
+
+Fix a truth and first history on the good events. A rival must match
+all bucket weights. Outside a common set of at most \(\floor{\tau m}\)
+exceptional blocks it must match the reported good-packet counts
+and pass the conditional probability test for its own free string.
+The truth is in this search. Bad packets impose no constraints beyond
+the weights. The second decoder returns a unique surviving support
+when possible.
+
+\subsection{Counting rivals}
+
+For each possible rival exception set let \(I\) exclude its union
+with the true failed blocks. We have \(|I|\ge(1-2\tau)m\).
+Consider first all supports of the prescribed weights matching the
+true good-packet reports on \(I\), without the probability tests.
+The sum of these enlarged counts over all exception sets is at most
+\(2^L\) where, for an absolute sufficiently large \(C\),
+\begin{equation}\label{search}
+ L=H-E+C\left(mJ\xi+\tau E+mJGg/\ell^{10}+m\right)
+    =H-E+o(H/\ell).
+\end{equation}
+Indeed, start with at most \(2^H\) supports of the given weights.
+In the uniform law on them, good-packet addresses are independent
+uniform, so the conditional log probability cost of a retained
+block is at least \(E_*-J\xi-O(JGg/\ell^{10})\) by the windows.
+The last term removes the artificial bad-packet cost. The blocks are
+independent given the weights. There are at most \(2^m\) possible
+exception sets. The estimates above and \(mJG=O(H/A_0)\) show the
+stated error.
+
+Within each enlarged set the strings on \(I\) have independent
+conditional laws across blocks, even though their coordinates need
+not be independent. Each allowed string tuple has probability at
+most \(2^{-9M|I|/10}\). The number differing from the truth in at
+most \(M|I|/8\) places is at most \(2^{h_2(1/8)M|I|}\).
+Since \(h_2(1/8)<0.9\), there are at most
+\begin{equation}\label{few}
+ 2^{L-c_0mM}
+\end{equation}
+rivals with such a witness, for some absolute \(c_0>0\).
+All others differ in at least \(mM/10\) free bits on retained blocks.
+Call these latter rivals ordinary.
+
+\subsection{Sampling disjoint subsets}
+
+Independently for each good group in a row, choose fair independent
+site masks with probability \(1/2\). Otherwise choose a uniform block
+and a uniform permutation of the \(s\) active primary buckets.
+Cut the permutation into \(\floor{s/w}\) disjoint sets of size \(w\)
+and a remainder. On each full set \(A\), use Lemma~\ref{wedge} with
+the reported syndrome to pool the sites on which the locally read
+value of \(z_A\) is one. With an independent fair coin complement
+this pool inside those buckets. Use fair site masks on all remaining
+sites. Invalid syndromes may be replaced by any feasible syndrome.
+Sample all rows independently before the second answers.
+
+Let \(T_i\) be the difference between two counts on the active
+primary buckets of good group \(i\). Given the truth, first history
+and rival, these variables are independent and symmetric with
+\(|T_i|\le r\). In a retained block, disagreement of \(z_A\)
+contributes \(\pm w\) with equal probabilities if \(A\) is selected.
+Other sets contribute zero or independent centered differences by
+the complement rule. Each particular \(A\) is selected with
+probability \(\floor{s/w}/\binom sw\) conditional on that block
+and branch. Thus for an ordinary rival,
+\begin{equation}\label{energy}
+ \sum_i \E T_i^2\ge
+ \frac{mM}{10}\frac{w^2}{2m}
+       \min_i\frac{\floor{s_i/w}}{\binom{s_i}w}
+ \ \ge\ c_1 k w/A_0 ,
+\end{equation}
+using \eqref{many} and \eqref{M}. The minimum concerns good groups
+only. The row still consists of one binary subset, since no bucket
+must read two different free bits in the same row.
+
+\subsection{Collision bounds and budget}
+
+Let \(a\) be the exchange distance between truth and rival. At
+positive distance the probability of equal counts in a row is at
+most \(3/4\), since at least one differing part has probability
+at least \(1/2\) of using fair independent bits, with maximum atom
+at most \(1/2\). For \(a>k/\ell^2\) the probability is
+\(O(1/\sqrt a)\). Indeed among the \(2a\) differing sites at least
+\(a/2\) use independent bits except with probability
+\(\exp(-\Omega(a/r))\). This follows by weighted Hoeffding since
+the group sizes in differing sites are bounded by \(2r\) and
+their squares sum to at most \(4ra\). Conditional on these branch
+choices and all other masks use the binomial atom bound.
+
+For ordinary rivals with \(a>\delta k\) for fixed \(\delta>0\),
+the atom is at most
+\begin{equation}\label{atom}
+ C_\delta (kw/A_0)^{-1/2}.
+\end{equation}
+For frequencies \(|v|\le1/r\), group symmetry and the bound
+on \(|T_i|\) imply
+\(0\le\E\cos(vT_i)\le1-cv^2\E T_i^2\). By \eqref{energy} the
+product modulus is at most \(\exp(-c'kwv^2/A_0)\).
+For \(|v|\le\pi\), a group with \(a_i\le2r\) differing sites has
+characteristic modulus at most
+\[
+ \tfrac12(1+|\cos(v/2)|^{a_i})
+ \le \exp(-c'' a_i\min(v^2,1/r))
+\]
+by its fair branch. The outside sites satisfy the same bound
+individually. The product beyond \(1/r\) is at most
+\(\exp(-c_\delta k/r^2)\). Integrating the two bounds by integer
+Fourier inversion proves \eqref{atom}.
+
+Take \(q_2=\ceil{2L/(\ell+\log w-34u)}\sim2H/\ell\).
+After conditioning on the truth and first history the new rows
+are independent. We bound the probability of any surviving rival.
+\begin{itemize}
+\item At \(1\le a\le k/\ell^2\), summing
+\(\binom ka\binom{n-k}a\) gives log count \(O(k(B+g)/\ell^2)=o(q_2)\).
+Use the atom \(3/4\).
+\item For \(k/\ell^2<a\le\delta k\), the same log count is at most
+\(\delta k(B+2\log(e/\delta))+O(\ell)<H/2\) for small fixed
+\(\delta\). Use \(O(\ell/\sqrt k)\).
+\item For \(a>\delta k\), \eqref{few} and the atom \(O_\delta(1/\sqrt k)\)
+suffice for exceptional rivals. Indeed \(L-q_2\ell/2=O(q_2g)\)
+and \(mM/(q_2g)\to\infty\) by \(A_0w\le\ell/2^{13u}\).
+\item For the remaining rivals, twice the negative log of
+\eqref{atom} is at least \(\ell+\log w-32u-O(1)\). The slack tends
+to infinity per row, so a union bound over \(2^L\) rivals suffices.
+\end{itemize}
+Combining \eqref{cost1} and \eqref{search}, the total cost is at most
+\[
+ \frac{2H}{\ell+\log w-34u}
+ +O(Eg/\ell^2)+o(H/\ell^2)
+ =\frac{2H}{\ell+\log w-34u}+O(H/\ell^2).
+\]
+Since \(u\to\infty\), this fits \eqref{budget} with integer rounding.
+Fixing the random choices by averaging gives deterministic
+uniform-average success. A uniform permutation before testing gives
+the same success on each fixed support. This proves Theorem~\ref{main}.
+
+\section{How much address space is needed?}
+
+The number of symbols in Lemma~\ref{wedge} is nearly forced if
+every \(w\)-subset must carry its own bit. The following bound
+also allows noisy local reading and dependent bits.
+
+\begin{lemma}\label{storage}
+Let \(\mathcal A\) be a family of \(w\)-sets on a finite vertex
+set. Let \(Z=(Z_A)_{A\in\mathcal A}\) be bits, \(Y\) common side
+information and \(X_i\) a local symbol with at most \(2^{t_i}\)
+possible values. Suppose \(Z_A\) can be estimated from \((Y,X_i)\)
+for each \(i\in A\), with average error \(\epsilon\) over incidences.
+Then
+\[
+ \sum_i t_i\ \ge\
+ w\left(\HH(Z\mid Y)-|\mathcal A|h_2(\epsilon)\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Order the edges and write \(Z(i)\) for the incident bits at \(i\).
+In the chain rule for each \(\HH(Z(i)\mid Y)\), further conditioning
+each term on all preceding edges can only decrease it. Summation
+therefore gives at least \(w\HH(Z\mid Y)\). On the other hand,
+\(\HH(Z(i)\mid Y)\le t_i+\HH(Z(i)\mid Y,X_i)\).
+Each incident bit given \((Y,X_i)\) is determined by its estimate
+and the binary error indicator. Sum these entropy bounds and use
+concavity of \(h_2\).
+\end{proof}
+
+In one group of \(s\) active buckets, with all \(w\)-sets,
+\((1-o(1))\binom sw\) bits of conditional entropy and vanishing
+average error, the average local symbol length is at least
+\((1-o(1))\binom{s-1}{w-1}\). In our construction
+\(T/\binom{s-1}{w-1}=1+o(1)\) uniformly on the good groups.
+One may apply Lemma~\ref{storage} simultaneously to all good
+groups with \(Y=Y_*\), using \eqref{entropy} and exact local reading.
+
+Consequently, if \(s\ge2w\) and a singleton supplies at most
+\(O(B)\) bits, this full family with nearly independent bits requires
+\(w=O(\log B)\), since \(\binom{s-1}{w-1}\ge2^{w-1}\).
+When \(n=k^2\) this permits only \(O(g)\) for \(w\).
+This limitation concerns the requirement of a separate locally
+readable bit on every subset. It leaves open designs using fewer
+subsets or other statistics.
+
+\section{Lists in the very sparse regime}
+
+\begin{corollary}\label{list}
+Assume \(\liminf(\log\log B)/g\ge1\). Put \(S_0=Hg/\ell\) and let
+\(P_2(q,L_0)\) be the optimal two-batch success with at most
+\(L_0\ge1\) guesses. If \((2H/q-\ell)/g\to a\in\mathbb R\) and
+\(\log L_0/S_0\to\lambda\in[0,\infty)\), then
+\[
+ \frac{\log P_2(q,L_0)}{S_0}\longrightarrow-\pos{a-1-\lambda}.
+\]
+This holds under either criterion in Theorem~\ref{main}. For
+\(a<1+\lambda\) success tends to one.
+\end{corollary}
+
+\begin{proof}
+The transcript bound in Section~1 gains at most \(\log L_0\) on
+the right. This and \(P_2\le1\) give the upper bound.
+For \(a<1\) apply Theorem~\ref{main}. Otherwise use the reservation
+argument of \cite{three,two}. Fix \(\rho>a-1\), put
+\(z=\rho g/\ell\), and reserve \(n_2=\floor{zn}\) random sites.
+Measure the weight \(W\) on the other \(n_1=n-n_2\) sites in the
+first batch. For \(b_0=\ceil{k^{3/4}}\), the hypergeometric variance
+bound gives \(|W-(1-z)k|\le b_0/2\) with probability \(1-o(1)\).
+
+Run Theorem~\ref{main} with fixed parameters
+\(N=n_1+4b_0\), \(K_0=\floor{(1-z)k}+b_0\).
+Permute the measured sites together with \(4b_0\) dummy slots
+uniformly before testing. In the original order assign marks to
+the first \(K_0-W\) dummy slots, feasible on the weight event.
+Omit all dummy slots from physical pools and add their known counts
+after \(W\) is learned. This also works for first-batch counts,
+since membership of real sites in those pools is independent of
+the dummy values. Conditional on any feasible measured input the
+permutation makes the padded input uniform. Allow failure on
+atypical weights within the same budget.
+
+We have \(\log(N/K_0)=B+o(1)\), preserving the hypothesis, and
+\[
+ \log\binom N{K_0}=H-\rho S_0+o(S_0),\qquad
+ \log\binom{n_2}{k-W}=\rho S_0+o(S_0)
+\]
+uniformly on the event. Indeed \(H=kB+O(k)\), the proportional
+splits preserve \(B\) up to \(o(1)\), and the weight perturbations
+cost \(O(b_0 B+k)=o(S_0)\). The inner budget plus one test is at
+most \((2H/\ell)(1-(1+\rho+o(1))g/\ell)\), which fits \(q\).
+After recovering the measured part choose up to \(L_0\) distinct
+completions uniformly. The lower limit of normalized log success
+is at least \(-\pos{\rho-\lambda}\). Let \(\rho\downarrow a-1\),
+taking \(\rho<\lambda\) for reliability if \(a<1+\lambda\).
+Fixing a seed gives the deterministic uniform-average guarantee.
+\end{proof}
+
+The construction allows exhaustive decoding and vanishing error.
+Neither an efficient decoder nor a zero-error bound at this order
+follows from the argument.
+
+\paragraph{Checks.}
+The file \emph{ExteriorIncidence.lean} checks the local read rule
+and both inverse identities in incidence coordinates after the basis
+change, as well as three integer identities for the square completion,
+the triple shift and signed pooling. These six statements passed
+Lean 4.36.0 under WebAssembly in strict mode with warnings treated
+as errors. The basis change itself, the probability estimates and
+the asymptotic results are paper proofs. The companion program
+\emph{check\_exterior.py} checks dimensions and local independence
+by binary elimination, the disjoint sampling formula and finite
+tensor calculations.
+
+\paragraph{AI assistance.}
+OpenAI Codex developed the construction and arguments, prepared
+the manuscript, assisted with literature checks and wrote the
+verification program and Lean source.
+
+\begin{thebibliography}{9}
+\bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
+
+\bibitem{det} M. Elyasi and S. Mohajer, ``Determinant codes with
+helper-independent repair for single and multiple failures,'' 2018.
+\href{https://arxiv.org/abs/1812.01142}{arXiv:1812.01142}.
+
+\bibitem{exterior} I. Duursma and H.-P. Wang, ``Multilinear algebra
+for minimum storage regenerating codes,'' 2020.
+\href{https://arxiv.org/abs/2006.16998}{arXiv:2006.16998}.
+
+\bibitem{first} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf}{A Sharp Success Exponent for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch-threshold.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{two} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/two-batch-threshold.pdf}{Two Batches for Quantitative Group Testing at Second Order},'' preprint, 2026.
+\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
+\end{thebibliography}
+\end{document}

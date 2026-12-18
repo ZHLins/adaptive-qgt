@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying research preprint."
+message: "Please cite the main preprint or the individual research paper whose result you use."
 type: software
-version: "1.0.0"
-title: "Verification materials for A Sharp Success Exponent for Adaptive Quantitative Group Testing"
+repository-code: "https://github.com/ZHLins/adaptive-qgt"
+title: "Adaptive Quantitative Group Testing and Batched Recovery"
 authors:
   - family-names: Zhao
     given-names: Helin
@@ -17,4 +17,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-9979-1722"
       affiliation: "Beijing Starixs Technology Co., Ltd."
   year: 2026
-  notes: "Research preprint"
+  url: "https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf"

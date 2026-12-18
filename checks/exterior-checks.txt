@@ -1,0 +1,4 @@
+All 4264 independent unordered column-set and width cases for 2 <= r <= 4 passed.
+120 seeded higher-dimensional restrictions through r = 8 passed.
+316646 permutation and width cases satisfy the disjoint sampling formula.
+Tensor Gram matrices, signed pooling, square completion and triple shifts passed.

@@ -1,0 +1,8 @@
+binary 2 x 4 matrices = 256
+conditional information identities = 8960, positive = 2520
+exact binomial mixture identities = 84
+disjoint site-mask pairs = 420
+site sample information = 0.35764702 <= 1.38084028 bits
+replacement coupling n=4, k=2, expected edits = 1/4
+replacement coupling n=9, k=3, expected edits = 1/3
+multiplicity differences = 309, tight antichain bounds = 61

@@ -1,0 +1,9 @@
+w=2: matching probability 1/4, variance ratio 2
+w=3: matching probability 1/18, variance ratio 3
+w=4: matching probability 3/256, variance ratio 4
+w=5: matching probability 3/1250, variance ratio 5
+w=6: matching probability 5/10368, variance ratio 6
+w=7: matching probability 45/470596, variance ratio 7
+w=2, coordinates=3, copies=2: 217 conditional orientation laws exactly uniform
+w=3, coordinates=2, copies=2: 109 conditional orientation laws exactly uniform
+w=4, coordinates=2, copies=1: 657 conditional orientation laws exactly uniform

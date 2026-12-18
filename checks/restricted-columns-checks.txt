@@ -1,0 +1,11 @@
+1 x 2: 4 binary matrices, 4 restrictions each, 3 retention probabilities
+2 x 3: 64 binary matrices, 8 restrictions each, 3 retention probabilities
+3 x 4: 4096 binary matrices, 16 restrictions each, 3 retention probabilities
+All centered words through length 12 and signed shifts through width 6 passed.
+All inputs, flip masks, real pools and dummy pools through width 5 passed.
+All 6560 nonzero mass vectors in {0,1,2}^8, 8 masks, 3 retention probabilities passed.
+nu =   16, alpha = 1/2: guaranteed fraction >= 7506/10000
+nu =   64, alpha = 1/2: guaranteed fraction >= 9050/10000
+nu =  256, alpha = 1/2: guaranteed fraction >= 9717/10000
+nu = 1024, alpha = 1/2: guaranteed fraction >= 9924/10000
+nu = 4096, alpha = 1/2: guaranteed fraction >= 9980/10000

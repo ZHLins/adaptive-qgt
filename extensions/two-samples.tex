@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=27mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[unicode,hidelinks,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two-Sample Converses for Batched Quantitative Group Testing},pdfauthor={Helin Zhao}}
+\hypersetup{pdfinfo={ORCID={https://orcid.org/0009-0009-9979-1722}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=7000
+\pagestyle{plain}
+\setlength{\skip\footins}{14pt plus 3pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ce}{\mathcal E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{Two-Sample Converses for Batched\\ Quantitative Group Testing}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD 0009-0009-9979-1722}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the number of bits that a batch of exact subset counts can
+convey after earlier tests. Two disjoint samples of the input each
+predict the answers up to a coarse resolution. Their conditional
+mutual information therefore limits the entropy above that resolution.
+For \(k\) marks among \(n\ge 2k\) sites, put \(H=\log_2\binom nk\),
+\(\ell=\log_2 k\) and \(g=\log_2\ell\). With two batches and success
+bounded away from zero, a hard budget \(q\) satisfies
+\(2H/q\le\ell+g-\log_2 g+O(1)\). Each additional fixed batch replaces
+the penalty by its logarithm. For \(n=k^2\) we also analyze the
+entropy of first answers as marks are removed. If these answers
+are equivalent up to \(O(k)\) bits to local counts in blocks of
+expected occupancy at most \(\ell^{2/3}\), the upper bound becomes
+\(\ell+2g/3-(\log_2 g)/2+O(1)\), with arbitrary second pools.
+For a typical independent fair first matrix, even an arbitrary
+second batch gives only \(2H/q\le\ell+O(1)\). The optimal
+unrestricted two-batch coefficient of \(g\) remains open.
+\end{abstract}
+
+\section{The cost of delaying feedback}
+
+An unknown set \(X\) is uniform on the \(k\)-subsets of \([n]\).
+A test of \(P\subseteq[n]\) returns \(|X\cap P|\). In each batch
+the entire list of pools, including its length, is fixed by the
+previous answers and the random seed. We require exact recovery
+with probability at least \(p_0>0\), fixed as \(k\to\infty\), and at
+most \(q\) tests on every path. We allow unlimited computation.
+We write
+\[
+ H=\log\binom nk,\qquad \ell=\log k,\qquad g=\log\ell,\qquad n\ge 2k .
+\]
+All logs are binary except \(\ln\). Entropy and mutual information
+in bits are denoted by \(\HH\) and \(\MI\). A larger value of
+\(2H/q\) means a smaller budget. We call the term multiplying \(g\)
+in this denominator the second-order coefficient.
+
+The first-order feedback question appears in
+\cite[Sec.~5.10.1]{ajs}. The transcript bound of \cite{first} gives
+\(2H/q\le\ell+g+O_{p_0}(1)\) even with feedback after every test.
+The constructions in the companion papers \cite{three,short}
+give coefficient one with three batches and at least \(2/3\)
+with two batches at \(n=k^2\), respectively. The converse
+in \cite{short} limits the features used in a second pool. Can one
+do better simply by changing how the second batch reads the first
+answers? We bound the effect of the first budget and of the scale on
+which the first answers couple the marks. We also show that a
+typical dense random first matrix admits no growing gain.
+
+\begin{theorem}[Any fixed number of batches]\label{batches}
+For a fixed integer \(b\ge1\), any \(b\)-batch strategy satisfies
+\begin{equation}\label{iter}
+ \frac{2H}{q}\le \ell+g-\log^{(b-1)}g+O_{p_0,b}(1),
+\end{equation}
+where \(\log^{(0)}g=g\) and higher superscripts denote iteration.
+For two batches with predetermined \(x=q_1/q\) allowed to depend on \(k\),
+\begin{equation}\label{xbound}
+ \frac{2H}{q}\le \ell+(1-x)g+\log(x+4/\ell)+O_{p_0}(1).
+\end{equation}
+\end{theorem}
+
+For two batches the penalty in \eqref{iter} is \(\log g\).
+Attaining that bound within a constant would require
+\(x=\Theta(1/g)\). If \(x\le\ell^{-\delta}\) for fixed
+\(0<\delta<1\), the coefficient is at most \(1-\delta\).
+The penalty alone cannot distinguish \(2/3\) from one.
+
+For a second result take \(n=k^2\). Write \(U\) for the answers
+to a deterministic first batch. Partition the sites in advance
+into nonempty blocks of sizes \(n_j\), with
+\(\nu_j=kn_j/n\) and \(\nu=\max_j\nu_j\).
+A record \(F\) consists of all block totals and any fixed collection
+of subset counts taken separately within blocks. There is no bound
+on the number of these counts. Measure the discrepancy on the
+uniform layer by
+\[
+ \eta=\HH(F\mid U)+\HH(U\mid F).
+\]
+In particular, the first answers need not determine the records
+exactly, and some first tests may mix blocks in other ways.
+
+\begin{theorem}[Local first answers]\label{local}
+Suppose \(n=k^2\), \(\nu\le k/2\) and \(\eta=O(k)\).
+For arbitrary second pools depending on \(U\), put \(v=\max(1,\nu)\).
+Then
+\begin{equation}\label{localbound}
+ \frac{2H}{q}\le\ell+
+ \min\left\{\frac{g}{2}+\frac{\log v}{4}
+                   -\frac{\log g}{2},\ g-\log g\right\}+O(1).
+\end{equation}
+The constant may depend on \(p_0\) and the bound on \(\eta/k\).
+If \(\eta=o(kg)\) and \(\nu\le\ell^{a+o(1)}\) for fixed \(a\ge0\),
+the coefficient is at most \(\min\{1/2+a/4,1\}\).
+If \(U\) is a function of \(F\), one can also include \(\log v\)
+in the first minimum and \(a\) in the second.
+\end{theorem}
+
+All converses apply to deterministic average success. For a randomized
+scheme, fixing a seed with at least the average success also covers
+worst-input guarantees. The structural hypotheses must then hold
+for the selected seed. For example, if a nonnegative discrepancy
+has seed average \(O(k)\), Markov's inequality discards seeds of
+probability at most \(p_0/2\) at the price of a constant factor.
+Some remaining seed has success at least \(p_0/2\), and the same
+argument applies to \(o(kg)\). The block size bound in this example
+is uniform over seeds.
+
+\section{Two estimates of the same answers}
+
+We first isolate the part of a count that can be estimated from a
+sample. Let \(T\) be the information available before a batch,
+\(L=L(T)\) its bounded length and \(W\) its vector of answers.
+Let \(M\) be auxiliary information independent of \(W\) given \(T\).
+Suppose two observations \(A,B\) each give a prediction of \(W_i\)
+using \(T,M\) and that observation alone. Let \(D\ge1\) be fixed.
+For every active row, assume that each mean squared error given
+\(T\), averaged also over \(M\), is at most \(CkD\).
+Write \(s=\ceil{\sqrt{kD}}\), \(Z_i=\floor{W_i/s}\) and
+\(Q=\E L\).
+
+\begin{lemma}[Coarse answers]\label{coarse}
+Under these conditions,
+\begin{align}
+ \HH(Z\mid T)&\le\MI(A;B\mid T,M)+O_C(Q),\label{high}\\
+ \HH(W\mid T)&\le\MI(A;B\mid T,M)
+        +\tfrac Q2(\ell+\log D+O_C(1)).\label{full}
+\end{align}
+\end{lemma}
+\begin{proof}
+Round each prediction down after division by \(s\). Its integer
+difference from \(Z_i\) has second moment at most \(2C+2\)
+conditional on \(T\), by \(\abs{\floor u-\floor v}\le|u-v|+1\).
+For any integer random variable \(Y\),
+\[
+ \HH(Y)\le \tfrac12\log\big(2\pi e(\Var Y+1/12)\big),
+\]
+by adding independent uniform noise on a unit interval and using
+Gaussian maximal entropy. Thus each difference costs \(O_C(1)\)
+bits even before giving the estimator's inputs to the decoder.
+Subadditivity conditional on \(T\) bounds both
+\(\HH(Z\mid T,M,A)\) and \(\HH(Z\mid T,M,B)\) by \(O_C(Q)\).
+With \(T,M\) suppressed from all conditionings, the chain rule gives
+\[
+ \HH(Z)+\MI(A;B\mid Z)+\HH(Z\mid A,B)
+ =\MI(A;B)+\HH(Z\mid A)+\HH(Z\mid B).
+\]
+Drop the two nonnegative terms and use conditional independence
+of \(Z\) and \(M\) given \(T\). This proves \eqref{high}.
+The remainders modulo \(s\) cost at most \(Q\log s\) bits,
+giving \eqref{full}.
+\end{proof}
+
+\section{Sampling sites under the success law}
+
+Fix a seed and condition throughout this section on recovery being
+correct, an event of probability \(\rho\ge p_0\). The input remains
+uniform on the successful sets, so \(\HH(X)=H+\log\rho\). Write
+\(h_2\) for binary entropy and let \(h_*=n h_2(k/n)\).
+Stirling's bounds give \(0\le h_*-H=O(\ell)\) uniformly for
+\(n\ge2k\). The marginal law at each site can change under success,
+but the sum of all marginal probabilities is still \(k\).
+
+\begin{lemma}[Sampling without replacement]\label{site}
+Let \(T\) be the earlier transcript. For \(4\le D\le k\) choose
+two uniformly random disjoint sets \(A_0,B_0\) of \(m=\floor{n/D}\)
+sites each, independently of the input. With \(M=(A_0,B_0)\),
+\(A=X|_{A_0}\) and \(B=X|_{B_0}\) denoting restrictions of the
+indicator vector, we have
+\begin{equation}\label{siteinfo}
+ \MI(A;B\mid T,M)
+ \le\frac{m}{n-m}\big(h_*-H-\log\rho+\HH(T)\big).
+\end{equation}
+Each sample predicts a pool count with mean squared error at most
+\(2kD\) conditional on the full input.
+\end{lemma}
+\begin{proof}
+For a pool \(P\) chosen using \(T\), the estimator
+\(n|X\cap P\cap A_0|/m\) is unbiased. Hypergeometric variance gives
+an error at most \(kn/m\le2kD\) in mean square, and likewise for
+\(B_0\). By subadditivity and concavity of \(h_2\),
+\(\HH(A\mid T,M)\le mh_*/n\), and \(\HH(B\mid T,B_0)\le mh_*/n\).
+After revealing \(B_0,B,T\), the remaining sites are sampled uniformly.
+The subset entropy inequality \cite{mt} yields
+\[
+ \HH(A\mid B,T,M)\ \ge\ \frac m{n-m}\HH(X\mid B,T,B_0)
+ \ \ge\ \frac m{n-m}\big(H+\log\rho-\HH(T)-mh_*/n\big).
+\]
+Indeed, order the remaining sites and expand each sample entropy
+by the chain rule. Conditioning on all earlier sites only lowers
+each term, which occurs with probability \(m/(n-m)\). Subtracting
+the lower bound from \(mh_*/n\) gives \eqref{siteinfo}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{batches}]
+Pad the final batch to exhaust the budget. If \(R\) tests precede
+the current batch in expectation and this batch has mean length
+\(Q>0\), choose
+\[
+ D=4+\ell R/Q.
+\]
+Earlier lengths are specified by the earlier histories. By the
+chain rule, \(\HH(T)\le R\log(k+1)\). Hence \eqref{siteinfo} is
+\(O(Q)+O_{p_0}(\ell)\). When \(D>k\), use two empty observations and
+the zero predictor, whose squared error is at most \(k^2\le kD\).
+Lemma~\ref{coarse} now gives
+\begin{equation}\label{batch}
+ \HH(W\mid T)\le \frac Q2\left(\ell+
+       \log(4+\ell R/Q)+O(1)\right)+O_{p_0}(\ell).
+\end{equation}
+A zero mean length contributes zero. These expectations are under
+the success law even if lengths depend on previous answers.
+
+All answers together determine \(X\) on this law, and
+\(q\ge(H+\log\rho)/\log(k+1)\), so \(\ell=o(q)\).
+For two batches, summing \eqref{batch} gives a gain over \(\ell\)
+of at most \((1-x)\log(4+\ell x/(1-x))+O_{p_0}(1)\). For \(0\le x<1\)
+we have
+\begin{equation}\label{split}
+ (1-x)\log(4+\ell x/(1-x))
+ \le (1-x)g+\log(x+4/\ell)+O(1).
+\end{equation}
+Indeed, the excess is bounded above by
+\(-x\log(x+4/\ell)-(1-x)\log(1-x)\le1\), with the zero terms
+understood by continuity. This proves \eqref{xbound}. Put
+\(y=g(x+4/\ell)\). The right side of \eqref{split} becomes
+\(g-\log g+\log y-y+O(1)\). Since \(\log y-y\) tends to
+\(-\infty\) at both endpoints of \((0,\infty)\), the two-batch
+bound and its necessary allocation follow.
+
+For general \(b\) put \(A_1=0\) and, for \(j\ge2\), define
+\[
+ A_j=\max_{0\le x\le1}
+ \left\{xA_{j-1}+(1-x)\log(4+\ell x/(1-x))\right\}.
+\]
+The product at \(x=1\) is interpreted as zero. Splitting off the
+last batch in the sum of \eqref{batch}, with \(x\) the fraction of
+expected length in earlier batches, gives
+\(2H/q\le\ell+A_b+O_{p_0,b}(1)\). The first batch's \(\log 4\)
+is absorbed into the constant. For \(u=g-A_{j-1}\to\infty\) with
+\(u\le g\), \eqref{split} gives
+\[
+ g-A_j\ge \min_{0\le x\le1}\{xu-\log(x+4/\ell)\}-O(1)
+ \ge\log u-O(1),
+\]
+using \(y=u(x+4/\ell)\) as before. Taking \(x=1/u\) in the
+definition gives the reverse inequality up to \(O(1)\), since
+\(\log(4+\ell x/(1-x))\ge g+\log x\).
+Induction from \(g-A_1=g\) proves \eqref{iter} for every fixed \(b\).
+\end{proof}
+
+\section{Sampling marks and the entropy of a thinned sum}
+
+We now take \(n=k^2\). Let \(U,W\) denote the first and second
+answers, with fixed lengths \(q_1,q_2\) after padding. Replace the
+uniform set temporarily by \(k\) independent uniform draws from
+\([n]\), counting repeated sites with multiplicity. Use subscript
+\({\rm i}\) for this law and no subscript for the uniform layer.
+All first counts and block records extend additively. Define
+the second pools arbitrarily on impossible first histories.
+
+\subsection{A comparison that preserves the leading term}
+
+In the independent experiment give each draw color \(A\) or \(B\)
+with probability \(p=1/D\) each, for \(D\ge4\), and no color otherwise.
+Colors are mutually exclusive on one draw and independent across
+draws. Let \(M\) give the two color totals in every block. Let
+\(A,B\) be the ordered lists of sites of the corresponding colors
+within each block, in draw order, without global indices. Put
+\[
+ J_D=\MI_{\rm i}(A;B\mid F,M).
+\]
+Given the block totals, \(M\) is independent of the uncolored
+sample. For a known pool, \(D\) times the number of its draws of
+a given color has conditional mean squared error at most \(kD\)
+given all uncolored draws. This averages over the colors, including
+their totals. Lemma~\ref{coarse} with \(T=(U,F)\) gives
+\begin{equation}\label{comparison}
+ \HH_{\rm i}(Z\mid U,F)
+ \le J_D+\HH_{\rm i}(U\mid F)+O(q_2),
+\end{equation}
+since adding \(U\) to the conditioning of a mutual information
+increases it by at most \(\HH_{\rm i}(U\mid F)\).
+
+\begin{lemma}[Transfer to distinct sites]\label{transfer}
+If the uniform-layer success probability is \(\rho\ge p_0\), then
+\begin{equation}\label{master}
+ H\le\frac{q_1}2\ell+\frac{q_2}2(\ell+\log D)
+     +O_{p_0}(q+\ell+\eta+J_D).
+\end{equation}
+Moreover
+\begin{equation}\label{fi}
+ \HH_{\rm i}(F)\le \tfrac{q_1}2(\ell+O(1))+\eta+O(\ell).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Couple the independent sequence to sampling without replacement.
+At each step keep a draw unless it hits a previously retained
+site, in which case replace it by a uniform unused site. The new
+sequence has the desired law. The expected number of changes is
+\(\binom k2/n<1/2\). A log of the number of changes and their
+indices, old sites and new sites has entropy \(O(\ell)\), by first
+encoding the number in \(\ceil{\log(k+1)}\) bits. This log converts
+either additive record, in either direction, even when the number
+of its components is large. Hence \(\HH_{\rm i}(U\mid F)\le
+\HH(U\mid F)+O(\ell)\) and \(\HH_{\rm i}(F)\le\HH(F)+O(\ell)\).
+Each fixed first count on the layer has variance at most \(k/4\).
+The integer entropy bound and \(\HH(F)\le\HH(U)+\HH(F\mid U)\)
+prove \eqref{fi}.
+
+Let \(\ce\) be the event of distinct draws and success. Its probability
+in the independent experiment is \(\rho\prod_{i=0}^{k-1}(1-i/n)\),
+which is bounded below since the product tends to \(e^{-1/2}\).
+Under \(\ce\), the unordered set has entropy \(H+\log\rho\).
+The variance of each first count is then at most \(k/(4\rho)\),
+by taking its original mean as a predictor. Also
+\(\HH_{\rm i}(F\mid U,\ce)\le\HH(F\mid U)/\rho\).
+As the two batches determine the set on success,
+\[
+ H+\log\rho
+ \le \tfrac{q_1}2(\ell+O_{p_0}(1))+\eta/\rho+
+     q_2\log\ceil{\sqrt{kD}}+\HH_{\rm i}(Z\mid U,F,\ce).
+\]
+Only the last entropy needs the change of measure from
+\eqref{comparison}. It is bounded by
+\(\HH_{\rm i}(Z\mid U,F)/\Pr_{\rm i}(\ce)\), by conditioning on
+the event indicator and dropping the complementary term.
+This proves \eqref{master}. Charging all answer bits at this
+probability factor would lose the leading constant.
+\end{proof}
+
+\subsection{An exact expression for the sample dependence}
+
+For a uniform site in block \(j\), let \(V_j\) be the binary column
+specifying its contributions to the local counts. For independent
+copies define
+\[
+ f_j(s)=\HH(V_{j,1}+\cdots+V_{j,s}),\qquad
+ f_j(0)=0,\qquad
+ G_j(t)=\E f_j\big(\Bin(k,\nu_jt/k)\big),\quad 0\le t\le1 .
+\]
+The increment \(d_j(s)=f_j(s+1)-f_j(s)\) is the mutual information
+of one summand with the sum of \(s+1\) independent copies. Adding
+another independent summand can only decrease this information.
+Thus \(f_j\) is nondecreasing and discretely concave, a special
+case of entropy submodularity for sums \cite{mad}.
+
+\begin{lemma}[Entropy difference]\label{diff}
+For every partition, including the single block, we have
+\begin{equation}\label{curv}
+ J_D=\sum_j\big(2G_j(1-p)-G_j(1)-G_j(1-2p)\big).
+\end{equation}
+If all \(\nu_j\le k/2\), then for an absolute constant \(C_0\)
+\begin{equation}\label{smooth}
+ J_D\le C_0p^2\sum_j\sqrt{\nu_j}\,G_j(1)
+       \le C_0p^2\sqrt{\nu}\,\HH_{\rm i}(F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First condition on all block totals and \(M\). Before revealing the
+other local counts, the within-block lists of site labels are
+independent across colors and blocks. This follows by conditioning
+also on the assignment of draw indices to blocks and colors, since
+the list laws depend only on the sizes. In one block of size
+\(s\) in draws, let \(a,b\) be the two color totals and \(Y\) the
+local count vector. For the two lists \(A_j,B_j\) in this block,
+suppressing all size information,
+\begin{align*}
+ \MI(A_j;B_j\mid Y)
+ &=\HH(Y\mid A_j)+\HH(Y\mid B_j)-\HH(Y)-\HH(Y\mid A_j,B_j)\\
+ &=f_j(s-a)+f_j(s-b)-f_j(s)-f_j(s-a-b).
+\end{align*}
+The first equality uses independence before conditioning on \(Y\).
+For the second, a known list translates the remaining sum.
+Conditional laws still factor across blocks after giving each
+local count vector. Averaging uses the binomial marginal laws of
+\(s-a,s-b,s,s-a-b\), proving \eqref{curv}. Also
+\(\sum_jG_j(1)\) is the entropy of the local counts given the block
+totals in the independent experiment.
+
+For \eqref{smooth} fix one block, drop the subscript, and write
+\(\mu=\nu_j\), \(r=\mu t/k\). We show
+\begin{equation}\label{deriv}
+ 0\le-G''(t)\le C_0\sqrt\mu\,G(1),\qquad 1/2\le t\le1 .
+\end{equation}
+Differentiating the binomial polynomial yields
+\(G'(t)=\mu\E d(N)\) for \(N\sim\Bin(k-1,r)\).
+Differentiating once more, or coupling \(N\) monotonically in
+\(t\), gives concavity. The derivative of the mass at \(N\) with
+respect to \(r\) is the mass times
+\((N-(k-1)r)/(r(1-r))\). Hence Cauchy--Schwarz gives
+\[
+ |G''(t)|\le\frac{\mu^2}{k}
+  \sqrt{\frac{k-1}{r(1-r)}}\sqrt{\E d(N)^2}
+ \le 2\mu^{3/2}\sqrt{\E d(N)^2}.
+\]
+
+We claim \(\sqrt{\E d(N)^2}\le C G(1)/\mu\).
+If \(\mu<2\), then \(G(1)\ge(1-e^{-\mu})f(1)\) and
+\(d(N)\le f(1)\). Otherwise put \(m=\floor{\mu/2}\) and let
+\(S\sim\Bin(k,\mu/k)\). The second moment bound
+\(\E S^2\le\mu^2+\mu\) gives \(\Pr(S\ge m)\ge1/6\)
+by Cauchy--Schwarz on \(\{S\ge\mu/2\}\). Thus \(f(m)\le6G(1)\).
+Concavity implies for every integer \(u\ge0\)
+\[
+ d(u)\le\frac{f(u+1)}{u+1}
+ \le f(m)\max\{1/(u+1),1/m\}.
+\]
+Finally,
+\[
+ \E\frac1{(N+1)^2}\le 2\E\frac1{(N+1)(N+2)}
+ \le\frac{2}{k(k+1)r^2}\le\frac8{\mu^2},
+\]
+where the middle bound follows by shifting the binomial index by
+two. This proves the claim and \eqref{deriv}. Integrating
+\(-G''(1-u-v')\) over \(0\le u,v'\le p\) bounds the difference
+in \eqref{curv} by \(C_0p^2\sqrt\mu\,G(1)\). Summation proves
+\eqref{smooth}.
+\end{proof}
+
+\section{Consequences for two batches}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+At \(n=k^2\) we have \(H=k\ell+O(k)\) and \(q=\Omega(k)\)
+by the answer alphabet. Set \(x=q_1/q\), \(v=\max(1,\nu)\) and
+\[
+ D=4+v^{1/4}\sqrt{1+\ell x}.
+\]
+Equations \eqref{fi} and \eqref{smooth} imply
+\(J_D=O(q+\eta)\). By \eqref{master},
+\begin{align}
+ \frac{2H}{q}
+ &\le\ell+(1-x)\log D+O_{p_0}(1+\eta/k)\notag\\
+ &\le\ell+\frac{\log v}{4}
+     +\frac{1-x}{2}\big(g+\log(x+1/\ell)\big)+O_{p_0}(1+\eta/k).
+ \label{opt}
+\end{align}
+Here \(-x\log(x+1/\ell)\le1\), and
+\(\log(x+1/\ell)-xg\le-\log g+O(1)\) by the substitution in
+Section~3. Combining with Theorem~\ref{batches} proves the two
+general bounds.
+
+If \(U\) is determined by \(F\), each second pool is fixed given
+\(F\). Under the uniform layer, blocks are conditionally independent
+given their individual records including their totals \(S_j\).
+The predictor \(\E[W_i\mid F]\) therefore has mean squared error
+at most
+\[
+ \E\sum_j S_j^2\le\sum_j(\nu_j+\nu_j^2)\le k(1+\nu).
+\]
+On success its mean squared error grows by a factor at most
+\(1/\rho\). Round the predictor to the nearest integer and use
+the integer entropy bound for the residual. This gives per row
+at most \((\ell+\log v+O_{p_0}(1))/2\) bits conditional on \(F\)
+and success. Charging the first answers and the discrepancy as
+in Lemma~\ref{transfer} proves the additional claims.
+\end{proof}
+
+\subsection{What a change of second pools can achieve}
+
+The bounds for \(\eta=o(kg)\) give the following ceilings when
+\(\nu\le\ell^{a+o(1)}\). The second row requires only small
+discrepancy. The third row also assumes \(U\) is determined by \(F\).
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+Exponent \(a\) & \(1/2\) & \(2/3\) & \(1\) & \(4/3\) & \(2\)\\
+\hline
+Small discrepancy & \(5/8\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
+Deterministic function & \(1/2\) & \(2/3\) & \(3/4\) & \(5/6\) & \(1\)\\
+\hline
+\end{tabular}
+\end{center}
+
+For the short-address construction of \cite{short} at \(n=k^2\),
+use its groups as blocks. With its notation \(w=\floor{\ell^{2/3}/g^6}\),
+each has expected occupancy \(K\mu=\Theta(wg^5)\).
+The bucket totals and integer count vectors are local, and their
+tested unions determine \(U\). Split the unused sites into blocks
+of at most \(\floor{k\ell^{2/3}/g}\) sites each, recording only
+their totals. The entropy cost is \(O(k)\), since there are
+\(O(kg/\ell^{2/3})\) such blocks, each with variance at most
+\(\ell^{2/3}/g\). On the active groups the record decoder of
+\cite{short} has error \(o(1/\ell)\) for an appropriate fixed
+choice of first pools. Indeed the weight cutoff loses at most
+\(O(k\ell^{12})/\floor{10\ell}!\) before conditioning, and the
+concentration and count decoding errors are exponentially small
+in a positive power of \(k\) up to polynomial factors in \(\ell\).
+Conditioning on total weight costs \(O(\sqrt k)\). The error
+bounds averaged over the test design allow a fixed choice by
+Markov's inequality, simultaneously with vanishing final error.
+The active record is a function of the input, so Fano's inequality
+costs at most \(1+o(H/\ell)=O(k)\).
+
+Thus Theorem~\ref{local} applies with \(\nu=O(\ell^{2/3}/g)\)
+and its conditional variance bound yields
+\[
+ \frac{2H}{q}\le\ell+\frac23g-\log g+O_{p_0}(1).
+\]
+The construction achieves \(\ell+2g/3-14\log g\) up to rounding.
+It follows that the coefficient \(2/3\) cannot be improved by
+using different second pools with these first records. The argument
+permits simultaneous use of all address bits. The previous
+feature-based converse \cite{short} has different hypotheses,
+including no comparable bound on the largest expected occupancy.
+
+\subsection{A test for unrestricted first matrices}
+
+One can use \eqref{curv} without assuming any locality. Take a
+single block, let the column be that of the first test matrix,
+and write \(G\) for its entropy polynomial. Then \(F=(k,U)\)
+and \(\eta=0\). The estimate \eqref{smooth} is unavailable at
+the endpoint \(t=1\), but \eqref{master} still holds.
+
+\begin{corollary}\label{necessary}
+Suppose at \(n=k^2\) that \(2H/q\ge\ell+(c-o(1))g\) for fixed
+\(0<c\le1\). For every fixed \(0<\epsilon<c\), put
+\(D=\ell^{c-\epsilon}\) and \(p=1/D\). Then
+\begin{align}
+ 2G(1-p)-G(1)-G(1-2p)&=\Omega_{p_0,\epsilon}(kg),\label{test}\\
+ G'(1-2p)-G'(1)&=\Omega_{p_0,\epsilon}(kDg).\label{slope}
+\end{align}
+\end{corollary}
+\begin{proof}
+We have \(q=\Theta(k)\). In \eqref{master} the difference between
+\(H\) and \(q(\ell+\log D)/2\) is at least
+\(q(\epsilon-o(1))g/2\). Equation \eqref{curv} proves \eqref{test}.
+The difference is the integral of \(G'(t)-G'(t+p)\) from
+\(1-2p\) to \(1-p\). Concavity, valid also for the single block,
+gives \eqref{slope}.
+\end{proof}
+
+For example, beating \(2/3\) by a fixed amount requires
+\eqref{test} already for \(D=\ell^{2/3}\). The polynomial refers
+only to the first matrix. A large entropy difference is a necessary
+condition. It does not provide a method for turning that dependence
+into useful integer counts. In particular this argument leaves the
+unrestricted coefficient at \(n=k^2\) between \(2/3\) and one.
+
+\section{Typical dense first matrices}
+
+A dense random first batch is a natural benchmark. Its tests
+carry nearly as many bits as nonadaptive counts allow. One might
+hope to retain that efficiency and then exploit feedback. The
+following result rules out a growing gain for almost every such
+matrix, even when the choice of first rows and the entire continuation
+are optimized after the matrix is seen.
+
+\begin{theorem}\label{random}
+Let \(n=k^2\) and draw a \(2k\times n\) matrix of independent fair
+bits. For \(u\ge1\), with probability at least \(1-2^{-uk}\) the
+following holds simultaneously for every subset of rows used as
+the first batch. Every two-batch completion with uniform success
+at least \(p_0\) satisfies
+\begin{equation}\label{randomcap}
+ 2H/q\le\ell+C_{p_0}(1+u)
+\end{equation}
+for a constant independent of the subset, \(u\) and \(k\).
+In particular, for any fixed \(c>0\) the probability that some
+subset admits a completion with \(2H/q\ge\ell+cg\) is at most
+\(2^{-\Omega_{p_0,c}(kg)}\).
+\end{theorem}
+
+\begin{proof}
+We may take \(q\le2k\), as larger budgets already satisfy the
+bound. Let the subset have \(m=q_1\) rows and set
+\(\tau=1-m/(2k)\). If \(\tau<\ell^{-1/2}\), then \(1-x\le\tau\)
+and \eqref{xbound} suffices. Otherwise take
+\(s=\floor{k(1-\tau/2)}\). For the matrix \(R\) of any fixed choice of \(m\) rows
+let \(C_s(R)\) be the probability that two independent sequences
+of \(s\) independent uniform draws have the same sum of columns.
+We first show
+\begin{equation}\label{collision}
+ \E_R C_s(R)\le 2^{-m\ell/2+Ck}
+\end{equation}
+with an absolute \(C\).
+
+Let \(r\) be the number of sites whose multiplicities in the
+two sequences differ. For \(r>0\) an independent fair row gives
+equal sums with probability at most
+\(2^{-r}\binom r{\floor{r/2}}\le C'/\sqrt r\).
+Complement the bits at negative differences, making all nonzero
+coefficients positive. The equal-sum subsets form an antichain,
+and a uniform maximal chain meets at most one of them.
+For \(r\ge k/16\) this proves the required bound by independence
+of the rows. For small \(r\) use the additional estimate
+\[
+ \Pr(r\le h)\le
+ \binom nh \left(\frac{s+h}{n}\right)^s
+ \le 2^{-(s-h)\ell+O(k)},\qquad 0\le h\le k/16 .
+\]
+Indeed, after the first sequence is fixed all new sites in the
+second must lie in some set of \(h\) sites. In the last inequality
+use \(h\log(ek/h)=O(k)\), with the zero case interpreted separately.
+For \(r\le k/\ell^2\) this estimate alone suffices since
+\(s\ge m/2-1\). For \(k/\ell^2<r<k/16\) multiply the estimate
+at \(h=\floor{k/16}\) by \((C'\ell/\sqrt k)^m\).
+The loss \(mg+O(k)\) is absorbed by \((s-h)\ell\), since
+\(s\ge k/2-1\). This proves \eqref{collision} including repetitions.
+
+By Markov's inequality and a union bound over at most \(2^{2k}\) subsets,
+except with probability \(2^{-uk}\) all the relevant \(C_s(R)\) are at most
+\(2^{-m\ell/2+(C+u+2)k}\) for large \(k\).
+For any such choice use the one-block polynomial of
+Corollary~\ref{necessary}. Jensen's inequality gives
+\(f(s)\ge-\log C_s(R)\). Choose \(D=8/\tau\), \(p=1/D\).
+A binomial variable of parameters \(k,1-2p\) has mean
+\(k(1-\tau/4)\). Its probability of falling below \(s\) is
+at most \(\exp(-k\tau^2/8)\) by Hoeffding's inequality.
+Monotonicity and \(f(s)\le m\log(k+1)\) give
+\[
+ G(1-2p)\ge m\ell/2-O((1+u)k).
+\]
+Each coordinate of the independent sum of \(k\) columns has variance
+at most \(k/4\), so \(G(1)=f(k)\le m\ell/2+O(k)\).
+By \eqref{curv} and monotonicity,
+\(J_D\le G(1)-G(1-2p)=O((1+u)k)\). Finally,
+\(q_2\log D\le2k\tau\log(8/\tau)=O(k)\).
+Apply \eqref{master} with \(\eta=0\) and use \(q=\Omega(k)\).
+This proves \eqref{randomcap}. Taking \(u=cg/(2C_{p_0})\) proves
+the probability statement for large \(k\).
+\end{proof}
+
+For any first matrix \(R\) with \(\tau\ge\ell^{-1/2}\) and
+\(q\le2k\), the proof gives
+\[
+ \frac{2H}{q}\le \ell+O_{p_0}\left(1+
+ \frac{\max\{0,m\ell/2+\log C_s(R)\}}{k}\right).
+\]
+Only the estimate of \(C_s(R)\) used randomness of \(R\).
+A positive coefficient requires a collision probability larger
+than \(2^{-m\ell/2}\) by a factor \(2^{\Omega(kg)}\).
+Specially structured matrices may satisfy this requirement.
+
+\section{Verification and scope}
+
+For all 256 binary \(2\times4\) matrices, the Python script checks
+8,960 conditional information identities and concavity using exact
+integer products. It also tests binomial averaging, sampling,
+replacement and 309 multiplicity differences. Only the site entropy
+comparison uses floating point.
+
+Lean 4.36.0 with Mathlib under WebAssembly checked seven algebraic
+steps under their stated hypotheses, with strict settings and warnings
+as errors. They cover the rounding error, two entropy identities or
+bounds, the site estimate, two discrete concavity implications and
+the slope comparison. The probabilistic and asymptotic arguments
+remain paper proofs.
+
+\paragraph{AI assistance.}
+OpenAI Codex developed the arguments, wrote the manuscript and
+verification files, and assisted with literature searches.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\bibitem{ajs} M. Aldridge, O. Johnson, and J. Scarlett, ``Group testing: An information theory perspective,'' 2nd ed., \emph{Found. Trends Commun. Inf. Theory}, vol.~23, nos.~1--2, pp.~1--221, 2026. \href{https://doi.org/10.1108/FTCIT-11-2025-0150}{doi:10.1108/FTCIT-11-2025-0150}. \href{https://arxiv.org/pdf/1902.06002v4\#page=152}{arXiv:1902.06002v4}.
+
+\bibitem{first} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/paper/main.pdf}{A Sharp Success Exponent for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{three} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/three-batch-threshold.pdf}{The Second-Order Threshold for Adaptive Quantitative Group Testing},'' preprint, 2026.
+
+\bibitem{short} H. Zhao, ``\href{https://github.com/ZHLins/adaptive-qgt/blob/main/extensions/short-addresses.pdf}{Two-Batch Quantitative Group Testing with Short Addresses},'' preprint, 2026.
+
+\bibitem{mt} M. Madiman and P. Tetali, ``Information inequalities for
+joint distributions, with interpretations and applications,''
+\emph{IEEE Trans. Inf. Theory}, vol.~56, no.~6, pp.~2699--2713, 2010.
+\href{https://doi.org/10.1109/TIT.2010.2046253}{doi:10.1109/TIT.2010.2046253}.
+\href{https://arxiv.org/abs/0901.0044}{arXiv:0901.0044}.
+
+\bibitem{mad} M. Madiman, ``On the entropy of sums,'' in \emph{Proc. IEEE
+Information Theory Workshop}, 2008.
+\href{https://doi.org/10.1109/ITW.2008.4578674}{doi:10.1109/ITW.2008.4578674}.
+\href{https://www.stat.yale.edu/~mm888/Pubs/2008/ITW-sums08.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}

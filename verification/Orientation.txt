@@ -1,0 +1,6 @@
+'QGT.Orientation.parity' depends on axioms: [propext, Quot.sound]
+'QGT.Orientation.translation' depends on axioms: [propext, Quot.sound]
+'QGT.Orientation.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Orientation.allOrNone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QGT.Orientation.manyDisagreements' depends on axioms: [propext, Quot.sound]
+'QGT.Orientation.dummyRange' depends on axioms: [propext, Classical.choice, Quot.sound]

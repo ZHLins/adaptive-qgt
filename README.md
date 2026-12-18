@@ -1,10 +1,10 @@
 # A Sharp Success Exponent for Adaptive Quantitative Group Testing
 
-**Helin Zhao** · Research preprint · First edition
+**Helin Zhao** · Research preprint
 
 Beijing Starixs Technology Co., Ltd. · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722)
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Proof companion](paper/companion.pdf) · [Lean proof index](verification/formal-audit.md) · [Reproduction notes](verification/README.md)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Proof companion](paper/companion.pdf) · [Batched testing](extensions/README.md) · [Lean proof index](verification/formal-audit.md) · [Reproduction notes](verification/README.md)
 
 A quantitative test returns the exact number of marked items in a chosen subset. Can choosing each subset after seeing earlier answers reduce the leading number of tests? For a growing known number of marked items, the paper derives a negative answer under a hard test budget. It also quantifies how quickly the chance of recovery decays below the threshold.
 
@@ -30,6 +30,25 @@ The exponent holds with arbitrary feedback and with fixed tests. The criteria ar
 | Section 6 | A finite example where feedback improves optimal list success from 20/21 to 1 |
 | Appendix A | Formal scope and correspondence. The [proof companion](paper/companion.pdf) develops the discrete argument and alternative proofs. |
 
+## What can feedback save beyond the leading term?
+
+Write $\ell=\log_2 k$ and $g=\log_2\ell$. With one guess and vanishing error, compare budgets by $2H/q$. A larger denominator means fewer tests. A fixed design permits at most $\ell+O(1)$ for success bounded away from zero. Three batches attain $\ell+g-O(\log g)$, which matches the coefficient of $g$ attainable with unrestricted feedback.
+
+**At $n=k^2$, the optimal two-batch coefficient is still between $2/3$ and $1$.** The [short-address construction](extensions/short-addresses.pdf) attains the lower endpoint. The [two-sample converse](extensions/two-samples.pdf) gives $2H/q\le\ell+g-\log_2 g+O(1)$ for every two-batch strategy. Its matching $2/3$ bound requires a restriction on the first answers.
+
+| Question | Paper |
+|---|---|
+| What is the optimal second term with unrestricted feedback? | [Three batches and the success exponent](extensions/three-batch-threshold.pdf) |
+| How much can two batches save for every density? | [General two-batch construction and the central layer](extensions/two-batch-threshold.pdf) |
+| Can two batches attain coefficient one for very sparse inputs? | [Long addresses and exterior powers](extensions/exterior-batches.pdf) |
+| How does one reach $2/3$ at $n=k^2$? | [Short addresses](extensions/short-addresses.pdf) |
+| What limits the benefit of a second batch? | [Two-sample converses](extensions/two-samples.pdf) |
+| How can a count acquire extra variance? | [Even cycles and alternating matchings](extensions/cycle-feedback.pdf) |
+
+[All six extensions, sources and checks](extensions/README.md) · [中文导读与证明范围](docs/two-samples-zh.md)
+
+The second-order constructions allow vanishing error and exhaustive decoding. The single final test in Theorem 2 of the main paper instead guarantees zero error at the leading order.
+
 ## Prior work on binary weighing
 
 [Zixuan He, Theorem 1](https://doi.org/10.5281/zenodo.25025837) proves the zero-error leading constant on the full cube, including signed queries, and gives an expected-cost lower bound. The [Matpic essay](https://www.matpic.com/essays/how-few-distances-fix-a-word/) stated the leading-order conclusion earlier. Section 5 applies He's argument to a distribution with one input per leaf to bound list success. The main results concern known weights growing up to half the population, including vanishing densities.
@@ -37,7 +56,7 @@ The exponent holds with arbitrary feedback and with fixed tests. The criteria ar
 ## Files
 
 - [Paper](paper/main.pdf) and [proof companion](paper/companion.pdf) with their [main](paper/main.tex) and [companion](paper/companion.tex) LaTeX sources.
-- [Lean proofs](lean/) and [saved reports](verification/) for eleven standalone developments. The [audit](verification/formal-audit.md) distinguishes alternative proofs from arguments checked directly.
+- [Lean proofs](lean/) and [saved reports](verification/) for 17 standalone developments. The [audit](verification/formal-audit.md) distinguishes alternative proofs from arguments checked directly.
 - [Numerical checks](checks/) with expected outputs. The [manifest](SHA256SUMS) covers all repository files except itself.
 
 ## Where to start
@@ -49,22 +68,20 @@ The exponent holds with arbitrary feedback and with fixed tests. The criteria ar
 | Check zero-error recovery | [SharpLower.lean](lean/SharpLower.lean) and [SharpUpper.lean](lean/SharpUpper.lean) treat exact recovery. [GrowingLists.lean](lean/GrowingLists.lean) treats Proposition 1. |
 | Find a corollary or check the scope of a result | The [audit table](verification/formal-audit.md) gives the theorem names, models and proof differences. |
 
-Each Lean file can be checked on its own. The offline checker reads one source at a time, so some files include the same definitions and lemmas. Check the files separately. The 125 reports count selected declarations per file, including repeated names.
+Each Lean file can be checked on its own. The offline checker reads one source at a time, so some files include the same definitions and lemmas. Check the files separately. There are 125 selected declaration reports for the main paper and proof companion, plus 36 for the extensions. The total of 161 counts declarations per file, including repeated names. For the extensions, Lean checks selected finite results and algebraic steps. The asymptotic results are paper proofs.
 
 ## Reproduce
 
-The [formal audit](verification/formal-audit.md) maps the results to eleven standalone Lean files. The [discrete proof guide](lean/DiscreteConverse.md) explains the discrete count and the [verification notes](verification/README.md) explain the numerical checks. The paper discloses assistance by OpenAI Codex (GPT-6) and DeepSeek Harness.
+The [discrete proof guide](lean/DiscreteConverse.md) explains the discrete count and the [verification notes](verification/README.md) explain the numerical checks. The paper discloses assistance by OpenAI Codex (GPT-6) and DeepSeek Harness.
 
-Use Python 3.10 or later with assertions enabled. See the [additional moment argument](verification/growing-list-review.md) for Proposition 1. The first three commands run finite checks. The fourth checks hashes and saved reports without running Lean. These commands use only the Python standard library. The fifth reruns Lean with the external offline wasm64 checker containing check.mjs, Lean 4.36.0 and Mathlib 4.36.0.
+Use Python 3.10 or later. The first command runs nine numerical programs and compares their outputs with the saved records. The second verifies the hashes and recorded Lean dependencies without rerunning Lean. Both use only the Python standard library. The third command reruns all 17 Lean files one at a time with an external wasm64 checker containing check.mjs, Lean 4.36.0 and Mathlib 4.36.0.
 
 ```sh
-python checks/verify.py
-python checks/growing_lists.py
-python checks/quadruples.py
+python checks/run_all.py
 python lean/verify_all.py --records
 python lean/verify_all.py --wasm PATH_TO_CHECKER
 ```
 
-For one proof, append e.g. `--only GrowingLists`. The script checks one file at a time. The saved runs used WebAssembly. A native alternative, untested here, is to run `python PATH_TO_REPO/lean/verify_all.py` from a compatible Mathlib project with Lake. For a quick proof using only Std, select SevenQueries. The numerical output should match [checks.txt](checks/checks.txt), [growing_lists.txt](checks/growing_lists.txt) and [quadruples.txt](checks/quadruples.txt).
+For one proof, append e.g. `--only GrowingLists`. The script checks one file at a time. The saved runs used WebAssembly. A native alternative, untested here, is to run `python PATH_TO_REPO/lean/verify_all.py` from a compatible Mathlib project with Lake. For a quick proof using only Std, select SevenQueries. For the additional moment argument in Proposition 1, see the [counting note](verification/growing-list-review.md).
 
-The PDF was built with Tectonic. To rebuild the self-contained source, run `tectonic main.tex` and `tectonic companion.tex` in the paper directory. Different TeX engines or fonts can change pagination.
+The PDFs were built with Tectonic. Each LaTeX source has its own bibliography. Run `tectonic main.tex` and `tectonic companion.tex` in `paper/`, or `tectonic two-samples.tex` in `extensions/` for the two-sample paper. Different TeX engines or fonts can change pagination.
